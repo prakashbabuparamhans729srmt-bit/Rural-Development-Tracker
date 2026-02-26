@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/intelligent-alert-analysis-flow.ts';
+import '@/ai/flows/predictive-crop-yields-flow.ts';
+import '@/ai/flows/performance-insights-summary-flow.ts';

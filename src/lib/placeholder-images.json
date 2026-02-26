@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "agriculture-map",
+      "description": "India Agricultural Map showing state-wise major crops",
+      "imageUrl": "https://images.unsplash.com/photo-1691693809124-d7761a7c4d83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aW5kaWElMjBtYXAlMjBhZ3JpY3VsdHVyZXxlbnwwfHx8fDE3NzIxMjAzOTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "india map agriculture"
+    },
+    {
+      "id": "livestock-header",
+      "description": "Rural livestock farm overview",
+      "imageUrl": "https://images.unsplash.com/photo-1666642478956-089fbb28254b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb3dzJTIwY2F0dGxlJTIwZmFybXxlbnwwfHx8fDE3NzIxMjAzOTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cows cattle farm"
+    }
+  ]
 }
