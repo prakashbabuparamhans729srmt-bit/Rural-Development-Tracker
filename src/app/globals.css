@@ -4,33 +4,28 @@
 
 @layer base {
   :root {
-    --background: 0 0% 3%;
-    --foreground: 0 0% 100%;
-    --card: 206 19% 11%;
+    --background: 0 0% 3%; /* #070707 */
+    --foreground: 0 0% 100%; /* #FFFFFF */
+    --card: 206 19% 11%; /* #161C21 */
     --card-foreground: 0 0% 100%;
-    --popover: 200 15% 9%;
+    --popover: 206 19% 9%; /* #14181B */
     --popover-foreground: 0 0% 100%;
-    --primary: 173 94% 48%;
+    --primary: 173 94% 48%; /* #07F1D6 */
     --primary-foreground: 0 0% 0%;
     --secondary: 206 19% 15%;
     --secondary-foreground: 173 94% 48%;
-    --muted: 200 15% 15%;
+    --muted: 206 19% 15%;
     --muted-foreground: 0 0% 70%;
-    --accent: 358 94% 54%;
+    --accent: 358 94% 54%; /* #F71F26 */
     --accent-foreground: 0 0% 100%;
     --destructive: 358 94% 54%;
     --destructive-foreground: 0 0% 100%;
     --border: 206 19% 20%;
     --input: 206 19% 20%;
     --ring: 173 94% 48%;
-    --chart-1: 173 94% 48%;
-    --chart-2: 200 15% 40%;
-    --chart-3: 358 94% 54%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 1rem;
+    --radius: 1.25rem;
     
-    --sidebar-background: 0 0% 3%;
+    --sidebar-background: 206 19% 9%; /* #14181B */
     --sidebar-foreground: 0 0% 90%;
     --sidebar-primary: 173 94% 48%;
     --sidebar-primary-foreground: 0 0% 0%;
@@ -50,14 +45,28 @@
   }
 }
 
-.glass-card {
-  @apply bg-card/60 backdrop-blur-md border border-white/5;
+.neon-glow {
+  box-shadow: 0 0 20px hsla(173, 94%, 48%, 0.15);
 }
 
-.neon-glow {
-  box-shadow: 0 0 15px hsla(173, 94%, 48%, 0.3);
+.neon-glow-red {
+  box-shadow: 0 0 20px hsla(358, 94%, 54%, 0.15);
 }
 
 .neon-text {
-  text-shadow: 0 0 8px hsla(173, 94%, 48%, 0.5);
+  text-shadow: 0 0 10px hsla(173, 94%, 48%, 0.5);
+}
+
+.glass-card {
+  @apply bg-card/80 backdrop-blur-xl border border-white/5;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/20 rounded-full hover:bg-primary/40 transition-colors;
 }
