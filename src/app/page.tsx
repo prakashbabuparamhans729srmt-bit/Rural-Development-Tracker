@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -7,6 +8,9 @@ import { DashboardHeader } from "@/components/dashboard-header"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { 
   Table, 
   TableBody, 
@@ -17,6 +21,7 @@ import {
 } from "@/components/ui/table"
 import { 
   TrendingUp, 
+  TrendingDown,
   Users, 
   Building2, 
   Beef, 
@@ -32,9 +37,16 @@ import {
   Wheat,
   Sprout,
   ArrowRight,
-  ExternalLink
+  ExternalLink,
+  Award,
+  Droplets,
+  Bug,
+  CloudRain,
+  History,
+  FileSpreadsheet,
+  Save
 } from "lucide-react"
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip as RechartsTooltip } from "recharts"
+import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { analyzeAlert, type IntelligentAlertAnalysisOutput } from "@/ai/flows/intelligent-alert-analysis-flow"
@@ -57,6 +69,22 @@ const agricultureData = [
   { district: "बुलंदशहर", crop: "गेहूं", yield: "14.2", target: "14.0", achievement: "101%", msp: "₹2,275", status: "🟢" },
 ]
 
+const stateCropData = [
+  { state: "पंजाब", crops: "गेहूं, चावल", yield: "180L, 120L", status: "🟢" },
+  { state: "उत्तर प्रदेश", crops: "गेहूं, गन्ना", yield: "320L, 1800L", status: "🟢" },
+  { state: "महाराष्ट्र", crops: "कपास, गन्ना", yield: "80L, 900L", status: "🟡" },
+  { state: "मध्य प्रदेश", crops: "सोयाबीन, गेहूं", yield: "60L, 180L", status: "🟢" },
+  { state: "बिहार", crops: "चावल, गेहूं", yield: "80L, 50L", status: "🟡" },
+  { state: "राजस्थान", crops: "सरसों, बाजरा", yield: "50L, 40L", status: "🟢" },
+]
+
+const cooperativeBanks = [
+  { name: "PACS (प्राथमिक)", count: "95,000", members: "1,234", loan: "45,678", dues: "12,345", npa: "7.8%", status: "🟡" },
+  { name: "जिला सहकारी बैंक", count: "352", members: "567", loan: "23,456", dues: "5,678", npa: "6.5%", status: "🟢" },
+  { name: "राज्य सहकारी बैंक", count: "31", members: "234", loan: "67,890", dues: "15,678", npa: "5.2%", status: "🟢" },
+  { name: "ग्रामीण बैंक (RRB)", count: "43", members: "890", loan: "34,567", dues: "8,901", npa: "8.9%", status: "🔴" },
+]
+
 const loanDistribution = [
   { name: "कृषि ऋण", value: 65, color: "#07F1D6" },
   { name: "पशुपालन ऋण", value: 12, color: "#F71F26" },
@@ -65,11 +93,50 @@ const loanDistribution = [
   { name: "अन्य", value: 5, color: "#444" },
 ]
 
+const animalHusbandryData = [
+  { state: "उत्तर प्रदेश", count: "678", milk: "289", vacc: "78%", treated: "45", status: "🟡", rank: "1 🥇" },
+  { state: "राजस्थान", count: "567", milk: "234", vacc: "72%", treated: "38", status: "🟡", rank: "2 🥈" },
+  { state: "गुजरात", count: "345", milk: "267", vacc: "88%", treated: "29", status: "🟢", rank: "3 🥉" },
+  { state: "मध्य प्रदेश", count: "456", milk: "189", vacc: "81%", treated: "34", status: "🟢", rank: "4" },
+  { state: "बिहार", count: "234", milk: "89", vacc: "65%", treated: "15", status: "🔴", rank: "5" },
+]
+
+const kvkRegionalData = [
+  { region: "उत्तर क्षेत्र", kvks: 156, farmers: "34,567", seeds: "12,345", soil: "45,678", status: "🟢" },
+  { region: "पूर्व क्षेत्र", kvks: 189, farmers: "28,901", seeds: "10,234", soil: "34,567", status: "🟡" },
+  { region: "पश्चिम क्षेत्र", kvks: 134, farmers: "19,456", seeds: "8,901", soil: "28,901", status: "🟡" },
+  { region: "दक्षिण क्षेत्र", kvks: 167, farmers: "23,456", seeds: "9,876", soil: "32,456", status: "🟢" },
+  { region: "मध्य क्षेत्र", kvks: 85, farmers: "17,076", seeds: "6,789", soil: "23,456", status: "🟡" },
+]
+
+const schemesProgress = [
+  { name: "PM किसान सम्मान निधि", users: "1,234", budget: "18,000", spend: "16,542", ach: "92%", stat: "🟢" },
+  { name: "PM फसल बीमा योजना", users: "567", budget: "12,345", spend: "9,876", ach: "80%", stat: "🔴" },
+  { name: "किसान क्रेडिट कार्ड (KCC)", users: "890", budget: "34,567", spend: "32,109", ach: "93%", stat: "🟢" },
+  { name: "राष्ट्रीय कृषि विकास योजना", users: "234", budget: "5,678", spend: "4,321", ach: "76%", stat: "🔴" },
+  { name: "PM मत्स्य संपदा योजना", users: "89", budget: "2,345", spend: "2,109", ach: "90%", stat: "🟢" },
+]
+
+const cropTrendsData = [
+  { year: '2022', wheat: 1090, rice: 1240, sugar: 4050 },
+  { year: '2023', wheat: 1120, rice: 1280, sugar: 4150 },
+  { year: '2024', wheat: 1150, rice: 1320, sugar: 4250 },
+  { year: '2025', wheat: 1180, rice: 1350, sugar: 4350 },
+]
+
+const soilHealthData = [
+  { name: "उत्तम", value: 35, color: "#07F1D6" },
+  { name: "मध्यम", value: 45, color: "#fbbf24" },
+  { name: "खराब", value: 20, color: "#F71F26" },
+]
+
 const alerts = [
-  { id: 1, type: "critical", msg: "क्रिटिकल: ग्रामीण बैंकों (RRB) का NPA 8.9%, तत्काल सुधार आवश्यक" },
-  { id: 2, type: "critical", msg: "क्रिटिकल: बिहार में पशु टीकाकरण 65% (राष्ट्रीय औसत 78% से कम)" },
-  { id: 3, type: "warning", msg: "चेतावनी: PM फसल बीमा योजना में 80% लक्ष्य, 20% किसान अभी तक कवर नहीं" },
-  { id: 4, type: "info", msg: "सूचना: PM किसान सम्मान निधि ने 92% लक्ष्य प्राप्त किया" },
+  { id: 1, type: "critical", msg: "🔴 क्रिटिकल: ग्रामीण बैंकों (RRB) का NPA 8.9%, तत्काल सुधार आवश्यक" },
+  { id: 2, type: "critical", msg: "🔴 क्रिटिकल: बिहार में पशु टीकाकरण 65% (राष्ट्रीय औसत 78% से कम)" },
+  { id: 3, type: "warning", msg: "🟡 चेतावनी: PM फसल बीमा योजना में 80% लक्ष्य, 20% किसान अभी तक कवर नहीं" },
+  { id: 4, type: "warning", msg: "🟡 चेतावनी: पंजाब में भूजल स्तर में 2.5 मीटर/वर्ष की गिरावट" },
+  { id: 5, type: "info", msg: "🟢 सूचना: PM किसान सम्मान निधि ने 92% लक्ष्य प्राप्त किया" },
+  { id: 6, type: "info", msg: "🟢 सूचना: मध्य प्रदेश में सोयाबीन उत्पादन 15% बढ़ा" },
 ]
 
 export default function TrackerDashboard() {
@@ -220,11 +287,11 @@ export default function TrackerDashboard() {
               </CardContent>
             </Card>
 
-            {/* Geographic & Crop Production */}
+            {/* Geographic & Crop Production Trends */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
               <Card className="xl:col-span-2 bg-[#161C21] border-white/5 shadow-2xl">
                 <CardHeader className="flex flex-row items-center justify-between border-b border-white/5">
-                  <CardTitle className="text-lg text-[#07F1D6]">भौगोलिक दृश्य: जिलावार कृषि उत्पादन</CardTitle>
+                  <CardTitle className="text-lg text-[#07F1D6]">भौगोलिक दृश्य: राज्यवार कृषि उत्पादन</CardTitle>
                   <Button variant="ghost" size="sm" onClick={() => handleActionClick("भौगोलिक मैप")}>
                     <ExternalLink className="h-4 w-4" />
                   </Button>
@@ -241,63 +308,81 @@ export default function TrackerDashboard() {
                       />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
-                    <div className="absolute bottom-6 left-6 flex items-center justify-center">
-                      <div className="bg-[#14181B]/90 p-6 rounded-2xl shadow-2xl max-w-sm border border-white/10 backdrop-blur-xl">
-                        <h4 className="font-bold text-[#07F1D6] text-sm mb-4 border-b border-white/10 pb-2 flex items-center gap-2">
-                          <Wheat className="h-4 w-4" /> राज्यवार प्रमुख फसलें
-                        </h4>
-                        <div className="grid grid-cols-1 gap-y-3 text-xs">
-                          <div className="flex justify-between items-center"><span>पंजाब: गेहूं</span> <span className="text-[#07F1D6] font-bold">180L 🟢</span></div>
-                          <div className="flex justify-between items-center"><span>उत्तर प्रदेश: गन्ना</span> <span className="text-[#07F1D6] font-bold">1800L 🟢</span></div>
-                          <div className="flex justify-between items-center"><span>महाराष्ट्र: कपास</span> <span className="text-orange-400 font-bold">80L 🟡</span></div>
-                        </div>
+                    <div className="absolute bottom-6 left-6 flex items-center justify-center w-full px-6">
+                      <div className="bg-[#14181B]/90 p-4 rounded-2xl shadow-2xl w-full border border-white/10 backdrop-blur-xl grid grid-cols-2 md:grid-cols-3 gap-4">
+                        {stateCropData.map((s, idx) => (
+                          <div key={idx} className="flex justify-between items-center text-[10px] md:text-xs">
+                            <span className="text-gray-300">{s.state}: {s.crops}</span>
+                            <span className="text-[#07F1D6] font-bold ml-2">{s.yield} {s.status}</span>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-white/5 overflow-hidden bg-black/20">
-                    <Table>
-                      <TableHeader className="bg-white/5">
-                        <TableRow className="border-white/5">
-                          <TableHead className="text-gray-300">जिला</TableHead>
-                          <TableHead className="text-gray-300">प्रमुख फसल</TableHead>
-                          <TableHead className="text-right text-gray-300">उत्पादन</TableHead>
-                          <TableHead className="text-right text-gray-300">उपलब्धि</TableHead>
-                          <TableHead className="text-center text-gray-300">स्थिति</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {agricultureData.slice(0, 5).map((row, i) => (
-                          <TableRow key={i} className="border-white/5 hover:bg-white/5 transition-colors cursor-pointer" onClick={() => handleActionClick(`जिला: ${row.district}`)}>
-                            <TableCell className="font-semibold text-[#07F1D6]">{row.district}</TableCell>
-                            <TableCell className="text-gray-400">{row.crop}</TableCell>
-                            <TableCell className="text-right font-mono">{row.yield}L</TableCell>
-                            <TableCell className="text-right">{row.achievement}</TableCell>
-                            <TableCell className="text-center text-xl">{row.status}</TableCell>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div className="rounded-2xl border border-white/5 overflow-hidden bg-black/20">
+                      <p className="p-4 text-xs font-bold text-gray-500 uppercase tracking-widest border-b border-white/5">जिलावार उत्पादन</p>
+                      <Table>
+                        <TableHeader className="bg-white/5">
+                          <TableRow className="border-white/5">
+                            <TableHead className="text-[10px] text-gray-300">जिला</TableHead>
+                            <TableHead className="text-[10px] text-gray-300">फसल</TableHead>
+                            <TableHead className="text-right text-[10px] text-gray-300">उपलब्धि</TableHead>
+                            <TableHead className="text-center text-[10px] text-gray-300">स्थिति</TableHead>
                           </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
+                        </TableHeader>
+                        <TableBody>
+                          {agricultureData.map((row, i) => (
+                            <TableRow key={i} className="border-white/5 hover:bg-white/5 transition-colors cursor-pointer" onClick={() => handleActionClick(`जिला: ${row.district}`)}>
+                              <TableCell className="text-xs font-semibold text-[#07F1D6]">{row.district}</TableCell>
+                              <TableCell className="text-xs text-gray-400">{row.crop}</TableCell>
+                              <TableCell className="text-right text-xs">{row.achievement}</TableCell>
+                              <TableCell className="text-center text-sm">{row.status}</TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+
+                    <div className="bg-black/20 rounded-2xl border border-white/5 p-4">
+                      <p className="mb-4 text-xs font-bold text-gray-500 uppercase tracking-widest flex items-center gap-2">
+                        <History className="h-4 w-4" /> फसल उत्पादन रुझान (लाख टन)
+                      </p>
+                      <div className="h-[200px] w-full">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart data={cropTrendsData}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#222" />
+                            <XAxis dataKey="year" stroke="#555" fontSize={10} />
+                            <YAxis stroke="#555" fontSize={10} />
+                            <RechartsTooltip contentStyle={{ backgroundColor: '#14181B', border: 'none', borderRadius: '8px', fontSize: '10px' }} />
+                            <Line type="monotone" dataKey="wheat" stroke="#07F1D6" strokeWidth={2} dot={{ fill: '#07F1D6' }} name="गेहूं" />
+                            <Line type="monotone" dataKey="rice" stroke="#ffffff" strokeWidth={2} dot={{ fill: '#ffffff' }} name="चावल" />
+                            <Line type="monotone" dataKey="sugar" stroke="#fbbf24" strokeWidth={2} dot={{ fill: '#fbbf24' }} name="गन्ना" />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      </div>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
 
-              {/* Loan Distribution Chart */}
+              {/* Cooperative & Loan Distribution */}
               <Card className="bg-[#161C21] border-white/5 shadow-2xl">
                 <CardHeader className="border-b border-white/5">
                   <CardTitle className="text-lg text-[#07F1D6]">सहकारी बैंक एवं ऋण वितरण</CardTitle>
-                  <CardDescription className="text-gray-400">क्षेत्रवार ऋण विभाजन विश्लेषण</CardDescription>
+                  <CardDescription className="text-gray-400">संस्था वार ऋण एवं NPA विश्लेषण</CardDescription>
                 </CardHeader>
-                <CardContent className="pt-8">
-                  <div className="h-[300px] w-full">
+                <CardContent className="pt-6 space-y-6">
+                  <div className="h-[200px] w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie
                           data={loanDistribution}
                           cx="50%"
                           cy="50%"
-                          innerRadius={80}
-                          outerRadius={100}
+                          innerRadius={60}
+                          outerRadius={80}
                           paddingAngle={8}
                           dataKey="value"
                           stroke="none"
@@ -313,27 +398,35 @@ export default function TrackerDashboard() {
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="mt-8 space-y-4">
-                    <div className="flex justify-between items-center p-4 rounded-2xl bg-black/40 border border-white/5 hover:border-[#07F1D6]/30 transition-all cursor-pointer" onClick={() => handleActionClick("PACS रिपोर्ट")}>
-                      <div className="flex items-center gap-3">
-                        <div className="h-3 w-3 rounded-full bg-[#07F1D6] neon-glow" />
-                        <span className="text-sm font-medium">PACS (प्राथमिक)</span>
-                      </div>
-                      <span className="font-bold text-[#07F1D6]">₹45,678Cr</span>
-                    </div>
-                    <div className="flex justify-between items-center p-4 rounded-2xl bg-black/40 border border-white/5 hover:border-[#F71F26]/30 transition-all cursor-pointer" onClick={() => handleActionClick("RRB रिपोर्ट")}>
-                      <div className="flex items-center gap-3">
-                        <div className="h-3 w-3 rounded-full bg-[#F71F26] shadow-red-500/50" />
-                        <span className="text-sm font-medium">ग्रामीण बैंक (RRB)</span>
-                      </div>
-                      <span className="font-bold text-[#F71F26]">₹34,567Cr</span>
-                    </div>
+
+                  <div className="rounded-xl border border-white/5 overflow-hidden bg-black/40">
+                    <Table>
+                      <TableHeader className="bg-white/5">
+                        <TableRow className="border-white/5">
+                          <TableHead className="text-[10px] p-2">संस्था</TableHead>
+                          <TableHead className="text-[10px] p-2 text-right">ऋण (Cr)</TableHead>
+                          <TableHead className="text-[10px] p-2 text-right">NPA</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {cooperativeBanks.map((bank, i) => (
+                          <TableRow key={i} className="border-white/5 hover:bg-white/5 cursor-pointer text-[10px]" onClick={() => handleActionClick(bank.name)}>
+                            <TableCell className="p-2 flex items-center gap-2">
+                              <span className={`h-1.5 w-1.5 rounded-full ${bank.status === '🟢' ? 'bg-[#07F1D6]' : bank.status === '🔴' ? 'bg-[#F71F26]' : 'bg-yellow-400'}`} />
+                              {bank.name}
+                            </TableCell>
+                            <TableCell className="p-2 text-right font-mono">₹{bank.loan}</TableCell>
+                            <TableCell className={`p-2 text-right font-bold ${bank.npa.startsWith('8') ? 'text-[#F71F26]' : 'text-gray-300'}`}>{bank.npa}</TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
                   </div>
                 </CardContent>
               </Card>
             </div>
 
-            {/* Livestock & KVK Activities */}
+            {/* Animal Husbandry & Soil Health */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <Card className="bg-[#161C21] border-white/5 shadow-2xl">
                 <CardHeader className="flex flex-row items-center justify-between border-b border-white/5">
@@ -341,42 +434,40 @@ export default function TrackerDashboard() {
                     <Beef className="h-6 w-6" /> पशुपालन एवं पशु चिकित्सालय
                   </CardTitle>
                   <Button variant="ghost" size="sm" onClick={() => handleActionClick("पशुपालन डेटा")}>
-                    <ArrowRight className="h-4 w-4" />
+                    <Award className="h-4 w-4" />
                   </Button>
                 </CardHeader>
-                <CardContent className="pt-8">
-                  <div className="grid grid-cols-3 gap-4 mb-8">
-                    {[
-                      { label: "चिकित्सालय", val: "12,345", color: "bg-blue-500/10 border-blue-500/20 text-blue-400" },
-                      { label: "उपकेंद्र", val: "25,678", color: "bg-green-500/10 border-green-500/20 text-green-400" },
-                      { label: "कृत्रिम केंद्र", val: "78,901", color: "bg-purple-500/10 border-purple-500/20 text-purple-400" },
-                    ].map((box, i) => (
-                      <div key={i} className={`p-4 rounded-2xl border ${box.color} text-center space-y-1 cursor-pointer transition-transform hover:scale-105`} onClick={() => handleActionClick(box.label)}>
-                        <p className="text-[10px] uppercase font-black tracking-widest">{box.label}</p>
-                        <p className="text-2xl font-black">{box.val}</p>
-                      </div>
-                    ))}
+                <CardContent className="pt-6">
+                  <div className="grid grid-cols-3 gap-3 mb-6 text-center">
+                    <div className="p-3 rounded-xl bg-black/40 border border-white/5" onClick={() => handleActionClick("चिकित्सालय")}>
+                      <p className="text-[9px] text-gray-500 uppercase font-black">चिकित्सालय</p>
+                      <p className="text-lg font-black text-[#07F1D6]">12,345</p>
+                    </div>
+                    <div className="p-3 rounded-xl bg-black/40 border border-white/5" onClick={() => handleActionClick("उपकेंद्र")}>
+                      <p className="text-[9px] text-gray-500 uppercase font-black">उपकेंद्र</p>
+                      <p className="text-lg font-black text-white">25,678</p>
+                    </div>
+                    <div className="p-3 rounded-xl bg-black/40 border border-white/5" onClick={() => handleActionClick("कृत्रिम केंद्र")}>
+                      <p className="text-[9px] text-gray-500 uppercase font-black">कृत्रिम केंद्र</p>
+                      <p className="text-lg font-black text-[#07F1D6]">78,901</p>
+                    </div>
                   </div>
                   <Table>
                     <TableHeader className="bg-white/5">
                       <TableRow className="border-white/5">
-                        <TableHead className="text-gray-400">राज्य</TableHead>
-                        <TableHead className="text-right text-gray-400">दुग्ध उत्पादन</TableHead>
-                        <TableHead className="text-right text-gray-400">टीकाकरण</TableHead>
-                        <TableHead className="text-center text-gray-400">स्थिति</TableHead>
+                        <TableHead className="text-[10px]">राज्य</TableHead>
+                        <TableHead className="text-right text-[10px]">दुग्ध उत्पादन</TableHead>
+                        <TableHead className="text-right text-[10px]">टीकाकरण</TableHead>
+                        <TableHead className="text-center text-[10px]">रैंक</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {[
-                        { s: "उत्तर प्रदेश", milk: "289 L Ton", vacc: "78%", stat: "🟡" },
-                        { s: "राजस्थान", milk: "234 L Ton", vacc: "72%", stat: "🟡" },
-                        { s: "गुजरात", milk: "267 L Ton", vacc: "88%", stat: "🟢" },
-                      ].map((row, i) => (
-                        <TableRow key={i} className="border-white/5 hover:bg-white/5 cursor-pointer" onClick={() => handleActionClick(row.s)}>
-                          <TableCell className="font-bold">{row.s}</TableCell>
-                          <TableCell className="text-right text-gray-400 font-mono">{row.milk}</TableCell>
-                          <TableCell className="text-right font-bold text-[#07F1D6]">{row.vacc}</TableCell>
-                          <TableCell className="text-center text-xl">{row.stat}</TableCell>
+                      {animalHusbandryData.map((row, i) => (
+                        <TableRow key={i} className="border-white/5 hover:bg-white/5 cursor-pointer text-xs" onClick={() => handleActionClick(row.state)}>
+                          <TableCell className="font-bold">{row.state}</TableCell>
+                          <TableCell className="text-right text-gray-400 font-mono">{row.milk}L Ton</TableCell>
+                          <TableCell className={`text-right font-bold ${row.vacc.startsWith('6') ? 'text-[#F71F26]' : 'text-[#07F1D6]'}`}>{row.vacc}</TableCell>
+                          <TableCell className="text-center">{row.rank}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -387,156 +478,165 @@ export default function TrackerDashboard() {
               <Card className="bg-[#161C21] border-white/5 shadow-2xl">
                 <CardHeader className="flex flex-row items-center justify-between border-b border-white/5">
                   <CardTitle className="text-lg flex items-center gap-3 text-[#07F1D6]">
-                    <Sprout className="h-6 w-6" /> कृषि विज्ञान केंद्र (KVK) गतिविधियां
+                    <Microscope className="h-6 w-6" /> मृदा स्वास्थ्य एवं उर्वरक उपयोग
                   </CardTitle>
-                  <Button variant="ghost" size="sm" onClick={() => handleActionClick("KVK गतिविधियां")}>
-                    <ArrowRight className="h-4 w-4" />
+                  <Button variant="ghost" size="sm" onClick={() => handleActionClick("मृदा रिपोर्ट")}>
+                    <Droplets className="h-4 w-4" />
                   </Button>
                 </CardHeader>
-                <CardContent className="pt-8">
-                  <div className="flex justify-between items-center mb-8 p-6 bg-black/40 rounded-3xl border border-white/5 shadow-inner">
-                    <div className="text-center border-r border-white/5 px-6 flex-1 cursor-pointer" onClick={() => handleActionClick("कुल KVK")}>
-                      <p className="text-[10px] uppercase font-bold text-gray-500 tracking-widest mb-1">कुल KVK</p>
-                      <p className="text-3xl font-black text-[#07F1D6]">731</p>
+                <CardContent className="pt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <p className="text-xs font-bold text-gray-500 uppercase tracking-widest">मृदा स्वास्थ्य स्थिति</p>
+                    <div className="h-[150px] w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={soilHealthData}
+                            cx="50%"
+                            cy="50%"
+                            innerRadius={40}
+                            outerRadius={60}
+                            dataKey="value"
+                            stroke="none"
+                          >
+                            {soilHealthData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.color} />
+                            ))}
+                          </Pie>
+                        </PieChart>
+                      </ResponsiveContainer>
                     </div>
-                    <div className="text-center border-r border-white/5 px-6 flex-1 cursor-pointer" onClick={() => handleActionClick("प्रशिक्षित किसान")}>
-                      <p className="text-[10px] uppercase font-bold text-gray-500 tracking-widest mb-1">प्रशिक्षित किसान</p>
-                      <p className="text-3xl font-black text-white">1.23L</p>
-                    </div>
-                    <div className="text-center px-6 flex-1 cursor-pointer" onClick={() => handleActionClick("प्रदर्शन इकाइयां")}>
-                      <p className="text-[10px] uppercase font-bold text-gray-500 tracking-widest mb-1">प्रदर्शन इकाइयां</p>
-                      <p className="text-3xl font-black text-[#07F1D6]">12K+</p>
+                    <div className="grid grid-cols-3 gap-2">
+                      {soilHealthData.map((s, idx) => (
+                        <div key={idx} className="text-center">
+                          <p className="text-[9px] text-gray-400">{s.name}</p>
+                          <p className="text-xs font-bold" style={{ color: s.color }}>{s.value}%</p>
+                        </div>
+                      ))}
                     </div>
                   </div>
                   <div className="space-y-4">
-                    {[
-                      { region: "उत्तर क्षेत्र", kvks: 156, farmers: "34,567", stat: "🟢" },
-                      { region: "पूर्व क्षेत्र", kvks: 189, farmers: "28,901", stat: "🟡" },
-                      { region: "दक्षिण क्षेत्र", kvks: 167, farmers: "23,456", stat: "🟢" },
-                    ].map((row, i) => (
-                      <div key={i} className="flex items-center justify-between p-5 bg-black/20 border border-white/5 rounded-2xl hover:bg-[#07F1D6]/5 hover:border-[#07F1D6]/30 transition-all cursor-pointer" onClick={() => handleActionClick(row.region)}>
-                        <div className="flex items-center gap-4">
-                          <span className="text-2xl">{row.stat}</span>
-                          <div>
-                            <p className="text-base font-black text-white">{row.region}</p>
-                            <p className="text-xs text-gray-500">{row.kvks} Active KVKs</p>
+                    <p className="text-xs font-bold text-gray-500 uppercase tracking-widest">उर्वरक उपयोग (लाख टन)</p>
+                    <div className="space-y-3">
+                      {[
+                        { name: "यूरिया", val: 345, color: "bg-yellow-400" },
+                        { name: "डीएपी", val: 128, color: "bg-orange-400" },
+                        { name: "पोटाश", val: 67, color: "bg-[#07F1D6]" },
+                        { name: "सल्फर", val: 45, color: "bg-green-500" },
+                      ].map((u, i) => (
+                        <div key={i} className="flex justify-between items-center p-2 rounded-lg bg-black/40 border border-white/5">
+                          <div className="flex items-center gap-2">
+                            <span className={`h-2 w-2 rounded-full ${u.color}`} />
+                            <span className="text-xs font-medium">{u.name}</span>
                           </div>
+                          <span className="text-xs font-bold">{u.val} 🟢</span>
                         </div>
-                        <div className="text-right">
-                          <p className="text-lg font-black text-[#07F1D6]">{row.farmers}</p>
-                          <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">प्रशिक्षित किसान</p>
-                        </div>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
                 </CardContent>
               </Card>
             </div>
 
-            {/* Scheme Progress Table */}
-            <Card className="bg-[#161C21] border-white/5 shadow-2xl">
-              <CardHeader className="border-b border-white/5">
-                <CardTitle className="text-xl text-[#07F1D6]">🌱 सरकारी योजनाओं की प्रगति डैशबोर्ड</CardTitle>
-              </CardHeader>
-              <CardContent className="pt-6">
-                <div className="rounded-2xl border border-white/5 overflow-hidden bg-black/20 shadow-inner">
+            {/* KVK & Schemes */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <Card className="bg-[#161C21] border-white/5 shadow-2xl">
+                <CardHeader className="flex flex-row items-center justify-between border-b border-white/5">
+                  <CardTitle className="text-lg flex items-center gap-3 text-[#07F1D6]">
+                    <Sprout className="h-6 w-6" /> KVK क्षेत्रीय गतिविधियां
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="pt-6">
                   <Table>
                     <TableHeader className="bg-white/5">
                       <TableRow className="border-white/5">
-                        <TableHead className="text-gray-300">योजना का नाम</TableHead>
-                        <TableHead className="text-right text-gray-300">लाभार्थी (लाख)</TableHead>
-                        <TableHead className="text-right text-gray-300">बजट (करोड़)</TableHead>
-                        <TableHead className="text-right text-gray-300">व्यय (करोड़)</TableHead>
-                        <TableHead className="text-right text-gray-300">उपलब्धि (%)</TableHead>
-                        <TableHead className="text-center text-gray-300">स्थिति</TableHead>
+                        <TableHead className="text-[10px]">क्षेत्र</TableHead>
+                        <TableHead className="text-right text-[10px]">बीज (कु.)</TableHead>
+                        <TableHead className="text-right text-[10px]">मृदा परीक्षण</TableHead>
+                        <TableHead className="text-center text-[10px]">स्थिति</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {[
-                        { name: "PM किसान सम्मान निधि", users: "1,234", budget: "18,000", spend: "16,542", ach: "92%", stat: "🟢" },
-                        { name: "PM फसल बीमा योजना", users: "567", budget: "12,345", spend: "9,876", ach: "80%", stat: "🔴" },
-                        { name: "किसान क्रेडिट कार्ड (KCC)", users: "890", budget: "34,567", spend: "32,109", ach: "93%", stat: "🟢" },
-                        { name: "राष्ट्रीय कृषि विकास योजना", users: "234", budget: "5,678", spend: "4,321", ach: "76%", stat: "🔴" },
-                      ].map((row, i) => (
-                        <TableRow key={i} className="border-white/5 hover:bg-white/5 cursor-pointer" onClick={() => handleActionClick(row.name)}>
-                          <TableCell className="font-bold text-gray-200">{row.name}</TableCell>
-                          <TableCell className="text-right font-mono">{row.users}</TableCell>
-                          <TableCell className="text-right font-mono">₹{row.budget}</TableCell>
-                          <TableCell className="text-right font-mono">₹{row.spend}</TableCell>
-                          <TableCell className="text-right font-black text-[#07F1D6]">{row.ach}</TableCell>
-                          <TableCell className="text-center text-2xl">{row.stat}</TableCell>
+                      {kvkRegionalData.map((row, i) => (
+                        <TableRow key={i} className="border-white/5 hover:bg-white/5 cursor-pointer text-xs" onClick={() => handleActionClick(row.region)}>
+                          <TableCell className="font-bold">{row.region}</TableCell>
+                          <TableCell className="text-right font-mono">{row.seeds}</TableCell>
+                          <TableCell className="text-right font-mono">{row.soil}</TableCell>
+                          <TableCell className="text-center">{row.status}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
                   </Table>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-[#161C21] border-white/5 shadow-2xl">
+                <CardHeader className="border-b border-white/5">
+                  <CardTitle className="text-lg text-[#07F1D6]">🌱 सरकारी योजनाओं की प्रगति</CardTitle>
+                </CardHeader>
+                <CardContent className="pt-6">
+                  <Table>
+                    <TableHeader className="bg-white/5">
+                      <TableRow className="border-white/5">
+                        <TableHead className="text-[10px]">योजना</TableHead>
+                        <TableHead className="text-right text-[10px]">व्यय (Cr)</TableHead>
+                        <TableHead className="text-right text-[10px]">उपलब्धि</TableHead>
+                        <TableHead className="text-center text-[10px]">स्थिति</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {schemesProgress.map((row, i) => (
+                        <TableRow key={i} className="border-white/5 hover:bg-white/5 cursor-pointer text-xs" onClick={() => handleActionClick(row.name)}>
+                          <TableCell className="font-bold">{row.name}</TableCell>
+                          <TableCell className="text-right font-mono">₹{row.spend}</TableCell>
+                          <TableCell className="text-right font-black text-[#07F1D6]">{row.ach}</TableCell>
+                          <TableCell className="text-center">{row.stat}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </CardContent>
+              </Card>
+            </div>
 
             {/* Alerts & AI Analysis */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <Card className="lg:col-span-2 bg-[#161C21] border-white/5 shadow-2xl">
                 <CardHeader className="border-b border-white/5">
                   <CardTitle className="text-xl flex items-center gap-3 text-[#F71F26]">
-                    <AlertCircle className="h-6 w-6" /> ⚠️ क्रिटिकल अलर्ट एवं एआई विश्लेषण
+                    <AlertCircle className="h-6 w-6" /> ⚠️ अलर्ट एवं रीयल-टाइम सूचनाएं
                   </CardTitle>
-                  <CardDescription className="text-gray-400">तत्काल ध्यान देने की आवश्यकता वाले विषय और एआई अंतर्दृष्टि</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-6 pt-6">
+                <CardContent className="space-y-4 pt-6">
                   {alerts.map((alert) => (
                     <div key={alert.id} className="space-y-4">
-                      <div className={`flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 rounded-3xl border-l-8 shadow-2xl transition-all ${
-                        alert.type === 'critical' ? 'border-l-[#F71F26] bg-[#F71F26]/5' : 
-                        alert.type === 'warning' ? 'border-l-orange-500 bg-orange-500/5' : 'border-l-[#07F1D6] bg-[#07F1D6]/5'
-                      }`}>
-                        <div className="flex gap-4 items-center">
-                          <div className={`p-3 rounded-full bg-black/40 ${
-                            alert.type === 'critical' ? 'text-[#F71F26]' : 
-                            alert.type === 'warning' ? 'text-orange-500' : 'text-[#07F1D6]'
-                          }`}>
-                            {alert.type === 'critical' ? <AlertCircle className="h-6 w-6" /> : 
-                             alert.type === 'warning' ? <Info className="h-6 w-6" /> : 
-                             <CheckCircle2 className="h-6 w-6" />}
-                          </div>
-                          <p className="text-base font-bold text-gray-200">{alert.msg}</p>
-                        </div>
+                      <div className="flex items-center justify-between p-4 rounded-2xl bg-black/40 border border-white/5 hover:border-[#07F1D6]/30 transition-all">
+                        <p className="text-sm font-medium text-gray-200">{alert.msg}</p>
                         <Button 
-                          size="lg" 
-                          variant="outline" 
-                          className="mt-4 sm:mt-0 bg-black/40 border-white/10 text-[#07F1D6] hover:bg-[#07F1D6] hover:text-black font-bold rounded-2xl gap-2"
+                          size="sm" 
+                          variant="ghost" 
+                          className="text-[#07F1D6] hover:bg-[#07F1D6]/10"
                           onClick={() => handleAnalyzeAlert(alert.id, alert.msg)}
                           disabled={analyzingId === alert.id}
                         >
-                          {analyzingId === alert.id ? "प्रोसेसिंग..." : <><Microscope className="h-5 w-5" /> AI विश्लेषण</>}
+                          {analyzingId === alert.id ? "..." : <Microscope className="h-4 w-4" />}
                         </Button>
                       </div>
                       
-                      {/* AI Analysis Result Display */}
                       {analysisResult[alert.id] && (
-                        <div className="ml-12 p-6 bg-black/40 border border-[#07F1D6]/20 rounded-3xl shadow-2xl text-sm animate-in zoom-in-95 duration-500 neon-glow">
-                          <h5 className="font-black text-xs uppercase text-[#07F1D6] mb-4 flex items-center gap-2 tracking-widest">
-                            <Zap className="h-4 w-4" /> एआई इंटेलिजेंस रिपोर्ट
-                          </h5>
-                          <p className="mb-6 italic text-gray-300 text-base leading-relaxed">{analysisResult[alert.id].analysis}</p>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            <div className="p-4 rounded-2xl bg-white/5">
-                              <p className="font-black text-xs mb-3 text-orange-400 uppercase tracking-widest">संभावित कारण:</p>
-                              <ul className="space-y-2">
-                                {analysisResult[alert.id].probableCauses.slice(0, 3).map((c, i) => (
-                                  <li key={i} className="flex gap-2 text-gray-400">
-                                    <span className="text-orange-400 font-bold">•</span> {c}
-                                  </li>
-                                ))}
+                        <div className="ml-8 p-4 bg-black/60 border border-[#07F1D6]/20 rounded-2xl text-xs animate-in zoom-in-95 duration-500">
+                          <p className="mb-2 italic text-[#07F1D6]">{analysisResult[alert.id].analysis}</p>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <p className="font-bold text-orange-400 uppercase tracking-tighter">कारण:</p>
+                              <ul className="list-disc list-inside text-gray-400">
+                                {analysisResult[alert.id].probableCauses.slice(0, 2).map((c, i) => <li key={i}>{c}</li>)}
                               </ul>
                             </div>
-                            <div className="p-4 rounded-2xl bg-white/5">
-                              <p className="font-black text-xs mb-3 text-[#07F1D6] uppercase tracking-widest">सिफारिशें:</p>
-                              <ul className="space-y-2">
-                                {analysisResult[alert.id].recommendations.slice(0, 3).map((r, i) => (
-                                  <li key={i} className="flex gap-2 text-gray-400">
-                                    <span className="text-[#07F1D6] font-bold">•</span> {r}
-                                  </li>
-                                ))}
+                            <div>
+                              <p className="font-bold text-[#07F1D6] uppercase tracking-tighter">सिफारिश:</p>
+                              <ul className="list-disc list-inside text-gray-400">
+                                {analysisResult[alert.id].recommendations.slice(0, 2).map((r, i) => <li key={i}>{r}</li>)}
                               </ul>
                             </div>
                           </div>
@@ -547,33 +647,56 @@ export default function TrackerDashboard() {
                 </CardContent>
               </Card>
 
-              {/* Quick Actions */}
-              <Card className="bg-[#161C21] border-white/5 shadow-2xl">
+              {/* Data Entry Form */}
+              <Card className="bg-[#161C21] border-white/5 shadow-2xl border-t-4 border-t-[#07F1D6]">
                 <CardHeader className="border-b border-white/5">
-                  <CardTitle className="text-xl text-[#07F1D6]">📌 त्वरित कार्रवाई केंद्र</CardTitle>
+                  <CardTitle className="text-xl flex items-center gap-2 text-[#07F1D6]">
+                    <FileSpreadsheet className="h-6 w-6" /> डेटा एंट्री फॉर्म
+                  </CardTitle>
+                  <CardDescription className="text-gray-400">नया जिला/ब्लॉक डेटा दर्ज करें</CardDescription>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 gap-4 pt-6">
-                  {[
-                    { icon: Wheat, label: "नई फसल डेटा दर्ज करें", sub: "उत्पादन और उपज", color: "text-[#07F1D6]" },
-                    { icon: Building2, label: "ऋण रिपोर्ट अपलोड", sub: "बैंक वार ऋण वितरण", color: "text-blue-400" },
-                    { icon: Stethoscope, label: "नया टीकाकरण डेटा", sub: "पशु स्वास्थ्य मॉड्यूल", color: "text-orange-400" },
-                    { icon: Microscope, label: "मृदा परीक्षण रिपोर्ट", sub: "मिट्टी स्वास्थ्य प्रबंधन", color: "text-purple-400" },
-                  ].map((btn, i) => (
-                    <Button key={i} className="w-full justify-start h-20 gap-4 bg-black/40 border border-white/5 hover:border-[#07F1D6]/50 transition-all rounded-3xl" variant="outline" onClick={() => handleActionClick(btn.label)}>
-                      <div className={`p-3 rounded-2xl bg-black/60 ${btn.color} shadow-lg`}>
-                        <btn.icon className="h-6 w-6" />
+                <CardContent className="pt-6">
+                  <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); handleActionClick("डेटा सेव"); }}>
+                    <div className="space-y-1.5">
+                      <Label className="text-[10px] uppercase font-bold text-gray-500">जिला/ब्लॉक का नाम</Label>
+                      <Input placeholder="उदा. सहारनपुर" className="bg-black/40 border-white/10 h-10 rounded-xl" />
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <Label className="text-[10px] uppercase font-bold text-gray-500">प्रमुख फसल</Label>
+                        <Input placeholder="गन्ना" className="bg-black/40 border-white/10 h-10 rounded-xl" />
                       </div>
-                      <div className="text-left">
-                        <p className="text-sm font-black text-white">{btn.label}</p>
-                        <p className="text-xs text-gray-500 font-medium">{btn.sub}</p>
+                      <div className="space-y-1.5">
+                        <Label className="text-[10px] uppercase font-bold text-gray-500">उत्पादन (L Ton)</Label>
+                        <Input type="number" placeholder="0.0" className="bg-black/40 border-white/10 h-10 rounded-xl" />
                       </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <Label className="text-[10px] uppercase font-bold text-gray-500">ऋण वितरण (Cr)</Label>
+                        <Input type="number" placeholder="0" className="bg-black/40 border-white/10 h-10 rounded-xl" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label className="text-[10px] uppercase font-bold text-gray-500">टीकाकरण %</Label>
+                        <Input type="number" placeholder="0" className="bg-black/40 border-white/10 h-10 rounded-xl" />
+                      </div>
+                    </div>
+                    <Button className="w-full bg-[#07F1D6] text-black font-black h-12 rounded-xl mt-4 hover:bg-[#07F1D6]/80 shadow-lg shadow-[#07F1D6]/10">
+                      <Save className="h-5 w-5 mr-2" /> सबमिट करें
                     </Button>
-                  ))}
+                  </form>
                   
-                  <Button className="w-full justify-center h-20 gap-4 bg-[#07F1D6] text-black hover:bg-[#07F1D6]/80 transition-all rounded-3xl mt-4 shadow-xl shadow-[#07F1D6]/20 font-black text-lg" onClick={() => handleActionClick("मास्टर डेटा एंट्री")}>
-                    <Plus className="h-8 w-8" />
-                    नया डेटा जोड़ें
-                  </Button>
+                  <div className="mt-8 grid grid-cols-1 gap-3">
+                    <Button variant="outline" className="justify-start h-12 bg-black/20 border-white/5 rounded-xl text-xs gap-3" onClick={() => handleActionClick("सूखा अलर्ट")}>
+                      <CloudRain className="h-4 w-4 text-blue-400" /> सूखा/बाढ़ अलर्ट सेट करें
+                    </Button>
+                    <Button variant="outline" className="justify-start h-12 bg-black/20 border-white/5 rounded-xl text-xs gap-3" onClick={() => handleActionClick("कीट निगरानी")}>
+                      <Bug className="h-4 w-4 text-[#F71F26]" /> कीट रोग निगरानी chalu
+                    </Button>
+                    <Button variant="outline" className="justify-start h-12 bg-black/20 border-white/5 rounded-xl text-xs gap-3" onClick={() => handleActionClick("बाजार मूल्य")}>
+                      <TrendingUp className="h-4 w-4 text-[#07F1D6]" /> बाजार मूल्य निगरानी
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             </div>
