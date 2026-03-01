@@ -26,55 +26,55 @@ export function DashboardHeader() {
   const handleIconClick = (name: string) => {
     toast({
       title: `${name} एक्सेस किया गया`,
-      description: "यह फीचर वर्तमान में सक्रिय है और डेटा लोड कर रहा है।",
+      description: "यह मॉड्यूल रीयल-टाइम डेटा के साथ सक्रिय है।",
     })
   }
 
   if (!mounted) return null
 
   return (
-    <header className="sticky top-0 z-40 flex h-20 w-full items-center justify-between border-b border-white/5 bg-[#070707]/80 px-8 backdrop-blur-2xl">
-      <div className="flex flex-1 items-center gap-8">
-        <div className="relative w-full max-w-md hidden md:flex">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+    <header className="sticky top-0 z-40 flex h-24 w-full items-center justify-between border-b border-white/5 bg-[#070707]/90 px-10 backdrop-blur-3xl">
+      <div className="flex flex-1 items-center gap-10">
+        <div className="relative w-full max-w-lg hidden md:flex">
+          <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" />
           <Input
             type="search"
             placeholder="जिला/ब्लॉक/योजना खोजें..."
-            className="w-full bg-[#161C21] border-white/5 pl-10 h-12 rounded-2xl focus-visible:ring-[#07F1D6]"
+            className="w-full bg-[#161C21] border-white/10 pl-14 h-14 rounded-2xl focus-visible:ring-[#07F1D6] font-bold text-white transition-all focus:border-[#07F1D6]/40"
             onKeyDown={(e) => e.key === 'Enter' && handleIconClick("खोज")}
           />
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-6">
           <Select defaultValue="all" onValueChange={(val) => handleIconClick(`जिला: ${val}`)}>
-            <SelectTrigger className="w-[200px] h-12 bg-[#161C21] border-white/5 rounded-2xl text-[#07F1D6] font-bold">
-              <MapPin className="mr-2 h-4 w-4" />
+            <SelectTrigger className="w-[220px] h-14 bg-[#161C21] border-white/10 rounded-2xl text-[#07F1D6] font-black uppercase tracking-tight shadow-lg">
+              <MapPin className="mr-3 h-5 w-5" />
               <SelectValue placeholder="सभी जिले" />
             </SelectTrigger>
-            <SelectContent className="bg-[#14181B] border-white/10 text-white">
-              <SelectItem value="all">सभी जिले</SelectItem>
-              <SelectItem value="saharanpur">सहारनपुर</SelectItem>
-              <SelectItem value="muzaffarnagar">मुजफ्फरनगर</SelectItem>
-              <SelectItem value="lucknow">लखनऊ</SelectItem>
+            <SelectContent className="bg-[#14181B] border-white/10 text-white rounded-2xl shadow-2xl">
+              <SelectItem value="all" className="font-bold">सभी जिले (All Districts)</SelectItem>
+              <SelectItem value="saharanpur" className="font-bold">सहारनपुर (Saharanpur)</SelectItem>
+              <SelectItem value="muzaffarnagar" className="font-bold">मुजफ्फरनगर (Muzaffarnagar)</SelectItem>
+              <SelectItem value="lucknow" className="font-bold">लखनऊ (Lucknow)</SelectItem>
             </SelectContent>
           </Select>
         </div>
       </div>
-      <div className="flex items-center gap-6">
-        <div className="hidden lg:flex items-center gap-2 text-sm font-bold text-[#07F1D6] bg-[#07F1D6]/10 px-4 py-2 rounded-full border border-[#07F1D6]/20">
-          <CalendarIcon className="h-4 w-4" />
+      <div className="flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-4 text-sm font-black text-[#07F1D6] bg-[#07F1D6]/10 px-6 py-3 rounded-2xl border border-[#07F1D6]/20 shadow-lg neon-glow">
+          <CalendarIcon className="h-5 w-5" />
           <span>{currentDate}</span>
         </div>
-        <Button variant="ghost" size="icon" className="relative h-12 w-12 rounded-2xl bg-[#161C21] border border-white/5 hover:bg-[#07F1D6]/10 text-white group" onClick={() => handleIconClick("नोटिफिकेशन")}>
-          <Bell className="h-6 w-6 group-hover:text-[#07F1D6] transition-colors" />
-          <span className="absolute top-3 right-3 flex h-2.5 w-2.5 rounded-full bg-[#F71F26] neon-glow animate-pulse" />
+        <Button variant="ghost" size="icon" className="relative h-14 w-14 rounded-2xl bg-[#161C21] border border-white/5 hover:bg-[#07F1D6]/10 text-white group shadow-lg transition-all" onClick={() => handleIconClick("नोटिफिकेशन")}>
+          <Bell className="h-7 w-7 group-hover:text-[#07F1D6] transition-colors" />
+          <span className="absolute top-4 right-4 flex h-3 w-3 rounded-full bg-[#F71F26] neon-glow animate-pulse" />
         </Button>
-        <div className="flex items-center gap-4 pl-4 border-l border-white/5">
+        <div className="flex items-center gap-6 pl-6 border-l border-white/10">
           <div className="text-right hidden sm:block">
-            <p className="text-sm font-black text-white">मुख्य प्रशासक</p>
-            <p className="text-[10px] text-[#07F1D6] uppercase tracking-widest font-bold">ADMIN PANEL</p>
+            <p className="text-base font-black text-white tracking-tight">मुख्य प्रशासक</p>
+            <p className="text-[10px] text-[#07F1D6] uppercase tracking-[0.3em] font-black opacity-80">ADMIN PANEL</p>
           </div>
-          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-2xl bg-[#07F1D6] text-black hover:bg-[#07F1D6]/80" onClick={() => handleIconClick("प्रोफाइल")}>
-            <User className="h-6 w-6" />
+          <Button variant="ghost" size="icon" className="h-14 w-14 rounded-2xl bg-[#07F1D6] text-black hover:bg-[#07F1D6]/80 shadow-2xl shadow-[#07F1D6]/20 transition-all hover:scale-105 active:scale-95" onClick={() => handleIconClick("प्रोफाइल")}>
+            <User className="h-7 w-7" />
           </Button>
         </div>
       </div>

@@ -10,7 +10,6 @@ import {
   Users,
   FileText,
   Settings,
-  Menu,
 } from "lucide-react"
 import { 
   Sidebar, 
@@ -42,59 +41,59 @@ const footerItems = [
 export function DashboardSidebar() {
   const handleMenuClick = (label: string) => {
     toast({
-      title: `${label} सेक्शन`,
-      description: `आप अभी ${label} सेक्शन में हैं। यह डैशबोर्ड पूरी तरह से फंक्शनल है।`,
+      title: `${label} सेक्शन सक्रिय`,
+      description: `आप अभी ${label} सेक्शन में हैं। डैशबोर्ड अपडेट हो गया है।`,
     })
   }
 
   return (
-    <Sidebar className="border-r border-white/5 bg-[#070707]">
-      <SidebarHeader className="h-24 flex items-center px-8 border-b border-white/5">
-        <div className="flex items-center gap-4 cursor-pointer group" onClick={() => handleMenuClick("डैशबोर्ड")}>
-          <div className="p-3 bg-[#07F1D6] rounded-2xl text-black shadow-lg shadow-[#07F1D6]/20 group-hover:scale-110 transition-transform">
-            <Wheat className="h-7 w-7" />
+    <Sidebar className="border-r border-white/5 bg-[#070707] shadow-2xl">
+      <SidebarHeader className="h-28 flex items-center px-8 border-b border-white/5 bg-black/20">
+        <div className="flex items-center gap-5 cursor-pointer group" onClick={() => handleMenuClick("ग्रामीण विकास ट्रैकर")}>
+          <div className="p-3.5 bg-[#07F1D6] rounded-[1.2rem] text-black shadow-2xl shadow-[#07F1D6]/30 group-hover:scale-110 transition-all duration-500 rotate-3 group-hover:rotate-0">
+            <Wheat className="h-8 w-8" />
           </div>
           <div className="flex flex-col">
-            <span className="font-black text-lg tracking-tight text-white uppercase leading-none">ग्रामीण</span>
-            <span className="font-black text-lg tracking-tight text-[#07F1D6] uppercase leading-none">विकास ट्रैकर</span>
+            <span className="font-black text-xl tracking-tighter text-white uppercase leading-none">ग्रामीण</span>
+            <span className="font-black text-xl tracking-tighter text-[#07F1D6] uppercase leading-none mt-1">विकास ट्रैकर</span>
           </div>
         </div>
       </SidebarHeader>
-      <SidebarContent className="px-4 py-8">
+      <SidebarContent className="px-5 py-10">
         <SidebarGroup>
-          <SidebarGroupLabel className="text-gray-500 font-black uppercase tracking-widest text-[10px] mb-4">मुख्य कार्यक्षेत्र</SidebarGroupLabel>
-          <SidebarMenu className="gap-2">
+          <SidebarGroupLabel className="text-gray-500 font-black uppercase tracking-[0.3em] text-[10px] mb-8 ml-3">मुख्य कार्यक्षेत्र</SidebarGroupLabel>
+          <SidebarMenu className="gap-4">
             {menuItems.map((item) => (
               <SidebarMenuItem key={item.label}>
                 <SidebarMenuButton 
                   isActive={item.active} 
                   tooltip={item.label}
-                  className={`py-8 rounded-2xl transition-all ${
+                  className={`py-10 rounded-2xl transition-all duration-500 ${
                     item.active 
-                    ? "bg-[#07F1D6] text-black hover:bg-[#07F1D6]/90 shadow-xl shadow-[#07F1D6]/10" 
-                    : "text-gray-400 hover:bg-white/5 hover:text-[#07F1D6]"
+                    ? "bg-[#07F1D6] text-black hover:bg-[#07F1D6]/90 shadow-2xl shadow-[#07F1D6]/30 translate-x-1" 
+                    : "text-gray-400 hover:bg-white/5 hover:text-[#07F1D6] hover:translate-x-1"
                   }`}
                   onClick={() => handleMenuClick(item.label)}
                 >
-                  <item.icon className={`h-6 w-6 ${item.active ? "text-black" : ""}`} />
-                  <span className="text-base font-black uppercase tracking-tight ml-2">{item.label}</span>
+                  <item.icon className={`h-7 w-7 ${item.active ? "text-black" : "group-hover:text-[#07F1D6] transition-colors"}`} />
+                  <span className="text-lg font-black uppercase tracking-tight ml-4">{item.label}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter className="border-t border-white/5 p-6 bg-black/40">
-        <SidebarMenu className="gap-2">
+      <SidebarFooter className="border-t border-white/5 p-8 bg-black/40">
+        <SidebarMenu className="gap-4">
           {footerItems.map((item) => (
             <SidebarMenuItem key={item.label}>
               <SidebarMenuButton 
                 tooltip={item.label}
-                className="py-6 rounded-2xl text-gray-500 hover:bg-white/5 hover:text-[#07F1D6] transition-all"
+                className="py-8 rounded-2xl text-gray-500 hover:bg-white/5 hover:text-[#07F1D6] transition-all font-black uppercase tracking-widest"
                 onClick={() => handleMenuClick(item.label)}
               >
-                <item.icon className="h-5 w-5" />
-                <span className="text-sm font-bold ml-2">{item.label}</span>
+                <item.icon className="h-6 w-6" />
+                <span className="text-xs ml-4">{item.label}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
