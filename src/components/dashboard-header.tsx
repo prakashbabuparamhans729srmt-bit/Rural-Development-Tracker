@@ -1,3 +1,4 @@
+
 "use client"
 
 import { Search, Bell, User, MapPin, Calendar as CalendarIcon } from "lucide-react"
@@ -26,7 +27,7 @@ export function DashboardHeader() {
   const handleIconClick = (name: string) => {
     toast({
       title: `${name} एक्सेस किया गया`,
-      description: "यह मॉड्यूल रीयल-टाइम डेटा के साथ सक्रिय है।",
+      description: `सिस्टम ${name} मॉड्यूल को रीयल-टाइम डेटा के साथ सक्रिय कर रहा है।`,
     })
   }
 
@@ -39,13 +40,17 @@ export function DashboardHeader() {
           <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" />
           <Input
             type="search"
-            placeholder="जिला/ब्लॉक/योजना खोजें..."
+            placeholder="जिला/ब्लॉक/गांव/योजना खोजें..."
             className="w-full bg-[#161C21] border-white/10 pl-14 h-14 rounded-2xl focus-visible:ring-[#07F1D6] font-bold text-white transition-all focus:border-[#07F1D6]/40"
-            onKeyDown={(e) => e.key === 'Enter' && handleIconClick("खोज")}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                handleIconClick(`खोज: ${(e.target as HTMLInputElement).value}`)
+              }
+            }}
           />
         </div>
         <div className="flex items-center gap-6">
-          <Select defaultValue="all" onValueChange={(val) => handleIconClick(`जिला: ${val}`)}>
+          <Select defaultValue="all" onValueChange={(val) => handleIconClick(`जिला फ़िल्टर: ${val}`)}>
             <SelectTrigger className="w-[220px] h-14 bg-[#161C21] border-white/10 rounded-2xl text-[#07F1D6] font-black uppercase tracking-tight shadow-lg">
               <MapPin className="mr-3 h-5 w-5" />
               <SelectValue placeholder="सभी जिले" />
@@ -60,7 +65,7 @@ export function DashboardHeader() {
         </div>
       </div>
       <div className="flex items-center gap-8">
-        <div className="hidden lg:flex items-center gap-4 text-sm font-black text-[#07F1D6] bg-[#07F1D6]/10 px-6 py-3 rounded-2xl border border-[#07F1D6]/20 shadow-lg neon-glow">
+        <div className="hidden lg:flex items-center gap-4 text-sm font-black text-[#07F1D6] bg-[#07F1D6]/10 px-6 py-3 rounded-2xl border border-[#07F1D6]/20 shadow-lg neon-glow cursor-pointer" onClick={() => handleIconClick("कैलेंडर")}>
           <CalendarIcon className="h-5 w-5" />
           <span>{currentDate}</span>
         </div>

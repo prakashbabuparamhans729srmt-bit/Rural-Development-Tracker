@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -42,7 +43,7 @@ export function DashboardSidebar() {
   const handleMenuClick = (label: string) => {
     toast({
       title: `${label} सेक्शन सक्रिय`,
-      description: `आप अभी ${label} सेक्शन में हैं। डैशबोर्ड अपडेट हो गया है।`,
+      description: `सिस्टम अब ${label} सेक्शन के लिए डेटा सिंक और विज़ुअलाइज़ेशन रेंडर कर रहा है।`,
     })
   }
 

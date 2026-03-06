@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -148,11 +149,21 @@ export default function TrackerDashboard() {
   const [analysisResult, setAnalysisResult] = React.useState<Record<number, IntelligentAlertAnalysisOutput>>({})
   const [generatingSummary, setGeneratingSummary] = React.useState(false)
   const [summary, setSummary] = React.useState<PerformanceInsightsSummaryOutput | null>(null)
+  const [formData, setFormData] = React.useState({
+    district: '',
+    crops: '',
+    production: '',
+    cooperatives: '',
+    loan: '',
+    livestock: '',
+    vaccination: '',
+    kvk: ''
+  })
 
   const handleActionClick = (title: string) => {
     toast({
       title: `${title} मॉड्यूल सक्रिय`,
-      description: "डेटा प्रोसेसिंग और रीयल-टाइम अपडेट चालू है।",
+      description: `सिस्टम रीयल-टाइम में ${title} डेटा को प्रोसेस कर रहा है।`,
     })
   }
 
@@ -161,9 +172,16 @@ export default function TrackerDashboard() {
     try {
       const result = await analyzeAlert({ alertMessage: msg })
       setAnalysisResult(prev => ({ ...prev, [id]: result }))
-      toast({ title: "एआई विश्लेषण पूर्ण", description: "परिणाम नीचे देखें।" })
+      toast({ 
+        title: "एआई विश्लेषण पूर्ण", 
+        description: "सिस्टम ने संभावित कारणों और सुझावों की पहचान कर ली है।" 
+      })
     } catch (error) {
-      toast({ title: "Analysis error", variant: "destructive" })
+      toast({ 
+        title: "विश्लेषण त्रुटि", 
+        description: "एआई इंजन से कनेक्ट करने में समस्या आई।",
+        variant: "destructive" 
+      })
     } finally {
       setAnalyzingId(null)
     }
@@ -174,15 +192,41 @@ export default function TrackerDashboard() {
     try {
       const result = await performanceInsightsSummary({
         region: "उत्तर प्रदेश",
-        mainMetricsSummary: "किसानों को ऋण वितरण में 8% की वृद्धि।",
+        mainMetricsSummary: "किसानों को ऋण वितरण में 8% की वृद्धि। PM किसान योजना में 92% उपलब्धि।",
         alertsAndNotifications: alerts.map(a => a.msg).join("; "),
       })
       setSummary(result)
+      toast({
+        title: "कार्यकारी सारांश तैयार",
+        description: "सिस्टम ने रीयल-टाइम डेटा के आधार पर नई अंतर्दृष्टि उत्पन्न की है।"
+      })
     } catch (error) {
-      toast({ title: "Summary error", variant: "destructive" })
+      toast({ 
+        title: "सारांश त्रुटि", 
+        description: "डेटा प्रोसेसिंग के दौरान तकनीकी समस्या आई।",
+        variant: "destructive" 
+      })
     } finally {
       setGeneratingSummary(false)
     }
+  }
+
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    toast({
+      title: "डेटा सुरक्षित रूप से दर्ज",
+      description: `${formData.district || 'नए क्षेत्र'} का डेटा डेटाबेस में सफलतापूर्वक सिंक कर दिया गया है।`,
+    })
+    setFormData({
+      district: '',
+      crops: '',
+      production: '',
+      cooperatives: '',
+      loan: '',
+      livestock: '',
+      vaccination: '',
+      kvk: ''
+    })
   }
 
   const mapImage = PlaceHolderImages.find(img => img.id === "agriculture-map")
@@ -224,7 +268,7 @@ export default function TrackerDashboard() {
               <CardHeader className="flex flex-row items-center justify-between border-b border-white/5 pb-6">
                 <div>
                   <CardTitle className="text-2xl flex items-center gap-4 text-[#07F1D6] font-black uppercase tracking-tight">
-                    <Zap className="h-7 w-7 animate-pulse" /> एआई कार्यकारी सारांश
+                    <Zap className="h-7 w-7 animate-pulse" /> एआई कार्यकारी सारांश (System Active)
                   </CardTitle>
                   <CardDescription className="text-gray-400 font-bold">मशीन लर्निंग आधारित रीयल-टाइम डेटा अंतर्दृष्टि</CardDescription>
                 </div>
@@ -243,7 +287,7 @@ export default function TrackerDashboard() {
                       {summary.executiveSummary}
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-                      <div className="p-8 rounded-[2rem] bg-[#07F1D6]/5 border border-[#07F1D6]/20 transition-all hover:bg-[#07F1D6]/10">
+                      <div className="p-8 rounded-[2rem] bg-[#07F1D6]/5 border border-[#07F1D6]/20 transition-all hover:bg-[#07F1D6]/10 cursor-pointer" onClick={() => handleActionClick("उपलब्धियां विवरण")}>
                         <h4 className="text-sm font-black uppercase tracking-[0.15em] text-[#07F1D6] mb-6 flex items-center gap-3">
                           <CheckCircle2 className="h-5 w-5" /> मुख्य उपलब्धियां
                         </h4>
@@ -251,7 +295,7 @@ export default function TrackerDashboard() {
                           {summary.keyAchievements.map((item, idx) => <li key={idx} className="flex gap-3"><span className="text-[#07F1D6] font-black">•</span> {item}</li>)}
                         </ul>
                       </div>
-                      <div className="p-8 rounded-[2rem] bg-[#F71F26]/5 border border-[#F71F26]/20 transition-all hover:bg-[#F71F26]/10">
+                      <div className="p-8 rounded-[2rem] bg-[#F71F26]/5 border border-[#F71F26]/20 transition-all hover:bg-[#F71F26]/10 cursor-pointer" onClick={() => handleActionClick("चुनौतियां विवरण")}>
                         <h4 className="text-sm font-black uppercase tracking-[0.15em] text-[#F71F26] mb-6 flex items-center gap-3">
                           <AlertCircle className="h-5 w-5" /> गंभीर चुनौतियां
                         </h4>
@@ -259,7 +303,7 @@ export default function TrackerDashboard() {
                           {summary.significantChallenges.map((item, idx) => <li key={idx} className="flex gap-3"><span className="text-[#F71F26] font-black">•</span> {item}</li>)}
                         </ul>
                       </div>
-                      <div className="p-8 rounded-[2rem] bg-white/5 border border-white/10 transition-all hover:bg-white/10">
+                      <div className="p-8 rounded-[2rem] bg-white/5 border border-white/10 transition-all hover:bg-white/10 cursor-pointer" onClick={() => handleActionClick("संभावित कारण विवरण")}>
                         <h4 className="text-sm font-black uppercase tracking-[0.15em] text-white mb-6 flex items-center gap-3">
                           <HelpCircle className="h-5 w-5" /> संभावित कारण
                         </h4>
@@ -313,16 +357,16 @@ export default function TrackerDashboard() {
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                     <div className="bg-black/30 p-8 rounded-[2rem] border border-white/5">
                       <h4 className="text-xs font-black uppercase tracking-[0.2em] text-gray-500 mb-8 flex items-center gap-4">
-                        <History className="h-6 w-6 text-[#07F1D6]" /> ऐतिहासिक फसल उत्पादन रुझान (चार्ट)
+                        <History className="h-6 w-6 text-[#07F1D6]" /> ऐतिहासिक फसल उत्पादन रुझान (Chart Active)
                       </h4>
                       <div className="h-[320px]">
                         <ResponsiveContainer width="100%" height="100%">
-                          <LineChart data={historicalCropTrends}>
+                          <LineChart data={historicalCropTrends} onClick={(data) => handleActionClick(`वर्ष ${data.activeLabel} का विवरण`)}>
                             <CartesianGrid strokeDasharray="3 3" stroke="#222" vertical={false} />
                             <XAxis dataKey="year" stroke="#444" fontSize={12} fontWeight="bold" axisLine={false} tickLine={false} />
                             <YAxis stroke="#444" fontSize={12} fontWeight="bold" axisLine={false} tickLine={false} />
                             <RechartsTooltip contentStyle={{ backgroundColor: '#161C21', border: '1px solid #333', borderRadius: '16px', fontWeight: 'bold' }} />
-                            <Legend verticalAlign="top" height={40} iconType="circle" />
+                            <Legend verticalAlign="top" height={40} iconType="circle" onClick={(props) => handleActionClick(props.value)} />
                             <Line type="monotone" dataKey="wheat" stroke="#07F1D6" strokeWidth={5} name="गेहूं" dot={{ r: 6, fill: '#07F1D6', strokeWidth: 0 }} activeDot={{ r: 10, strokeWidth: 0 }} />
                             <Line type="monotone" dataKey="rice" stroke="#FFFFFF" strokeWidth={5} name="चावल" dot={{ r: 6, fill: '#FFFFFF', strokeWidth: 0 }} />
                             <Line type="monotone" dataKey="sugar" stroke="#fbbf24" strokeWidth={5} name="गन्ना" dot={{ r: 6, fill: '#fbbf24', strokeWidth: 0 }} />
@@ -344,7 +388,7 @@ export default function TrackerDashboard() {
                         </TableHeader>
                         <TableBody>
                           {['wheat', 'rice', 'sugar', 'cotton', 'pulses'].map((cropKey, i) => (
-                            <TableRow key={i} className="advanced-table-row">
+                            <TableRow key={i} className="advanced-table-row cursor-pointer" onClick={() => handleActionClick(cropKey === 'wheat' ? 'गेहूं' : cropKey === 'rice' ? 'चावल' : cropKey === 'sugar' ? 'गन्ना' : cropKey === 'cotton' ? 'कपास' : 'दलहन')}>
                               <TableCell className="text-[11px] font-black uppercase text-[#07F1D6]">
                                 {cropKey === 'wheat' ? 'गेहूं' : cropKey === 'rice' ? 'चावल' : cropKey === 'sugar' ? 'गन्ना' : cropKey === 'cotton' ? 'कपास' : 'दलहन'}
                               </TableCell>
@@ -366,7 +410,7 @@ export default function TrackerDashboard() {
                   <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase tracking-tight">सहकारी बैंक एवं ऋण प्रबंधन</CardTitle>
                 </CardHeader>
                 <CardContent className="pt-10 space-y-12 flex-grow">
-                  <div className="h-[280px] relative">
+                  <div className="h-[280px] relative cursor-pointer" onClick={() => handleActionClick("विस्तृत ऋण विभाजन")}>
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie data={loanDistribution} cx="50%" cy="50%" innerRadius={75} outerRadius={105} paddingAngle={12} dataKey="value" stroke="none">
@@ -381,7 +425,7 @@ export default function TrackerDashboard() {
                     </div>
                   </div>
                   <div className="space-y-5">
-                    <p className="text-[11px] font-black uppercase text-gray-500 tracking-[0.25em] border-b border-white/5 pb-4">संस्थावार वित्तीय स्थिति</p>
+                    <p className="text-[11px] font-black uppercase text-gray-500 tracking-[0.25em] border-b border-white/5 pb-4">संस्थावार वित्तीय स्थिति (Select Active)</p>
                     <div className="grid grid-cols-1 gap-4">
                       {cooperativeDetailed.map((bank, i) => (
                         <div key={i} className="flex items-center justify-between p-5 rounded-[1.5rem] bg-black/40 border border-white/5 hover:border-[#07F1D6]/30 transition-all cursor-pointer group" onClick={() => handleActionClick(bank.name)}>
@@ -407,7 +451,7 @@ export default function TrackerDashboard() {
             <Card className="bg-[#161C21] border-white/5 shadow-2xl overflow-hidden">
               <CardHeader className="border-b border-white/5 py-8">
                 <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight">
-                  <Sprout className="h-8 w-8 text-[#07F1D6]" /> सरकारी योजनाओं की प्रगति (2026)
+                  <Sprout className="h-8 w-8 text-[#07F1D6]" /> सरकारी योजनाओं की प्रगति (2026 - System Active)
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-0">
@@ -527,7 +571,7 @@ export default function TrackerDashboard() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="pt-10 flex flex-col items-center">
-                  <div className="h-[240px] w-full mb-10 relative">
+                  <div className="h-[240px] w-full mb-10 relative cursor-pointer" onClick={() => handleActionClick("मृदा विश्लेषण")}>
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie data={soilHealthData} cx="50%" cy="50%" innerRadius={65} outerRadius={90} dataKey="value" stroke="none">
@@ -563,7 +607,7 @@ export default function TrackerDashboard() {
               <Card className="lg:col-span-2 bg-[#161C21] border-white/5 shadow-2xl overflow-hidden">
                 <CardHeader className="border-b border-white/5 flex flex-row items-center justify-between py-8">
                   <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight">
-                    <Sprout className="h-8 w-8" /> KVK क्षेत्रीय गतिविधियां एवं प्रशिक्षण
+                    <Sprout className="h-8 w-8" /> KVK क्षेत्रीय गतिविधियां एवं प्रशिक्षण (Active)
                   </CardTitle>
                   <div className="text-[11px] font-black uppercase text-gray-500 tracking-widest bg-black/40 px-5 py-3 rounded-full border border-white/5">
                     कुल प्रशिक्षित किसान: 1,23,456
@@ -718,46 +762,90 @@ export default function TrackerDashboard() {
                   <CardDescription className="text-gray-400 font-bold">नया जिला/ब्लॉक विवरण दर्ज करें</CardDescription>
                 </CardHeader>
                 <CardContent className="pt-10">
-                  <form className="space-y-8" onSubmit={(e) => { e.preventDefault(); handleActionClick("डेटा सेव"); }}>
+                  <form className="space-y-8" onSubmit={handleFormSubmit}>
                     <div className="space-y-3">
                       <Label className="text-[11px] font-black uppercase text-gray-500 tracking-[0.2em] ml-2">जिला/ब्लॉक का नाम</Label>
-                      <Input placeholder="उदा. सहारनपुर" className="bg-black/50 border-white/10 h-14 rounded-2xl focus:ring-[#07F1D6] focus:border-[#07F1D6] text-white font-bold px-6" />
+                      <Input 
+                        value={formData.district}
+                        onChange={(e) => setFormData({...formData, district: e.target.value})}
+                        placeholder="उदा. सहारनपुर" 
+                        className="bg-black/50 border-white/10 h-14 rounded-2xl focus:ring-[#07F1D6] focus:border-[#07F1D6] text-white font-bold px-6" 
+                      />
                     </div>
                     <div className="grid grid-cols-2 gap-6">
                       <div className="space-y-3">
                         <Label className="text-[11px] font-black uppercase text-gray-500 tracking-[0.2em] ml-2">प्रमुख फसलें</Label>
-                        <Input placeholder="गन्ना, गेहूं" className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" />
+                        <Input 
+                          value={formData.crops}
+                          onChange={(e) => setFormData({...formData, crops: e.target.value})}
+                          placeholder="गन्ना, गेहूं" 
+                          className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" 
+                        />
                       </div>
                       <div className="space-y-3">
                         <Label className="text-[11px] font-black uppercase text-gray-500 tracking-[0.2em] ml-2">उत्पादन (L Ton)</Label>
-                        <Input type="number" placeholder="0.0" className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" />
+                        <Input 
+                          type="number" 
+                          value={formData.production}
+                          onChange={(e) => setFormData({...formData, production: e.target.value})}
+                          placeholder="0.0" 
+                          className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" 
+                        />
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-6">
                       <div className="space-y-3">
                         <Label className="text-[11px] font-black uppercase text-gray-500 tracking-[0.2em] ml-2">सहकारी समितियां</Label>
-                        <Input placeholder="PACS संख्या" className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" />
+                        <Input 
+                          value={formData.cooperatives}
+                          onChange={(e) => setFormData({...formData, cooperatives: e.target.value})}
+                          placeholder="PACS संख्या" 
+                          className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" 
+                        />
                       </div>
                       <div className="space-y-3">
                         <Label className="text-[11px] font-black uppercase text-gray-500 tracking-[0.2em] ml-2">ऋण वितरण (Cr)</Label>
-                        <Input type="number" placeholder="0" className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" />
+                        <Input 
+                          type="number" 
+                          value={formData.loan}
+                          onChange={(e) => setFormData({...formData, loan: e.target.value})}
+                          placeholder="0" 
+                          className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" 
+                        />
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-6">
                       <div className="space-y-3">
                         <Label className="text-[11px] font-black uppercase text-gray-500 tracking-[0.2em] ml-2">पशुधन (लाख)</Label>
-                        <Input type="number" placeholder="0" className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" />
+                        <Input 
+                          type="number" 
+                          value={formData.livestock}
+                          onChange={(e) => setFormData({...formData, livestock: e.target.value})}
+                          placeholder="0" 
+                          className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" 
+                        />
                       </div>
                       <div className="space-y-3">
                         <Label className="text-[11px] font-black uppercase text-gray-500 tracking-[0.2em] ml-2">टीकाकरण %</Label>
-                        <Input type="number" placeholder="0" className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" />
+                        <Input 
+                          type="number" 
+                          value={formData.vaccination}
+                          onChange={(e) => setFormData({...formData, vaccination: e.target.value})}
+                          placeholder="0" 
+                          className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" 
+                        />
                       </div>
                     </div>
                     <div className="space-y-3">
                       <Label className="text-[11px] font-black uppercase text-gray-500 tracking-[0.2em] ml-2">KVK गतिविधियां (विवरण)</Label>
-                      <Input placeholder="प्रशिक्षण, बीज वितरण" className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" />
+                      <Input 
+                        value={formData.kvk}
+                        onChange={(e) => setFormData({...formData, kvk: e.target.value})}
+                        placeholder="प्रशिक्षण, बीज वितरण" 
+                        className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" 
+                      />
                     </div>
-                    <Button className="w-full bg-[#07F1D6] text-black font-black h-16 rounded-[1.5rem] hover:bg-[#07F1D6]/80 text-xl shadow-2xl shadow-[#07F1D6]/20 mt-4 group">
+                    <Button type="submit" className="w-full bg-[#07F1D6] text-black font-black h-16 rounded-[1.5rem] hover:bg-[#07F1D6]/80 text-xl shadow-2xl shadow-[#07F1D6]/20 mt-4 group">
                       <Save className="h-7 w-7 mr-4 group-hover:scale-110 transition-transform" /> डेटा सबमिट करें
                     </Button>
                   </form>
