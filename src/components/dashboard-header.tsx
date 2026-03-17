@@ -17,7 +17,11 @@ import { useLanguage } from "@/components/language-context"
 import { languages, Language } from "@/lib/translations"
 import { useTheme } from "next-themes"
 
-export function DashboardHeader() {
+interface DashboardHeaderProps {
+  onSearchChange?: (val: string) => void
+}
+
+export function DashboardHeader({ onSearchChange }: DashboardHeaderProps) {
   const { t, language, setLanguage } = useLanguage()
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
@@ -38,6 +42,12 @@ export function DashboardHeader() {
     })
   }
 
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value
+    setSearchVal(val)
+    if (onSearchChange) onSearchChange(val)
+  }
+
   const startVoiceSearch = () => {
     if (!('webkitSpeechRecognition' in window) && !('speechRecognition' in window)) {
       toast({ title: "Unsupported", description: "Voice recognition not supported." })
@@ -52,6 +62,7 @@ export function DashboardHeader() {
     recognition.onresult = (event: any) => {
       const transcript = event.results[0][0].transcript
       setSearchVal(transcript)
+      if (onSearchChange) onSearchChange(transcript)
       handleIconClick(`खोज: ${transcript}`)
     }
     recognition.start()
@@ -67,14 +78,9 @@ export function DashboardHeader() {
           <Input
             type="search"
             value={searchVal}
-            onChange={(e) => setSearchVal(e.target.value)}
+            onChange={handleInputChange}
             placeholder={t.search}
             className="w-full bg-[#161C21] border-white/10 pl-14 pr-14 h-14 rounded-2xl focus-visible:ring-[#07F1D6] font-bold text-white transition-all focus:border-[#07F1D6]/40"
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                handleIconClick(`खोज: ${searchVal}`)
-              }
-            }}
           />
           <Button 
             variant="ghost" 

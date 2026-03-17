@@ -42,7 +42,9 @@ import {
   Wind,
   Milk,
   Stethoscope,
-  PieChart as PieChartIcon
+  PieChart as PieChartIcon,
+  Search as SearchIcon,
+  X
 } from "lucide-react"
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid, Legend } from "recharts"
 import Image from "next/image"
@@ -100,29 +102,11 @@ const schemeProgress = [
   { name: "PM मत्स्य संपदा योजना", beneficiaries: "89", budget: "2,345", expenditure: "2,109", achievement: "90%", status: "🟢" },
 ]
 
-const kccApplicationStats = [
-  { year: '2022', app: 345, approved: 312, amount: 28901 },
-  { year: '2023', app: 378, approved: 345, amount: 31234 },
-  { year: '2024', app: 412, approved: 378, amount: 34567 },
-  { year: '2025', app: 445, approved: 412, amount: 37890 },
-  { year: '2026', app: 478, approved: 445, amount: 41234 },
-]
-
-const soilHealthCoverage = [
-  { state: "उत्तर प्रदेश", samples: "45.6", cards: "38.9", coverage: "85%" },
-  { state: "महाराष्ट्र", samples: "34.5", cards: "31.2", coverage: "90%" },
-  { state: "मध्य प्रदेश", samples: "28.9", cards: "26.7", coverage: "92%" },
-  { state: "राजस्थान", samples: "23.4", cards: "19.8", coverage: "84%" },
-  { state: "बिहार", samples: "18.9", cards: "12.3", coverage: "65%" },
-]
-
 const alerts = [
   { id: 1, type: "critical", msg: "🔴 क्रिटिकल: ग्रामीण बैंकों (RRB) का NPA 8.9%, तत्काल सुधार आवश्यक" },
   { id: 2, type: "critical", msg: "🔴 क्रिटिकल: बिहार में पशु टीकाकरण 65% (राष्ट्रीय औसत 78% से कम)" },
   { id: 3, type: "warning", msg: "🟡 चेतावनी: PM फसल बीमा योजना में 80% लक्ष्य, 20% किसान अभी तक कवर नहीं" },
   { id: 4, type: "warning", msg: "🟡 चेतावनी: पंजाब में भूजल स्तर में 2.5 मीटर/वर्ष की गिरावट" },
-  { id: 5, type: "info", msg: "🟢 सूचना: PM किसान सम्मान निधि ने 92% लक्ष्य प्राप्त किया" },
-  { id: 6, type: "info", msg: "🟢 सूचना: मध्य प्रदेश में सोयाबीन उत्पादन 15% बढ़ा" },
 ]
 
 const loanDistribution = [
@@ -145,6 +129,12 @@ export default function TrackerDashboard() {
   const [analysisResult, setAnalysisResult] = React.useState<Record<number, IntelligentAlertAnalysisOutput>>({})
   const [generatingSummary, setGeneratingSummary] = React.useState(false)
   const [summary, setSummary] = React.useState<PerformanceInsightsSummaryOutput | null>(null)
+  
+  // Search States
+  const [searchQuery, setSearchQuery] = React.useState("")
+  const [searchResults, setSearchResults] = React.useState<{type: string, title: string, context: string}[]>([])
+  const [isSearchOpen, setIsSearchOpen] = React.useState(false)
+
   const [formData, setFormData] = React.useState({
     district: '',
     crops: '',
@@ -155,6 +145,49 @@ export default function TrackerDashboard() {
     vaccination: '',
     kvk: ''
   })
+
+  // Advanced Search Crawler Logic
+  React.useEffect(() => {
+    if (searchQuery.trim().length < 2) {
+      setSearchResults([])
+      setIsSearchOpen(false)
+      return
+    }
+
+    const results: {type: string, title: string, context: string}[] = []
+    const q = searchQuery.toLowerCase()
+
+    // Search Districts
+    districtAgricultureData.forEach(d => {
+      if (d.district.toLowerCase().includes(q) || d.crop.toLowerCase().includes(q)) {
+        results.push({ type: "Agriculture", title: d.district, context: `${d.crop} Yield: ${d.yield}` })
+      }
+    })
+
+    // Search Banks
+    cooperativeDetailed.forEach(b => {
+      if (b.name.toLowerCase().includes(q)) {
+        results.push({ type: "Banking", title: b.name, context: `Loan: ₹${b.loan} Cr, NPA: ${b.npa}` })
+      }
+    })
+
+    // Search Schemes
+    schemeProgress.forEach(s => {
+      if (s.name.toLowerCase().includes(q)) {
+        results.push({ type: "Government Scheme", title: s.name, context: `Achievement: ${s.achievement}` })
+      }
+    })
+
+    // Search Livestock
+    animalHusbandryData.forEach(l => {
+      if (l.state.toLowerCase().includes(q)) {
+        results.push({ type: "Livestock", title: l.state, context: `Milk: ${l.milk} L Ton` })
+      }
+    })
+
+    setSearchResults(results)
+    setIsSearchOpen(true)
+  }, [searchQuery])
 
   const metrics = [
     { label: t.metrics.farmers, value: "12.3 Cr", sub: "▲ 2.3% YoY", icon: Users, color: "text-[#07F1D6]" },
@@ -239,9 +272,51 @@ export default function TrackerDashboard() {
       <div className="flex min-h-screen w-full bg-background text-foreground selection:bg-[#07F1D6] selection:text-black transition-colors duration-300">
         <DashboardSidebar />
         <SidebarInset className="bg-transparent">
-          <DashboardHeader />
-          <main className="p-4 md:p-8 space-y-12 max-w-[1750px] mx-auto w-full">
+          <DashboardHeader onSearchChange={setSearchQuery} />
+          
+          <main className="p-4 md:p-8 space-y-12 max-w-[1750px] mx-auto w-full relative">
             
+            {/* SEARCH RESULTS OVERLAY (Command B.3) */}
+            {isSearchOpen && (
+              <div className="absolute top-0 left-0 right-0 z-[100] px-4 md:px-8">
+                <Card className="bg-[#161C21]/95 backdrop-blur-3xl border-[#07F1D6]/30 shadow-2xl rounded-[2.5rem] overflow-hidden max-h-[500px] flex flex-col">
+                  <CardHeader className="bg-black/40 border-b border-white/5 flex flex-row items-center justify-between p-6">
+                    <div className="flex items-center gap-3">
+                      <SearchIcon className="h-6 w-6 text-[#07F1D6]" />
+                      <CardTitle className="text-lg font-black uppercase tracking-tight">Search Results: "{searchQuery}"</CardTitle>
+                    </div>
+                    <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(false)} className="text-gray-400 hover:text-white">
+                      <X className="h-6 w-6" />
+                    </Button>
+                  </CardHeader>
+                  <CardContent className="p-0 overflow-auto">
+                    {searchResults.length > 0 ? (
+                      <div className="divide-y divide-white/5">
+                        {searchResults.map((res, idx) => (
+                          <div 
+                            key={idx} 
+                            className="p-6 hover:bg-[#07F1D6]/5 cursor-pointer transition-all group flex justify-between items-center"
+                            onClick={() => { setIsSearchOpen(false); handleActionClick(res.title); }}
+                          >
+                            <div>
+                              <Badge variant="outline" className="mb-2 border-[#07F1D6]/30 text-[#07F1D6] text-[10px] font-black">{res.type}</Badge>
+                              <h4 className="text-lg font-bold text-white group-hover:text-[#07F1D6] transition-colors">{res.title}</h4>
+                              <p className="text-sm text-gray-500 font-medium">{res.context}</p>
+                            </div>
+                            <ExternalLink className="h-5 w-5 text-gray-700 group-hover:text-[#07F1D6] transition-all" />
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="py-20 text-center">
+                        <p className="text-gray-500 font-black uppercase tracking-widest italic">No results found in any system corner.</p>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
             {/* 1. TOP CARDS - KEY METRICS */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {metrics.map((m, i) => (
@@ -265,7 +340,7 @@ export default function TrackerDashboard() {
               ))}
             </div>
 
-            {/* 2. AI EXECUTIVE SUMMARY - DYNAMIC INSIGHTS */}
+            {/* 2. AI EXECUTIVE SUMMARY */}
             <Card className="bg-card/90 backdrop-blur-3xl border-[#07F1D6]/30 neon-glow relative overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#07F1D6] to-transparent opacity-50" />
               <CardHeader className="flex flex-row items-center justify-between border-b border-white/5 pb-6">
@@ -324,7 +399,7 @@ export default function TrackerDashboard() {
               </CardContent>
             </Card>
 
-            {/* 3. GEOGRAPHIC & PRODUCTION TRENDS - MAP VIEW */}
+            {/* 3. GEOGRAPHIC & PRODUCTION TRENDS */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-12">
               <Card className="xl:col-span-2 bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl overflow-hidden">
                 <CardHeader className="border-b border-white/5 flex flex-row items-center justify-between py-6">
@@ -485,7 +560,7 @@ export default function TrackerDashboard() {
               </CardContent>
             </Card>
 
-            {/* 5. DISTRICT AGRICULTURE & LIVESTOCK - DUAL VIEW */}
+            {/* 5. DISTRICT AGRICULTURE & LIVESTOCK */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
               <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl overflow-hidden">
                 <CardHeader className="border-b border-white/5 py-8">
@@ -651,70 +726,7 @@ export default function TrackerDashboard() {
               </Card>
             </div>
 
-            {/* 7. KCC & SOIL HISTORICAL TABLES - DUAL VIEW */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-              <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl overflow-hidden">
-                <CardHeader className="border-b border-white/5 py-8">
-                  <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight">
-                    <TrendingUp className="h-8 w-8 text-[#07F1D6]" /> KCC Applications & Trends (2022-2026)
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-0">
-                  <Table>
-                    <TableHeader className="bg-white/5">
-                      <TableRow className="border-white/10">
-                        <TableHead className="text-[12px] font-black uppercase py-5 pl-8">YEAR</TableHead>
-                        <TableHead className="text-right text-[12px] font-black uppercase py-5">APPS (L)</TableHead>
-                        <TableHead className="text-right text-[12px] font-black uppercase py-5">APPROVED (L)</TableHead>
-                        <TableHead className="text-right text-[12px] font-black uppercase py-5 pr-8">AMOUNT (CR)</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {kccApplicationStats.map((row, i) => (
-                        <TableRow key={i} className="advanced-table-row cursor-pointer" onClick={() => handleActionClick(`KCC YEAR: ${row.year}`)}>
-                          <TableCell className="text-base font-black text-[#07F1D6] pl-8 py-6">{row.year}</TableCell>
-                          <TableCell className="text-right text-base font-mono font-bold text-white dark:text-gray-200 py-6">{row.app}</TableCell>
-                          <TableCell className="text-right text-base font-mono font-bold text-gray-400 py-6">{row.approved}</TableCell>
-                          <TableCell className="text-right text-base font-black text-[#07F1D6] pr-8 py-6">₹{row.amount.toLocaleString()}</TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl overflow-hidden">
-                <CardHeader className="border-b border-white/5 py-8">
-                  <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight">
-                    <PieChartIcon className="h-8 w-8 text-[#07F1D6]" /> Soil Health Card Coverage Analysis
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-0">
-                  <Table>
-                    <TableHeader className="bg-white/5">
-                      <TableRow className="border-white/10">
-                        <TableHead className="text-[12px] font-black uppercase py-5 pl-8">STATE</TableHead>
-                        <TableHead className="text-right text-[12px] font-black uppercase py-5">SAMPLES (L)</TableHead>
-                        <TableHead className="text-right text-[12px] font-black uppercase py-5">CARDS (L)</TableHead>
-                        <TableHead className="text-right text-[12px] font-black uppercase py-5 pr-8">COVERAGE (%)</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {soilHealthCoverage.map((row, i) => (
-                        <TableRow key={i} className="advanced-table-row cursor-pointer" onClick={() => handleActionClick(row.state)}>
-                          <TableCell className="text-base font-black text-white dark:text-gray-200 pl-8 py-6">{row.state}</TableCell>
-                          <TableCell className="text-right text-base font-mono font-bold text-gray-400 py-6">{row.samples}</TableCell>
-                          <TableCell className="text-right text-base font-mono font-bold text-gray-400 py-6">{row.cards}</TableCell>
-                          <TableCell className={`text-right text-base font-black pr-8 py-6 ${parseInt(row.coverage) < 70 ? 'text-[#F71F26]' : 'text-[#07F1D6]'}`}>{row.coverage}</TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* 8. ALERTS & DATA ENTRY FORM - CRITICAL OPS */}
+            {/* 8. ALERTS & DATA ENTRY FORM */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
               <Card className="lg:col-span-2 bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-2 h-full bg-[#F71F26] opacity-30" />
@@ -756,7 +768,7 @@ export default function TrackerDashboard() {
                 </CardContent>
               </Card>
 
-              {/* DATA ENTRY FORM - ADVANCED ENTRY */}
+              {/* DATA ENTRY FORM */}
               <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl border-t-8 border-[#07F1D6] rounded-[2.5rem]">
                 <CardHeader className="border-b border-white/5 py-8">
                   <CardTitle className="text-2xl flex items-center gap-5 text-[#07F1D6] font-black uppercase tracking-tight">
@@ -796,58 +808,6 @@ export default function TrackerDashboard() {
                         />
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-6">
-                      <div className="space-y-3">
-                        <Label className="text-[11px] font-black uppercase text-gray-500 tracking-[0.2em] ml-2">{t.form.coopCount}</Label>
-                        <Input 
-                          value={formData.cooperatives}
-                          onChange={(e) => setFormData({...formData, cooperatives: e.target.value})}
-                          placeholder="PACS Count" 
-                          className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" 
-                        />
-                      </div>
-                      <div className="space-y-3">
-                        <Label className="text-[11px] font-black uppercase text-gray-500 tracking-[0.2em] ml-2">{t.form.loanAmt}</Label>
-                        <Input 
-                          type="number" 
-                          value={formData.loan}
-                          onChange={(e) => setFormData({...formData, loan: e.target.value})}
-                          placeholder="0" 
-                          className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" 
-                        />
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-2 gap-6">
-                      <div className="space-y-3">
-                        <Label className="text-[11px] font-black uppercase text-gray-500 tracking-[0.2em] ml-2">{t.form.livestockCount}</Label>
-                        <Input 
-                          type="number" 
-                          value={formData.livestock}
-                          onChange={(e) => setFormData({...formData, livestock: e.target.value})}
-                          placeholder="0" 
-                          className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" 
-                        />
-                      </div>
-                      <div className="space-y-3">
-                        <Label className="text-[11px] font-black uppercase text-gray-500 tracking-[0.2em] ml-2">{t.form.vaccination}</Label>
-                        <Input 
-                          type="number" 
-                          value={formData.vaccination}
-                          onChange={(e) => setFormData({...formData, vaccination: e.target.value})}
-                          placeholder="0" 
-                          className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" 
-                        />
-                      </div>
-                    </div>
-                    <div className="space-y-3">
-                      <Label className="text-[11px] font-black uppercase text-gray-500 tracking-[0.2em] ml-2">{t.form.kvkAct}</Label>
-                      <Input 
-                        value={formData.kvk}
-                        onChange={(e) => setFormData({...formData, kvk: e.target.value})}
-                        placeholder="Training, Seeds" 
-                        className="bg-black/50 border-white/10 h-14 rounded-2xl px-6" 
-                      />
-                    </div>
                     <Button type="submit" className="w-full bg-[#07F1D6] text-black font-black h-16 rounded-[1.5rem] hover:bg-[#07F1D6]/80 text-xl shadow-2xl shadow-[#07F1D6]/20 mt-4 group">
                       <Save className="h-7 w-7 mr-4 group-hover:scale-110 transition-transform" /> {t.form.submit}
                     </Button>
@@ -874,7 +834,7 @@ export default function TrackerDashboard() {
               </Card>
             </div>
 
-            {/* 9. QUICK ACTION BUTTONS - FLOATING LOOK */}
+            {/* 9. QUICK ACTION BUTTONS */}
             <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
               {[
                 { label: "CROP DATA", icon: Wheat },
@@ -899,16 +859,8 @@ export default function TrackerDashboard() {
                 <div className="h-16 w-16 bg-[#07F1D6] rounded-[1.5rem] flex items-center justify-center text-black font-black text-3xl shadow-2xl shadow-[#07F1D6]/40 rotate-3 transition-transform hover:rotate-0">G</div>
                 <div>
                   <p className="font-black text-2xl text-white dark:text-gray-200 tracking-tight">© 2026 {t.subtitle}</p>
-                  <p className="text-[11px] text-[#07F1D6] font-black uppercase tracking-[0.3em] mt-1">OPERATED BY GOI</p>
+                  <p className="text-[10px] text-[#07F1D6] font-black uppercase tracking-[0.3em] mt-1">OPERATED BY GOI</p>
                 </div>
-              </div>
-              <div className="flex flex-wrap gap-12 text-gray-500 font-black uppercase text-[11px] tracking-[0.2em]">
-                {["PRIVACY POLICY", "TERMS", "HELP", "SITEMAP"].map((link, i) => (
-                  <a key={i} href="#" onClick={(e) => { e.preventDefault(); handleActionClick(link); }} className="hover:text-[#07F1D6] transition-colors relative group">
-                    {link}
-                    <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-[#07F1D6] transition-all group-hover:w-full" />
-                  </a>
-                ))}
               </div>
             </div>
           </footer>
