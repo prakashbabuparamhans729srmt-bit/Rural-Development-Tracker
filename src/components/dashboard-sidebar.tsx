@@ -11,6 +11,9 @@ import {
   Users,
   FileText,
   Settings,
+  Moon,
+  Sun,
+  Monitor
 } from "lucide-react"
 import { 
   Sidebar, 
@@ -25,9 +28,17 @@ import {
 } from "@/components/ui/sidebar"
 import { toast } from "@/hooks/use-toast"
 import { useLanguage } from "@/components/language-context"
+import { useTheme } from "next-themes"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 export function DashboardSidebar() {
   const { t } = useLanguage()
+  const { setTheme } = useTheme()
 
   const menuItems = [
     { icon: LayoutDashboard, label: t.home, active: true },
@@ -36,11 +47,6 @@ export function DashboardSidebar() {
     { icon: Beef, label: t.live },
     { icon: Sprout, label: t.kvk },
     { icon: Users, label: t.rural },
-  ]
-
-  const footerItems = [
-    { icon: FileText, label: t.reports },
-    { icon: Settings, label: t.settings },
   ]
 
   const handleMenuClick = (label: string) => {
@@ -89,18 +95,41 @@ export function DashboardSidebar() {
       </SidebarContent>
       <SidebarFooter className="border-t border-white/5 p-8 bg-black/40">
         <SidebarMenu className="gap-4">
-          {footerItems.map((item) => (
-            <SidebarMenuItem key={item.label}>
-              <SidebarMenuButton 
-                tooltip={item.label}
-                className="py-8 rounded-2xl text-gray-500 hover:bg-white/5 hover:text-[#07F1D6] transition-all font-black uppercase tracking-widest"
-                onClick={() => handleMenuClick(item.label)}
-              >
-                <item.icon className="h-6 w-6" />
-                <span className="text-xs ml-4">{item.label}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
+          <SidebarMenuItem>
+            <SidebarMenuButton 
+              tooltip={t.reports}
+              className="py-8 rounded-2xl text-gray-500 hover:bg-white/5 hover:text-[#07F1D6] transition-all font-black uppercase tracking-widest"
+              onClick={() => handleMenuClick(t.reports)}
+            >
+              <FileText className="h-6 w-6" />
+              <span className="text-xs ml-4">{t.reports}</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          
+          <SidebarMenuItem>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <SidebarMenuButton 
+                  tooltip={t.settings}
+                  className="py-8 rounded-2xl text-gray-500 hover:bg-white/5 hover:text-[#07F1D6] transition-all font-black uppercase tracking-widest"
+                >
+                  <Settings className="h-6 w-6" />
+                  <span className="text-xs ml-4">{t.settings}</span>
+                </SidebarMenuButton>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="bg-[#14181B] border-white/10 text-white p-2 rounded-2xl w-48 shadow-2xl">
+                <DropdownMenuItem onClick={() => setTheme("light")} className="gap-3 font-bold cursor-pointer rounded-xl hover:bg-[#07F1D6]/10">
+                  <Sun className="h-4 w-4 text-orange-400" /> Light Mode
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setTheme("dark")} className="gap-3 font-bold cursor-pointer rounded-xl hover:bg-[#07F1D6]/10">
+                  <Moon className="h-4 w-4 text-[#07F1D6]" /> Dark Mode
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setTheme("system")} className="gap-3 font-bold cursor-pointer rounded-xl hover:bg-[#07F1D6]/10">
+                  <Monitor className="h-4 w-4 text-gray-400" /> System Default
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
