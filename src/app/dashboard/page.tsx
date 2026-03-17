@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useLanguage } from "@/components/language-context"
+import { AssistantChatbot } from "@/components/assistant-chatbot"
 import { 
   Table, 
   TableBody, 
@@ -235,16 +236,16 @@ export default function TrackerDashboard() {
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full bg-[#070707] text-white selection:bg-[#07F1D6] selection:text-black">
+      <div className="flex min-h-screen w-full bg-background text-foreground selection:bg-[#07F1D6] selection:text-black transition-colors duration-300">
         <DashboardSidebar />
-        <SidebarInset className="bg-[#070707]">
+        <SidebarInset className="bg-transparent">
           <DashboardHeader />
           <main className="p-4 md:p-8 space-y-12 max-w-[1750px] mx-auto w-full">
             
             {/* 1. TOP CARDS - KEY METRICS */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {metrics.map((m, i) => (
-                <Card key={i} className="bg-[#161C21] border-white/5 shadow-2xl transition-all duration-500 hover:scale-[1.02] hover:border-[#07F1D6]/40 group cursor-pointer overflow-hidden relative" onClick={() => handleActionClick(m.label)}>
+                <Card key={i} className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl transition-all duration-500 hover:scale-[1.02] hover:border-[#07F1D6]/40 group cursor-pointer overflow-hidden relative" onClick={() => handleActionClick(m.label)}>
                   <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl group-hover:bg-primary/10 transition-colors" />
                   <CardContent className="p-8 relative z-10">
                     <div className="flex items-center justify-between">
@@ -265,7 +266,7 @@ export default function TrackerDashboard() {
             </div>
 
             {/* 2. AI EXECUTIVE SUMMARY - DYNAMIC INSIGHTS */}
-            <Card className="bg-[#161C21]/90 backdrop-blur-3xl border-[#07F1D6]/30 neon-glow relative overflow-hidden">
+            <Card className="bg-card/90 backdrop-blur-3xl border-[#07F1D6]/30 neon-glow relative overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#07F1D6] to-transparent opacity-50" />
               <CardHeader className="flex flex-row items-center justify-between border-b border-white/5 pb-6">
                 <div>
@@ -306,7 +307,7 @@ export default function TrackerDashboard() {
                         </ul>
                       </div>
                       <div className="p-8 rounded-[2rem] bg-white/5 border border-white/10 transition-all hover:bg-white/10 cursor-pointer" onClick={() => handleActionClick(t.causes)}>
-                        <h4 className="text-sm font-black uppercase tracking-[0.15em] text-white mb-6 flex items-center gap-3">
+                        <h4 className="text-sm font-black uppercase tracking-[0.15em] text-white dark:text-gray-200 mb-6 flex items-center gap-3">
                           <HelpCircle className="h-5 w-5" /> {t.causes}
                         </h4>
                         <ul className="space-y-4 text-sm text-gray-300">
@@ -325,7 +326,7 @@ export default function TrackerDashboard() {
 
             {/* 3. GEOGRAPHIC & PRODUCTION TRENDS - MAP VIEW */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-12">
-              <Card className="xl:col-span-2 bg-[#161C21] border-white/5 shadow-2xl overflow-hidden">
+              <Card className="xl:col-span-2 bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl overflow-hidden">
                 <CardHeader className="border-b border-white/5 flex flex-row items-center justify-between py-6">
                   <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase tracking-tight">Geographic Data View</CardTitle>
                   <Button variant="ghost" size="icon" className="hover:bg-[#07F1D6]/10 text-[#07F1D6]" onClick={() => handleActionClick("विस्तृत मैप")}>
@@ -343,7 +344,7 @@ export default function TrackerDashboard() {
                         data-ai-hint={mapImage.imageHint}
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
                     <div className="absolute bottom-8 left-8 right-8 grid grid-cols-2 lg:grid-cols-3 gap-6 bg-black/70 backdrop-blur-2xl p-8 rounded-[2rem] border border-white/10">
                       {stateCropProduction.map((s, idx) => (
                         <div key={idx} className="text-xs group/item cursor-pointer" onClick={() => handleActionClick(s.state)}>
@@ -407,7 +408,7 @@ export default function TrackerDashboard() {
               </Card>
 
               {/* COOPERATIVE BANKS & LOAN DISTRIBUTION */}
-              <Card className="bg-[#161C21] border-white/5 shadow-2xl flex flex-col">
+              <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl flex flex-col">
                 <CardHeader className="border-b border-white/5 py-6">
                   <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase tracking-tight">{t.coop}</CardTitle>
                 </CardHeader>
@@ -450,7 +451,7 @@ export default function TrackerDashboard() {
             </div>
 
             {/* 4. GOVERNMENT SCHEME PROGRESS TABLE */}
-            <Card className="bg-[#161C21] border-white/5 shadow-2xl overflow-hidden">
+            <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl overflow-hidden">
               <CardHeader className="border-b border-white/5 py-8">
                 <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight">
                   <Sprout className="h-8 w-8 text-[#07F1D6]" /> Government Scheme Progress (2026)
@@ -486,7 +487,7 @@ export default function TrackerDashboard() {
 
             {/* 5. DISTRICT AGRICULTURE & LIVESTOCK - DUAL VIEW */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-              <Card className="bg-[#161C21] border-white/5 shadow-2xl overflow-hidden">
+              <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl overflow-hidden">
                 <CardHeader className="border-b border-white/5 py-8">
                   <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight">
                     <Wheat className="h-8 w-8 text-[#07F1D6]" /> District Wise Agriculture
@@ -518,7 +519,7 @@ export default function TrackerDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-[#161C21] border-white/5 shadow-2xl">
+              <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl">
                 <CardHeader className="border-b border-white/5 flex flex-row items-center justify-between py-8">
                   <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight">
                     <Beef className="h-8 w-8 text-[#07F1D6]" /> {t.live} Network
@@ -531,7 +532,7 @@ export default function TrackerDashboard() {
                   <div className="grid grid-cols-3 gap-6 mb-12 text-center">
                     {[
                       { label: "HOSPITALS", val: "12,345", icon: Stethoscope, color: "text-[#07F1D6]" },
-                      { label: "SUB-CENTERS", val: "25,678", icon: Stethoscope, color: "text-white" },
+                      { label: "SUB-CENTERS", val: "25,678", icon: Stethoscope, color: "text-white dark:text-gray-200" },
                       { label: "AI CENTERS", val: "78,901", icon: Zap, color: "text-[#07F1D6]" },
                     ].map((item, i) => (
                       <div key={i} className="p-6 rounded-[2rem] bg-black/50 border border-white/5 cursor-pointer hover:border-[#07F1D6]/40 transition-all hover:-translate-y-1 shadow-lg" onClick={() => handleActionClick(item.label)}>
@@ -566,7 +567,7 @@ export default function TrackerDashboard() {
 
             {/* 6. SOIL HEALTH & KVK ACTIVITIES */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-              <Card className="bg-[#161C21] border-white/5 shadow-2xl">
+              <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl">
                 <CardHeader className="border-b border-white/5 py-8">
                   <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight">
                     <Microscope className="h-8 w-8 text-[#07F1D6]" /> Soil Health & Fertilizer
@@ -606,7 +607,7 @@ export default function TrackerDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="lg:col-span-2 bg-[#161C21] border-white/5 shadow-2xl overflow-hidden">
+              <Card className="lg:col-span-2 bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl overflow-hidden">
                 <CardHeader className="border-b border-white/5 flex flex-row items-center justify-between py-8">
                   <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight">
                     <Sprout className="h-8 w-8 text-[#07F1D6]" /> {t.kvk} Regional Activities & Training
@@ -637,7 +638,7 @@ export default function TrackerDashboard() {
                       ].map((row, i) => (
                         <TableRow key={i} className="advanced-table-row cursor-pointer" onClick={() => handleActionClick(row.region)}>
                           <TableCell className="text-sm font-black py-6 pl-8 text-[#07F1D6]">{row.region}</TableCell>
-                          <TableCell className="text-right text-sm font-mono font-bold py-6 text-white">{row.kvk}</TableCell>
+                          <TableCell className="text-right text-sm font-mono font-bold py-6 text-white dark:text-gray-200">{row.kvk}</TableCell>
                           <TableCell className="text-right text-sm font-mono font-bold py-6 text-gray-400">{row.farmers}</TableCell>
                           <TableCell className="text-right text-sm font-mono font-bold py-6 text-[#07F1D6]">{row.seeds}</TableCell>
                           <TableCell className="text-right text-sm font-mono font-bold py-6 text-gray-400">{row.soil}</TableCell>
@@ -652,7 +653,7 @@ export default function TrackerDashboard() {
 
             {/* 7. KCC & SOIL HISTORICAL TABLES - DUAL VIEW */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-              <Card className="bg-[#161C21] border-white/5 shadow-2xl overflow-hidden">
+              <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl overflow-hidden">
                 <CardHeader className="border-b border-white/5 py-8">
                   <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight">
                     <TrendingUp className="h-8 w-8 text-[#07F1D6]" /> KCC Applications & Trends (2022-2026)
@@ -672,7 +673,7 @@ export default function TrackerDashboard() {
                       {kccApplicationStats.map((row, i) => (
                         <TableRow key={i} className="advanced-table-row cursor-pointer" onClick={() => handleActionClick(`KCC YEAR: ${row.year}`)}>
                           <TableCell className="text-base font-black text-[#07F1D6] pl-8 py-6">{row.year}</TableCell>
-                          <TableCell className="text-right text-base font-mono font-bold text-white py-6">{row.app}</TableCell>
+                          <TableCell className="text-right text-base font-mono font-bold text-white dark:text-gray-200 py-6">{row.app}</TableCell>
                           <TableCell className="text-right text-base font-mono font-bold text-gray-400 py-6">{row.approved}</TableCell>
                           <TableCell className="text-right text-base font-black text-[#07F1D6] pr-8 py-6">₹{row.amount.toLocaleString()}</TableCell>
                         </TableRow>
@@ -682,7 +683,7 @@ export default function TrackerDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-[#161C21] border-white/5 shadow-2xl overflow-hidden">
+              <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl overflow-hidden">
                 <CardHeader className="border-b border-white/5 py-8">
                   <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight">
                     <PieChartIcon className="h-8 w-8 text-[#07F1D6]" /> Soil Health Card Coverage Analysis
@@ -701,7 +702,7 @@ export default function TrackerDashboard() {
                     <TableBody>
                       {soilHealthCoverage.map((row, i) => (
                         <TableRow key={i} className="advanced-table-row cursor-pointer" onClick={() => handleActionClick(row.state)}>
-                          <TableCell className="text-base font-black text-white pl-8 py-6">{row.state}</TableCell>
+                          <TableCell className="text-base font-black text-white dark:text-gray-200 pl-8 py-6">{row.state}</TableCell>
                           <TableCell className="text-right text-base font-mono font-bold text-gray-400 py-6">{row.samples}</TableCell>
                           <TableCell className="text-right text-base font-mono font-bold text-gray-400 py-6">{row.cards}</TableCell>
                           <TableCell className={`text-right text-base font-black pr-8 py-6 ${parseInt(row.coverage) < 70 ? 'text-[#F71F26]' : 'text-[#07F1D6]'}`}>{row.coverage}</TableCell>
@@ -715,7 +716,7 @@ export default function TrackerDashboard() {
 
             {/* 8. ALERTS & DATA ENTRY FORM - CRITICAL OPS */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-              <Card className="lg:col-span-2 bg-[#161C21] border-white/5 shadow-2xl relative overflow-hidden">
+              <Card className="lg:col-span-2 bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-2 h-full bg-[#F71F26] opacity-30" />
                 <CardHeader className="border-b border-white/5 py-8">
                   <CardTitle className="text-2xl flex items-center gap-5 text-[#F71F26] font-black uppercase tracking-tight">
@@ -756,7 +757,7 @@ export default function TrackerDashboard() {
               </Card>
 
               {/* DATA ENTRY FORM - ADVANCED ENTRY */}
-              <Card className="bg-[#161C21] border-white/5 shadow-2xl border-t-8 border-[#07F1D6] rounded-[2.5rem]">
+              <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl border-t-8 border-[#07F1D6] rounded-[2.5rem]">
                 <CardHeader className="border-b border-white/5 py-8">
                   <CardTitle className="text-2xl flex items-center gap-5 text-[#07F1D6] font-black uppercase tracking-tight">
                     <FileSpreadsheet className="h-8 w-8 text-[#07F1D6]" /> {t.form.title}
@@ -882,7 +883,7 @@ export default function TrackerDashboard() {
                 { label: "SOIL TEST", icon: Droplets },
                 { label: "FARMER TRAINING", icon: Users },
               ].map((btn, i) => (
-                <Button key={i} variant="outline" className="h-28 bg-[#161C21] border-white/5 hover:border-[#07F1D6]/60 hover:bg-[#07F1D6]/10 flex flex-col gap-3 rounded-[2rem] group transition-all duration-500 shadow-xl" onClick={() => handleActionClick(btn.label)}>
+                <Button key={i} variant="outline" className="h-28 bg-card/80 border-white/5 hover:border-[#07F1D6]/60 hover:bg-[#07F1D6]/10 flex flex-col gap-3 rounded-[2rem] group transition-all duration-500 shadow-xl" onClick={() => handleActionClick(btn.label)}>
                   <btn.icon className="h-8 w-8 text-[#07F1D6] group-hover:scale-110 transition-transform duration-500" />
                   <span className="text-[11px] font-black uppercase tracking-[0.15em] text-gray-400 group-hover:text-[#07F1D6] transition-colors">{btn.label}</span>
                 </Button>
@@ -891,13 +892,13 @@ export default function TrackerDashboard() {
 
           </main>
           
-          <footer className="mt-24 border-t border-white/10 py-16 px-10 bg-[#070707] backdrop-blur-3xl relative">
+          <footer className="mt-24 border-t border-white/10 py-16 px-10 bg-background/90 backdrop-blur-3xl relative">
             <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
             <div className="max-w-[1750px] mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
               <div className="flex items-center gap-8">
                 <div className="h-16 w-16 bg-[#07F1D6] rounded-[1.5rem] flex items-center justify-center text-black font-black text-3xl shadow-2xl shadow-[#07F1D6]/40 rotate-3 transition-transform hover:rotate-0">G</div>
                 <div>
-                  <p className="font-black text-2xl text-white tracking-tight">© 2026 {t.subtitle}</p>
+                  <p className="font-black text-2xl text-white dark:text-gray-200 tracking-tight">© 2026 {t.subtitle}</p>
                   <p className="text-[11px] text-[#07F1D6] font-black uppercase tracking-[0.3em] mt-1">OPERATED BY GOI</p>
                 </div>
               </div>
@@ -911,6 +912,7 @@ export default function TrackerDashboard() {
               </div>
             </div>
           </footer>
+          <AssistantChatbot />
         </SidebarInset>
       </div>
     </SidebarProvider>

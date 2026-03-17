@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Search, Bell, User, MapPin, Calendar as CalendarIcon, Languages } from "lucide-react"
+import { Search, Bell, User, MapPin, Calendar as CalendarIcon, Languages, Mic, MicOff } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { 
@@ -15,11 +15,15 @@ import { useState, useEffect } from "react"
 import { toast } from "@/hooks/use-toast"
 import { useLanguage } from "@/components/language-context"
 import { languages, Language } from "@/lib/translations"
+import { useTheme } from "next-themes"
 
 export function DashboardHeader() {
   const { t, language, setLanguage } = useLanguage()
+  const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const [currentDate, setCurrentDate] = useState("")
+  const [isListening, setIsListening] = useState(false)
+  const [searchVal, setSearchVal] = useState("")
 
   useEffect(() => {
     setMounted(true)
@@ -34,6 +38,25 @@ export function DashboardHeader() {
     })
   }
 
+  const startVoiceSearch = () => {
+    if (!('webkitSpeechRecognition' in window) && !('speechRecognition' in window)) {
+      toast({ title: "Unsupported", description: "Voice recognition not supported." })
+      return
+    }
+    const SpeechRecognition = (window as any).webkitSpeechRecognition || (window as any).speechRecognition
+    const recognition = new SpeechRecognition()
+    recognition.lang = language === 'hi' ? 'hi-IN' : 'en-IN'
+    
+    recognition.onstart = () => setIsListening(true)
+    recognition.onend = () => setIsListening(false)
+    recognition.onresult = (event: any) => {
+      const transcript = event.results[0][0].transcript
+      setSearchVal(transcript)
+      handleIconClick(`खोज: ${transcript}`)
+    }
+    recognition.start()
+  }
+
   if (!mounted) return null
 
   return (
@@ -43,14 +66,24 @@ export function DashboardHeader() {
           <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" />
           <Input
             type="search"
+            value={searchVal}
+            onChange={(e) => setSearchVal(e.target.value)}
             placeholder={t.search}
-            className="w-full bg-[#161C21] border-white/10 pl-14 h-14 rounded-2xl focus-visible:ring-[#07F1D6] font-bold text-white transition-all focus:border-[#07F1D6]/40"
+            className="w-full bg-[#161C21] border-white/10 pl-14 pr-14 h-14 rounded-2xl focus-visible:ring-[#07F1D6] font-bold text-white transition-all focus:border-[#07F1D6]/40"
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
-                handleIconClick(`खोज: ${(e.target as HTMLInputElement).value}`)
+                handleIconClick(`खोज: ${searchVal}`)
               }
             }}
           />
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={startVoiceSearch}
+            className={`absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-xl transition-all ${isListening ? 'bg-[#F71F26]/20 text-[#F71F26] animate-pulse' : 'text-gray-500 hover:text-[#07F1D6]'}`}
+          >
+            {isListening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
+          </Button>
         </div>
         <div className="flex items-center gap-6">
           <Select defaultValue="all" onValueChange={(val) => handleIconClick(`जिला फ़िल्टर: ${val}`)}>
@@ -66,7 +99,6 @@ export function DashboardHeader() {
             </SelectContent>
           </Select>
 
-          {/* LANGUAGE SELECTOR */}
           <Select value={language} onValueChange={(val) => setLanguage(val as Language)}>
             <SelectTrigger className="w-[180px] h-14 bg-[#161C21] border-white/10 rounded-2xl text-white font-black uppercase tracking-tight shadow-lg hover:border-[#07F1D6]/50 transition-all">
               <Languages className="mr-3 h-5 w-5 text-[#07F1D6]" />
