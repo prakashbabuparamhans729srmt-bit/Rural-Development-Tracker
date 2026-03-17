@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Search, Bell, User, MapPin, Calendar as CalendarIcon } from "lucide-react"
+import { Search, Bell, User, MapPin, Calendar as CalendarIcon, Languages } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { 
@@ -13,16 +13,19 @@ import {
 } from "@/components/ui/select"
 import { useState, useEffect } from "react"
 import { toast } from "@/hooks/use-toast"
+import { useLanguage } from "@/components/language-context"
+import { languages, Language } from "@/lib/translations"
 
 export function DashboardHeader() {
+  const { t, language, setLanguage } = useLanguage()
   const [mounted, setMounted] = useState(false)
   const [currentDate, setCurrentDate] = useState("")
 
   useEffect(() => {
     setMounted(true)
     const d = new Date()
-    setCurrentDate(d.toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' }))
-  }, [])
+    setCurrentDate(d.toLocaleDateString(language === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' }))
+  }, [language])
 
   const handleIconClick = (name: string) => {
     toast({
@@ -40,7 +43,7 @@ export function DashboardHeader() {
           <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" />
           <Input
             type="search"
-            placeholder="जिला/ब्लॉक/गांव/योजना खोजें..."
+            placeholder={t.search}
             className="w-full bg-[#161C21] border-white/10 pl-14 h-14 rounded-2xl focus-visible:ring-[#07F1D6] font-bold text-white transition-all focus:border-[#07F1D6]/40"
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
@@ -53,13 +56,28 @@ export function DashboardHeader() {
           <Select defaultValue="all" onValueChange={(val) => handleIconClick(`जिला फ़िल्टर: ${val}`)}>
             <SelectTrigger className="w-[220px] h-14 bg-[#161C21] border-white/10 rounded-2xl text-[#07F1D6] font-black uppercase tracking-tight shadow-lg">
               <MapPin className="mr-3 h-5 w-5" />
-              <SelectValue placeholder="सभी जिले" />
+              <SelectValue placeholder={t.allDistricts} />
             </SelectTrigger>
             <SelectContent className="bg-[#14181B] border-white/10 text-white rounded-2xl shadow-2xl">
-              <SelectItem value="all" className="font-bold">सभी जिले (All Districts)</SelectItem>
+              <SelectItem value="all" className="font-bold">{t.allDistricts}</SelectItem>
               <SelectItem value="saharanpur" className="font-bold">सहारनपुर (Saharanpur)</SelectItem>
               <SelectItem value="muzaffarnagar" className="font-bold">मुजफ्फरनगर (Muzaffarnagar)</SelectItem>
               <SelectItem value="lucknow" className="font-bold">लखनऊ (Lucknow)</SelectItem>
+            </SelectContent>
+          </Select>
+
+          {/* LANGUAGE SELECTOR */}
+          <Select value={language} onValueChange={(val) => setLanguage(val as Language)}>
+            <SelectTrigger className="w-[180px] h-14 bg-[#161C21] border-white/10 rounded-2xl text-white font-black uppercase tracking-tight shadow-lg hover:border-[#07F1D6]/50 transition-all">
+              <Languages className="mr-3 h-5 w-5 text-[#07F1D6]" />
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="bg-[#14181B] border-white/10 text-white rounded-2xl shadow-2xl max-h-[400px]">
+              {languages.map((lang) => (
+                <SelectItem key={lang.code} value={lang.code} className="font-bold">
+                  {lang.nativeName} ({lang.name})
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </div>
