@@ -215,7 +215,7 @@ export default function TrackerDashboard() {
       setAnalysisResult(prev => ({ ...prev, [id]: result }))
       toast({ title: "एआई विश्लेषण पूर्ण", description: "सिस्टम ने संभावित कारणों और सुझावों की पहचान कर ली है।" })
     } catch (error) {
-      toast({ title: "विश्लेषण त्रुटि", description: "एआई इंजन से कनेक्ट करने में समस्या आई。", variant: "destructive" })
+      toast({ title: "विश्लेषण त्रुटि", description: "एआई इंजन से कनेक्ट करने में समस्या आई।", variant: "destructive" })
     } finally {
       setAnalyzingId(null)
     }
@@ -232,7 +232,7 @@ export default function TrackerDashboard() {
       setSummary(result)
       toast({ title: "कार्यकारी सारांश तैयार", description: "सिस्टम ने रीयल-टाइम डेटा के आधार पर नई अंतर्दृष्टि उत्पन्न की है।" })
     } catch (error) {
-      toast({ title: "सारांश त्रुटि", description: "डेटा प्रोसेसिंग के दौरान तकनीकी समस्या आई。", variant: "destructive" })
+      toast({ title: "सारांश त्रुटि", description: "डेटा प्रोसेसिंग के दौरान तकनीकी समस्या आई।", variant: "destructive" })
     } finally {
       setGeneratingSummary(false)
     }
