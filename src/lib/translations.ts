@@ -2,26 +2,26 @@
 export type Language = 'hi' | 'bn' | 'mr' | 'ta' | 'te' | 'gu' | 'pa' | 'kn' | 'ml' | 'as' | 'or' | 'ne' | 'ko' | 'mn' | 'br' | 'dg' | 'sd' | 'sat' | 'mai' | 'sa';
 
 export const languages: { code: Language; name: string; nativeName: string }[] = [
-  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी' },
-  { code: 'bn', name: 'Bengali', nativeName: 'বাংলা' },
-  { code: 'mr', name: 'Marathi', nativeName: 'मराठी' },
-  { code: 'ta', name: 'Tamil', nativeName: 'தமிழ்' },
-  { code: 'te', name: 'Telugu', nativeName: 'తెలుగు' },
-  { code: 'gu', name: 'Gujarati', nativeName: 'ગુજરાતી' },
-  { code: 'pa', name: 'Punjabi', nativeName: 'ਪੰਜਾਬੀ' },
-  { code: 'kn', name: 'Kannada', nativeName: 'ಕನ್ನಡ' },
-  { code: 'ml', name: 'Malayalam', nativeName: 'മലയാളം' },
-  { code: 'as', name: 'Assamese', nativeName: 'অসমীয়া' },
-  { code: 'or', name: 'Odia', nativeName: 'ଓଡ଼ିଆ' },
-  { code: 'ne', name: 'Nepali', nativeName: 'नेपाली' },
-  { code: 'ko', name: 'Konkani', nativeName: 'कोंकणी' },
-  { code: 'mn', name: 'Manipuri', nativeName: 'মৈতৈলোন' },
-  { code: 'br', name: 'Bodo', nativeName: 'बर\'' },
-  { code: 'dg', name: 'Dogri', nativeName: 'डोगरी' },
-  { code: 'sd', name: 'Sindhi', nativeName: 'सिंधी' },
-  { code: 'sat', name: 'Santhali', nativeName: 'संताली' },
-  { code: 'mai', name: 'Maithili', nativeName: 'मैथिली' },
-  { code: 'sa', name: 'Sanskrit', nativeName: 'संस्कृत' },
+  { code: "hi", name: "Hindi", nativeName: "हिन्दी" },
+  { code: "bn", name: "Bengali", nativeName: "বাংলা" },
+  { code: "mr", name: "Marathi", nativeName: "मराठी" },
+  { code: "ta", name: "Tamil", nativeName: "தமிழ்" },
+  { code: "te", name: "Telugu", nativeName: "తెలుగు" },
+  { code: "gu", name: "Gujarati", nativeName: "ગુજરાતી" },
+  { code: "pa", name: "Punjabi", nativeName: "ਪੰਜਾਬੀ" },
+  { code: "kn", name: "Kannada", nativeName: "ಕನ್ನಡ" },
+  { code: "ml", name: "Malayalam", nativeName: "മലയാളം" },
+  { code: "as", name: "Assamese", nativeName: "অসমীয়া" },
+  { code: "or", name: "Odia", nativeName: "ଓଡ଼ିଆ" },
+  { code: "ne", name: "Nepali", nativeName: "नेपाली" },
+  { code: "ko", name: "Konkani", nativeName: "कोंकणी" },
+  { code: "mn", name: "Manipuri", nativeName: "মৈতৈলোন" },
+  { code: "br", name: "Bodo", nativeName: "बर'" },
+  { code: "dg", name: "Dogri", nativeName: "डोगरी" },
+  { code: "sd", name: "Sindhi", nativeName: "सिंधी" },
+  { code: "sat", name: "Santhali", nativeName: "संताली" },
+  { code: "mai", name: "Maithili", nativeName: "मैथिली" },
+  { code: "sa", name: "Sanskrit", nativeName: "संस्कृत" },
 ];
 
 export const translations: Record<Language, any> = {
@@ -359,22 +359,22 @@ export const translations: Record<Language, any> = {
     }
   },
   as: {
-    title: "গ্ৰামোন্নয়ন ট্ৰেকাৰ",
+    title: "গ্ৰামোন্নয়ন ট্ৰেকাৰ",
     subtitle: "ভাৰত চৰকাৰ",
     home: "গৃহ",
     agri: "কৃষি",
-    coop: "সমবায়",
+    coop: "সমবায়",
     live: "পশুপালন",
     kvk: "KVK",
-    rural: "গ্ৰামোন্নয়ন",
+    rural: "গ্ৰামোন্নয়ন",
     reports: "প্ৰতিবেদন",
     settings: "ছেটিংছ",
     search: "সন্ধান কৰক...",
     allDistricts: "সকলো জিলা",
     metrics: {
-      farmers: "উপকৃত কৃষক পৰিয়াল",
-      coopSoc: "সমবায় সমিতি",
-      livestock: "পশুধন (গৰু-ম\'হ)",
+      farmers: "উপকৃত কৃষক পৰিয়াল",
+      coopSoc: "সমবায় সমিতি",
+      livestock: "পশুধন (গৰু-ম'হ)",
       loan: "কৃষকক ঋণ বিতৰণ"
     },
     aiSummary: "AI কাৰ্যবাহী সাৰাংশ",
@@ -383,16 +383,16 @@ export const translations: Record<Language, any> = {
     causes: "সম্ভাব্য কাৰণ",
     generateSummary: "সাৰাংশ প্ৰস্তুত কৰক",
     form: {
-      title: "গ্ৰামোন্নয়ন তথ্য প্ৰপত্ৰ",
+      title: "গ্ৰামোন্নয়ন তথ্য প্ৰপত্ৰ",
       district: "জিলা/ব্লকৰ নাম",
       crops: "প্ৰধান শস্য",
       production: "উৎপাদন (L Ton)",
-      coopCount: "সমবায় সমিতি",
+      coopCount: "সমবায় সমিতি",
       loanAmt: "ঋণ বিতৰণ (Cr)",
       livestockCount: "পশুধন (লাখ)",
       vaccination: "টীকাকৰণ %",
       kvkAct: "KVK কাৰ্যকলাপ",
-      submit: "তথ্য জমা দিয়ক"
+      submit: "তথ্য জমা দিয়ক"
     }
   },
   or: {
@@ -531,7 +531,7 @@ export const translations: Record<Language, any> = {
     causes: "ওইথোকপা য়াবা মরমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
-      title: "খুঙ্গং চাউখৎ-থৌরাং ডেটা ফর্ম",
+      title: "খুঙ্গং চাউখৎ-থৌরাং ডেटा ফর্ম",
       district: "ডিস্ট্রিক্ট/ব্লক মমিং",
       crops: "মরুওইবা মহৈ-মরোংশিং",
       production: "পুথোকপা (L Ton)",
@@ -540,7 +540,7 @@ export const translations: Record<Language, any> = {
       livestockCount: "শন-লান (লাখ)",
       vaccination: "টিকা কাপ্পা %",
       kvkAct: "KVK থৌরমশিং",
-      submit: "ডেটা সাবমিट তৌবী"
+      submit: "ডেটা সাবমিট তৌবী"
     }
   },
   br: {
@@ -563,7 +563,7 @@ export const translations: Record<Language, any> = {
       loan: "आबादारी रिन्"
     },
     aiSummary: "AI एक्सीक्यूटिभ सार",
-    achievements: "मख\'जाथाव सिबलायनाय",
+    achievements: "मख'जाथाव सिबलायनाय",
     challenges: "गोब्राब आवहौ",
     causes: "जाफुंनाय जाहोन",
     generateSummary: "सार बानाय",
@@ -619,7 +619,7 @@ export const translations: Record<Language, any> = {
   },
   sd: {
     title: "ڳوઠಾಣي ترقيءَ جو ٽريڪر",
-    subtitle: "ڀارت ਸਰڪار",
+    subtitle: "ڀارت सरकार",
     home: "هوم",
     agri: "کيتي باڙي",
     coop: "سهڪاريت",
@@ -631,7 +631,7 @@ export const translations: Record<Language, any> = {
     search: "ڳوليو...",
     allDistricts: "سڀ ضلعا",
     metrics: {
-      farmers: "فائدي वारी हारी खान्दान",
+      farmers: "فائدي वारी हारी खान्دان",
       coopSoc: "सहकारी सोसायٽيون",
       livestock: "جانور (ڳئون-مينهون)",
       loan: "هارين کي قرض جي ورڇ"
