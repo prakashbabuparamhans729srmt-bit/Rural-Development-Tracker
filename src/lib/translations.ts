@@ -201,7 +201,7 @@ export const translations: Record<Language, any> = {
       title: "గ్రామీణ అభివృద్ధి డేటా ఫారమ్",
       district: "జిల్లా/బ్లాక్ పేరు",
       crops: "ప్రధాన పంటలు",
-      production: "ఉற்பత్తి (L Ton)",
+      production: "ఉత్పత్తి (L Ton)",
       coopCount: "సహకార సంఘాలు",
       loanAmt: "రుణ పంపిణీ (Cr)",
       livestockCount: "పశుసంపద (లక్షలు)",
@@ -521,26 +521,26 @@ export const translations: Record<Language, any> = {
     allDistricts: "ডিস্ট্রিক্ট পুম্নमक",
     metrics: {
       farmers: "কান্নবা ফংলবা লৌমি ইমুংশিং",
-      coopSoc: "কোওপরেティブ সোসাইटीশিং",
+      coopSoc: "কোওপরেটিভ সোসাইটীশিং",
       livestock: "শন-লান (এরোম-শঙ্গোম)",
       loan: "লৌমিশিংদা লোন ফংহনবা"
     },
     aiSummary: "AI এগজিক্যুটিব সমরী",
-    achievements: "অচৌবা মাইপাকपশিং",
-    challenges: "অকন্বा চেলেঞ্জশিং",
-    causes: "ওইথোকপা য়াবা मরমশিং",
+    achievements: "অচৌবা মাইপাকপশিং",
+    challenges: "অকন্বা চেলেঞ্জশিং",
+    causes: "ওইথোকপা য়াবা মরমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
-      title: "খুঙ্গং চাউখৎ-থৌরাং डेटा फॉर्म",
-      district: "ডিস্ট্রিক্ট/ब्लक ममिং",
-      crops: "মরুওইবা মহৈ-মরोংশিং",
+      title: "খুঙ্গং চাউখৎ-থৌরাং ডেটা ফর্ম",
+      district: "ডিস্ট্রিক্ট/ব্লক মমিং",
+      crops: "মরুওইবা মহৈ-মরোংশিং",
       production: "পুথোকপা (L Ton)",
-      coopCount: "কোওপরেティブ সোসাইটিশিং",
+      coopCount: "কোওপরেটিভ সোসাইটিশিং",
       loanAmt: "লোন ফংহনবা (Cr)",
-      livestockCount: "শন-লान (লাখ)",
-      vaccination: "টিকা কাপ্পा %",
+      livestockCount: "শন-লান (লাখ)",
+      vaccination: "টিকা কাপ্পা %",
       kvkAct: "KVK থৌরমশিং",
-      submit: "ডেটা সাবমিट তৌবী"
+      submit: "ডেটা সাবমিট তৌবী"
     }
   },
   br: {
@@ -576,7 +576,7 @@ export const translations: Record<Language, any> = {
       loanAmt: "रिन् (Cr)",
       livestockCount: "जुनार (लाख)",
       vaccination: "टिका (Vaccination) %",
-      kvkAct: "KVK हाबाফারি",
+      kvkAct: "KVK हाबाफारि",
       submit: "डेटा सबमिट खालाम"
     }
   },
@@ -631,7 +631,7 @@ export const translations: Record<Language, any> = {
     search: "ڳوليو...",
     allDistricts: "سڀ ضلعا",
     metrics: {
-      farmers: "فائدي वاري हاري خان्دان",
+      farmers: "فائدي واري هاري خاندان",
       coopSoc: "सहकारी सोसायٽيون",
       livestock: "جانور (ڳئون-مينهون)",
       loan: "هارين کي قرض جي ورڇ"
@@ -639,10 +639,10 @@ export const translations: Record<Language, any> = {
     aiSummary: "AI ايگزيڪيوٽو خلاصو",
     achievements: "مکيه ڪاميابيون",
     challenges: "سخت چئلينجز",
-    causes: "ممڪन سبب",
+    causes: "ممڪن سبب",
     generateSummary: "خلاصو تيار ڪريو",
     form: {
-      title: "ڳوઠಾಣي ترقيءَ جي ڊيٽा فارम",
+      title: "ڳوઠಾಣي ترقيءَ جي ڊيٽا فارم",
       district: "ضلعي/بلاڪ جو نالو",
       crops: "مکيه فصل",
       production: "पैदावार (L Ton)",
@@ -651,7 +651,7 @@ export const translations: Record<Language, any> = {
       livestockCount: "جانور (لک)",
       vaccination: "ٽيڪاڪاري %",
       kvkAct: "KVK سرگرميون",
-      submit: "ڊيٽा جمع ڪريो"
+      submit: "ڊيٽا جمع ڪريو"
     }
   },
   sat: {
@@ -669,26 +669,26 @@ export const translations: Record<Language, any> = {
     allDistricts: "ᱡᱚᱛᱚ ᱡᱤᱞᱞᱟᱹ",
     metrics: {
       farmers: "ᱪᱟᱹᱥᱤ ᱜᱷᱟᱨᱚᱸᱡᱽ",
-      coopSoc: "ᱥᱚᱢᱚᱵᱟᱭ ᱜᱟᱶᱛा",
-      livestock: "ᱰᱟᱝᱜᱽᱨᱟ (ᱜᱟᱹᱭ-ᱵᱤᱴᱠᱤᱞ)",
+      coopSoc: "ᱥᱚᱢᱚᱵᱟᱭ ᱜᱟᱶᱛᱟ",
+      livestock: "ᱰᱟᱝᱜᱽᱨᱟ (ᱜᱟᱹᱭ-ᱵᱤޓᱠᱤᱞ)",
       loan: "ᱪᱟᱹᱥᱤ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱨᱤᱱ"
     },
     aiSummary: "AI ᱠᱟᱹᱢᱤᱭᱟᱹ ᱥᱟᱨ",
-    achievements: "ᱢᱟᱨᱟᱝ ᱡᱤतᱠᱟᱹᱨ",
+    achievements: "ᱢᱟᱨᱟᱝ ᱡᱤᱛᱠᱟᱹᱨ",
     challenges: "ᱢᱟᱨᱟᱝ ᱟᱱᱟᱴ",
-    causes: "ᱦᱩᱭ ᱫᱟᱲေᱭाᱜ ᱠᱟᱨᱚᱱ",
+    causes: "ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱨᱚᱱ",
     generateSummary: "ᱥᱟᱨ ᱵᱮᱱᱟᱣ ᱢᱮ",
     form: {
-      title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴा ᱯᱷᱚᱨᱢ",
-      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩม",
+      title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨᱢ",
+      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩᱢ",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
-      coopCount: "ᱥᱚᱢᱚᱵाय ᱜाᱶᱛा",
+      coopCount: "ᱥᱚᱢᱚᱵាយ ᱜᱟᱶᱛᱟ",
       loanAmt: "ᱨᱤᱱ (Cr)",
-      livestockCount: "ᱰाᱝᱜᱽᱨा (ᱞᱟᱠᱷ)",
+      livestockCount: "ᱰᱟᱝᱜᱽᱨᱟ (ᱞᱟᱠᱷ)",
       vaccination: "ᱴᱤᱠᱟᱹ %",
       kvkAct: "KVK ᱠᱟᱹᱢᱤ ᱠᱚ",
-      submit: "ᱰᱮᱴा ᱥᱟᱵᱽᱢᱤᱴ ᱢᱮ"
+      submit: "ᱰᱮᱴᱟ ᱥᱟᱵᱽᱢᱤᱴ ᱢᱮ"
     }
   },
   mai: {

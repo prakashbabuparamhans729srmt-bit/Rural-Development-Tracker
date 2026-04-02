@@ -31,23 +31,16 @@ import {
   Zap,
   Microscope,
   Wheat,
-  Sprout,
   ExternalLink,
-  Droplets,
-  Bug,
-  CloudRain,
-  History,
   FileSpreadsheet,
   Save,
   Wind,
-  Milk,
-  Stethoscope,
-  PieChart as PieChartIcon,
-  Search as SearchIcon,
-  X,
+  CloudRain,
+  Bug,
   BrainCircuit,
-  ShieldCheck,
-  Loader2
+  Loader2,
+  X,
+  Search as SearchIcon
 } from "lucide-react"
 import { PieChart, Pie, Cell, ResponsiveContainer, RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid, Legend } from "recharts"
 import Image from "next/image"
@@ -67,63 +60,33 @@ const stateCropProduction = [
 ]
 
 const districtAgricultureData = [
-  { district: "सहारनपुर", crop: "गन्ना", yield: "89.5", target: "95.0", achievement: "94%", msp: "₹340", status: "🟡" },
-  { district: "मुजफ्फरनगर", crop: "गन्ना", yield: "78.3", target: "82.0", achievement: "95%", msp: "₹340", status: "🟡" },
-  { district: "लखीमपुर", crop: "गेहूं", yield: "12.4", target: "13.0", achievement: "95%", msp: "₹2,275", status: "🟡" },
-  { district: "बाराबंकी", crop: "चावल", yield: "15.6", target: "16.5", achievement: "94%", msp: "₹2,300", status: "🟡" },
-  { district: "झाँसी", crop: "चना", yield: "5.8", target: "6.2", achievement: "93%", msp: "₹5,500", status: "🟡" },
-  { district: "बुलंदशहर", crop: "गेहूं", yield: "14.2", target: "14.0", achievement: "101%", msp: "₹2,275", status: "🟢" },
+  { district: "सहारनपुर", crop: "गन्ना", yield: "89.5", target: "95.0", achievement: "94%", status: "🟡" },
+  { district: "मुजफ्फरनगर", crop: "गन्ना", yield: "78.3", target: "82.0", achievement: "95%", status: "🟡" },
+  { district: "बुलंदशहर", crop: "गेहूं", yield: "14.2", target: "14.0", achievement: "101%", status: "🟢" },
 ]
 
 const cooperativeDetailed = [
-  { name: "PACS (प्राथमिक)", count: "95,000", members: "1,234", loan: "45,678", dues: "12,345", npa: "7.8%", profit: "1,234", status: "🟡" },
-  { name: "जिला सहकारी (DCCB)", count: "352", members: "567", loan: "23,456", dues: "5,678", npa: "6.5%", profit: "567", status: "🟢" },
-  { name: "राज्य सहकारी (StCB)", count: "31", members: "234", loan: "67,890", dues: "15,678", npa: "5.2%", profit: "890", status: "🟢" },
-  { name: "ग्रामीण बैंक (RRB)", count: "43", members: "890", loan: "34,567", dues: "8,901", npa: "8.9%", profit: "-234", status: "🔴" },
+  { name: "PACS (प्राथमिक)", loan: "45,678", npa: "7.8%", status: "🟡" },
+  { name: "जिला सहकारी (DCCB)", loan: "23,456", npa: "6.5%", status: "🟢" },
+  { name: "ग्रामीण बैंक (RRB)", loan: "34,567", npa: "8.9%", status: "🔴" },
 ]
 
 const historicalCropTrends = [
-  { year: '2022', wheat: 1090, rice: 1240, sugar: 4050, cotton: 340, pulses: 230 },
-  { year: '2023', wheat: 1120, rice: 1280, sugar: 4150, cotton: 355, pulses: 245 },
-  { year: '2024', wheat: 1150, rice: 1320, sugar: 4250, cotton: 365, pulses: 260 },
-  { year: '2025', wheat: 1180, rice: 1350, sugar: 4350, cotton: 380, pulses: 275 },
-]
-
-const animalHusbandryData = [
-  { state: "उत्तर प्रदेश", count: "678", milk: "289", vacc: "78%", treated: "45", status: "🟡", rank: "1 🥇" },
-  { state: "राजस्थान", count: "567", milk: "234", vacc: "72%", treated: "38", status: "🟡", rank: "2 🥈" },
-  { state: "गुजरात", count: "345", milk: "267", vacc: "88%", treated: "29", status: "🟢", rank: "3 🥉" },
-  { state: "मध्य प्रदेश", count: "456", milk: "189", vacc: "81%", treated: "34", status: "🟢", rank: "4" },
-  { state: "बिहार", count: "234", milk: "89", vacc: "65%", treated: "15", status: "🔴", rank: "5" },
-]
-
-const schemeProgress = [
-  { name: "PM किसान सम्मान निधि", beneficiaries: "1,234", budget: "18,000", expenditure: "16,542", achievement: "92%", status: "🟢" },
-  { name: "PM फसल बीमा योजना", beneficiaries: "567", budget: "12,345", expenditure: "9,876", achievement: "80%", status: "🔴" },
-  { name: "किसान क्रेडिट कार्ड (KCC)", beneficiaries: "890", budget: "34,567", expenditure: "32,109", achievement: "93%", status: "🟢" },
-  { name: "RKVY (राष्ट्रीय कृषि विकास)", beneficiaries: "234", budget: "5,678", expenditure: "4,321", achievement: "76%", status: "🔴" },
-  { name: "PM मत्स्य संपदा योजना", beneficiaries: "89", budget: "2,345", expenditure: "2,109", achievement: "90%", status: "🟢" },
+  { year: '2022', wheat: 1090, rice: 1240, sugar: 4050 },
+  { year: '2023', wheat: 1120, rice: 1280, sugar: 4150 },
+  { year: '2024', wheat: 1150, rice: 1320, sugar: 4250 },
+  { year: '2025', wheat: 1180, rice: 1350, sugar: 4350 },
 ]
 
 const alerts = [
   { id: 1, type: "critical", msg: "🔴 क्रिटिकल: ग्रामीण बैंकों (RRB) का NPA 8.9%, तत्काल सुधार आवश्यक" },
   { id: 2, type: "critical", msg: "🔴 क्रिटिकल: बिहार में पशु टीकाकरण 65% (राष्ट्रीय औसत 78% से कम)" },
-  { id: 3, type: "warning", msg: "🟡 चेतावनी: PM फसल बीमा योजना में 80% लक्ष्य, 20% किसान अभी तक कवर नहीं" },
-  { id: 4, type: "warning", msg: "🟡 चेतावनी: पंजाब में भूजल स्तर में 2.5 मीटर/वर्ष की गिरावट" },
 ]
 
 const loanDistribution = [
   { name: "कृषि ऋण", value: 65, color: "#07F1D6" },
   { name: "पशुपालन ऋण", value: 12, color: "#F71F26" },
-  { name: "कृषि अवसंरचना", value: 8, color: "#ffffff" },
-  { name: "गृह निर्माण", value: 10, color: "#fbbf24" },
-  { name: "अन्य", value: 5, color: "#444" },
-]
-
-const soilHealthData = [
-  { name: "उत्तम", value: 35, color: "#07F1D6" },
-  { name: "मध्यम", value: 45, color: "#fbbf24" },
-  { name: "खराब", value: 20, color: "#F71F26" },
+  { name: "अन्य", value: 23, color: "#444" },
 ]
 
 export default function TrackerDashboard() {
@@ -132,26 +95,14 @@ export default function TrackerDashboard() {
   const [analysisResult, setAnalysisResult] = React.useState<Record<number, IntelligentAlertAnalysisOutput>>({})
   const [generatingSummary, setGeneratingSummary] = React.useState(false)
   const [summary, setSummary] = React.useState<PerformanceInsightsSummaryOutput | null>(null)
-  
   const [searchQuery, setSearchQuery] = React.useState("")
   const [searchResults, setSearchResults] = React.useState<{type: string, title: string, context: string}[]>([])
   const [isSearchOpen, setIsSearchOpen] = React.useState(false)
-
   const [predictingYield, setPredictingYield] = React.useState(false)
   const [yieldResult, setYieldResult] = React.useState<PredictiveCropYieldsOutput | null>(null)
 
-  const [formData, setFormData] = React.useState({
-    district: '',
-    crops: '',
-    production: '',
-    cooperatives: '',
-    loan: '',
-    livestock: '',
-    vaccination: '',
-    kvk: ''
-  })
+  const [formData, setFormData] = React.useState({ district: '', crops: '', production: '' })
 
-  // Advanced Search Crawling Logic
   React.useEffect(() => {
     if (searchQuery.trim().length < 2) {
       setSearchResults([])
@@ -162,60 +113,25 @@ export default function TrackerDashboard() {
     const results: {type: string, title: string, context: string}[] = []
     const q = searchQuery.toLowerCase()
 
-    // Crawl Agriculture Data
     districtAgricultureData.forEach(d => {
-      if (d.district.toLowerCase().includes(q) || d.crop.toLowerCase().includes(q)) {
-        results.push({ type: "Agriculture", title: d.district, context: `${d.crop} Yield: ${d.yield}` })
-      }
+      if (d.district.toLowerCase().includes(q)) results.push({ type: "Agriculture", title: d.district, context: `${d.crop} Achievement: ${d.achievement}` })
     })
-
-    // Crawl Banking/Coop Data
     cooperativeDetailed.forEach(b => {
-      if (b.name.toLowerCase().includes(q)) {
-        results.push({ type: "Banking", title: b.name, context: `Loan: ₹${b.loan} Cr, NPA: ${b.npa}` })
-      }
-    })
-
-    // Crawl Schemes
-    schemeProgress.forEach(s => {
-      if (s.name.toLowerCase().includes(q)) {
-        results.push({ type: "Government Scheme", title: s.name, context: `Achievement: ${s.achievement}` })
-      }
-    })
-
-    // Crawl Livestock
-    animalHusbandryData.forEach(l => {
-      if (l.state.toLowerCase().includes(q)) {
-        results.push({ type: "Livestock", title: l.state, context: `Milk: ${l.milk} L Ton` })
-      }
+      if (b.name.toLowerCase().includes(q)) results.push({ type: "Banking", title: b.name, context: `NPA: ${b.npa}` })
     })
 
     setSearchResults(results)
-    setIsSearchOpen(true)
+    setIsSearchOpen(results.length > 0)
   }, [searchQuery])
-
-  const metrics = [
-    { label: t.metrics.farmers, value: "12.3 Cr", sub: "▲ 2.3% YoY", icon: Users, color: "text-[#07F1D6]" },
-    { label: t.metrics.coopSoc, value: "1.56 L", sub: "▲ 1,234 NEW", icon: Building2, color: "text-[#07F1D6]" },
-    { label: t.metrics.livestock, value: "15.2 Cr", sub: "▼ 0.5% LAST", icon: Beef, color: "text-[#F71F26]" },
-    { label: t.metrics.loan, value: "8.9 Cr", sub: "▲ 8% LAST", icon: TrendingUp, color: "text-[#07F1D6]" },
-  ]
-
-  const handleActionClick = (title: string) => {
-    toast({
-      title: `${title} मॉड्यूल सक्रिय`,
-      description: `सिस्टम रीयल-टाइम में ${title} डेटा को प्रोसेस कर रहा है।`,
-    })
-  }
 
   const handleAnalyzeAlert = async (id: number, msg: string) => {
     setAnalyzingId(id)
     try {
       const result = await analyzeAlert({ alertMessage: msg })
       setAnalysisResult(prev => ({ ...prev, [id]: result }))
-      toast({ title: "एआई विश्लेषण पूर्ण", description: "सिस्टम ने संभावित कारणों और सुझावों की पहचान कर ली है।" })
+      toast({ title: "AI Analysis Complete", description: "Insights generated for the alert." })
     } catch (error) {
-      toast({ title: "विश्लेषण त्रुटि", description: "एआई इंजन से कनेक्ट करने में समस्या आई।", variant: "destructive" })
+      toast({ title: "Analysis Error", variant: "destructive" })
     } finally {
       setAnalyzingId(null)
     }
@@ -225,213 +141,185 @@ export default function TrackerDashboard() {
     setGeneratingSummary(true)
     try {
       const result = await performanceInsightsSummary({
-        region: "उत्तर प्रदेश",
-        mainMetricsSummary: "किसानों को ऋण वितरण में 8% की वृद्धि। PM किसान योजना में 92% उपलब्धि।",
+        region: "All India",
+        mainMetricsSummary: "Growth in agriculture loan by 8%. Achievement in PM-Kisan at 92%.",
         alertsAndNotifications: alerts.map(a => a.msg).join("; "),
       })
       setSummary(result)
-      toast({ title: "कार्यकारी सारांश तैयार", description: "सिस्टम ने रीयल-टाइम डेटा के आधार पर नई अंतर्दृष्टि उत्पन्न की है।" })
+      toast({ title: "Summary Generated" })
     } catch (error) {
-      toast({ title: "सारांश त्रुटि", description: "डेटा प्रोसेसिंग के दौरान तकनीकी समस्या आई।", variant: "destructive" })
+      toast({ title: "Error generating summary", variant: "destructive" })
     } finally {
       setGeneratingSummary(false)
     }
   }
 
-  const handlePredictYield = async (district: string, crop: string) => {
+  const handlePredictYield = async () => {
     setPredictingYield(true)
     try {
       const result = await predictiveCropYields({
-        district: district,
-        cropType: crop,
+        district: "Saharanpur",
+        cropType: "Wheat",
         season: "Rabi 2026",
-        historicalYieldData: historicalCropTrends.map(h => ({ year: parseInt(h.year), yield: (h as any)[crop.toLowerCase()] || 0, unit: "Metric Tons" })),
-        weatherForecast: "सामान्य वर्षा की संभावना, तापमान 15-28°C के बीच रहने की उम्मीद है।",
-        resourceAllocationDetails: "उर्वरक की पर्याप्त उपलब्धता, नहर सिंचाई का नियमित शिड्यूल।"
+        historicalYieldData: [
+          { year: 2023, yield: 1120, unit: "Metric Tons" },
+          { year: 2024, yield: 1150, unit: "Metric Tons" },
+          { year: 2025, yield: 1180, unit: "Metric Tons" }
+        ],
+        weatherForecast: "Normal rainfall expected, Temp 15-28°C.",
+        resourceAllocationDetails: "Adequate fertilizer, regular irrigation."
       })
       setYieldResult(result)
-      toast({ title: "Yield Prediction Complete", description: `AI has predicted the yield for ${crop} in ${district}.` })
+      toast({ title: "Yield Prediction Complete" })
     } catch (error) {
-      toast({ title: "Prediction Failed", description: "Error calling AI prediction model.", variant: "destructive" })
+      toast({ title: "Prediction Failed", variant: "destructive" })
     } finally {
       setPredictingYield(false)
     }
   }
 
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    toast({
-      title: "डेटा सुरक्षित रूप से दर्ज",
-      description: `${formData.district || 'नए क्षेत्र'} का डेटा डेटाबेस में सफलतापूर्वक सिंक कर दिया गया है।`,
-    })
-    setFormData({ district: '', crops: '', production: '', cooperatives: '', loan: '', livestock: '', vaccination: '', kvk: '' })
-  }
+  const metrics = [
+    { label: t.metrics.farmers, value: "12.3 Cr", sub: "▲ 2.3% YoY", icon: Users, color: "text-[#07F1D6]" },
+    { label: t.metrics.coopSoc, value: "1.56 L", sub: "▲ 1,234 NEW", icon: Building2, color: "text-[#07F1D6]" },
+    { label: t.metrics.livestock, value: "15.2 Cr", sub: "▼ 0.5% LAST", icon: Beef, color: "text-[#F71F26]" },
+    { label: t.metrics.loan, value: "8.9 Cr", sub: "▲ 8% LAST", icon: TrendingUp, color: "text-[#07F1D6]" },
+  ]
 
   const mapImage = PlaceHolderImages.find(img => img.id === "agriculture-map")
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full bg-background text-foreground selection:bg-[#07F1D6] selection:text-black transition-colors duration-300">
+      <div className="flex min-h-screen w-full bg-background text-foreground">
         <DashboardSidebar />
-        <SidebarInset className="bg-transparent">
+        <SidebarInset>
           <DashboardHeader onSearchChange={setSearchQuery} />
           
           <main className="p-4 md:p-8 space-y-12 max-w-[1750px] mx-auto w-full relative">
             
-            {/* SEARCH RESULTS OVERLAY (CRAWLER) */}
             {isSearchOpen && (
-              <div className="absolute top-0 left-0 right-0 z-[100] px-4 md:px-8">
-                <Card className="bg-[#161C21]/95 backdrop-blur-3xl border-[#07F1D6]/30 shadow-2xl rounded-[2.5rem] overflow-hidden max-h-[500px] flex flex-col">
-                  <CardHeader className="bg-black/40 border-b border-white/5 flex flex-row items-center justify-between p-6">
-                    <div className="flex items-center gap-3">
-                      <SearchIcon className="h-6 w-6 text-[#07F1D6]" />
-                      <CardTitle className="text-lg font-black uppercase tracking-tight">Search Results: "{searchQuery}"</CardTitle>
-                    </div>
-                    <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(false)} className="text-gray-400 hover:text-white">
-                      <X className="h-6 w-6" />
-                    </Button>
+              <div className="absolute top-0 left-0 right-0 z-[100] px-4">
+                <Card className="bg-[#161C21]/95 backdrop-blur-3xl border-[#07F1D6]/30 shadow-2xl rounded-[2rem] overflow-hidden">
+                  <CardHeader className="flex flex-row items-center justify-between border-b border-white/5">
+                    <CardTitle className="text-lg flex items-center gap-3"><SearchIcon className="h-5 w-5 text-[#07F1D6]" /> Results for "{searchQuery}"</CardTitle>
+                    <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(false)}><X className="h-5 w-5" /></Button>
                   </CardHeader>
-                  <CardContent className="p-0 overflow-auto">
-                    {searchResults.length > 0 ? (
-                      <div className="divide-y divide-white/5">
-                        {searchResults.map((res, idx) => (
-                          <div key={idx} className="p-6 hover:bg-[#07F1D6]/5 cursor-pointer transition-all group flex justify-between items-center" onClick={() => { setIsSearchOpen(false); handleActionClick(res.title); }}>
-                            <div>
-                              <Badge variant="outline" className="mb-2 border-[#07F1D6]/30 text-[#07F1D6] text-[10px] font-black">{res.type}</Badge>
-                              <h4 className="text-lg font-bold text-white group-hover:text-[#07F1D6] transition-colors">{res.title}</h4>
-                              <p className="text-sm text-gray-500 font-medium">{res.context}</p>
-                            </div>
-                            <ExternalLink className="h-5 w-5 text-gray-700 group-hover:text-[#07F1D6] transition-all" />
-                          </div>
-                        ))}
+                  <CardContent className="p-0">
+                    {searchResults.map((res, i) => (
+                      <div key={i} className="p-4 hover:bg-white/5 cursor-pointer border-b border-white/5">
+                        <Badge variant="outline" className="mb-1 text-[10px]">{res.type}</Badge>
+                        <h4 className="font-bold">{res.title}</h4>
+                        <p className="text-xs text-gray-500">{res.context}</p>
                       </div>
-                    ) : (
-                      <div className="py-20 text-center">
-                        <p className="text-gray-500 font-black uppercase tracking-widest italic">No results found.</p>
-                      </div>
-                    )}
+                    ))}
                   </CardContent>
                 </Card>
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {metrics.map((m, i) => (
-                <Card key={i} className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl transition-all duration-500 hover:scale-[1.02] hover:border-[#07F1D6]/40 group cursor-pointer overflow-hidden relative" onClick={() => handleActionClick(m.label)}>
-                  <CardContent className="p-8 relative z-10">
+                <Card key={i} className="bg-card/80 border-white/5 hover:border-[#07F1D6]/40 transition-all cursor-pointer">
+                  <CardContent className="p-6">
                     <div className="flex items-center justify-between">
-                      <div className={`p-4 rounded-2xl bg-black/50 ${m.color} neon-glow border border-white/5`}>
-                        <m.icon className="h-8 w-8" />
-                      </div>
-                      <Badge variant="outline" className={`border-white/10 ${m.color.includes('D6') ? 'bg-[#07F1D6]/10 text-[#07F1D6]' : 'bg-[#F71F26]/10 text-[#F71F26]'} font-bold px-3 py-1`}>
-                        {m.sub}
-                      </Badge>
+                      <div className={`p-3 rounded-xl bg-black/50 ${m.color} border border-white/5`}><m.icon className="h-6 w-6" /></div>
+                      <Badge className="bg-[#07F1D6]/10 text-[#07F1D6] border-none">{m.sub}</Badge>
                     </div>
-                    <div className="mt-10">
-                      <p className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em]">{m.label}</p>
-                      <h3 className="text-4xl font-black tracking-tighter mt-3 neon-text">{m.value}</h3>
+                    <div className="mt-6">
+                      <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest">{m.label}</p>
+                      <h3 className="text-3xl font-black mt-1">{m.value}</h3>
                     </div>
                   </CardContent>
                 </Card>
               ))}
             </div>
 
-            <Card className="bg-card/90 backdrop-blur-3xl border-[#07F1D6]/30 neon-glow relative overflow-hidden">
-              <CardHeader className="flex flex-row items-center justify-between border-b border-white/5 pb-6">
+            <Card className="bg-card/90 border-[#07F1D6]/30 neon-glow">
+              <CardHeader className="flex flex-row items-center justify-between border-b border-white/5">
                 <div>
-                  <CardTitle className="text-2xl flex items-center gap-4 text-[#07F1D6] font-black uppercase tracking-tight">
-                    <Zap className="h-7 w-7 animate-pulse" /> {t.aiSummary}
-                  </CardTitle>
-                  <CardDescription className="text-gray-400 font-bold">ML Based Real-time Insights</CardDescription>
+                  <CardTitle className="text-xl flex items-center gap-3 text-[#07F1D6] font-black uppercase"><Zap className="h-6 w-6" /> {t.aiSummary}</CardTitle>
+                  <CardDescription>AI Insights from real-time data</CardDescription>
                 </div>
-                <Button onClick={handleGenerateSummary} disabled={generatingSummary} className="bg-[#07F1D6] text-black hover:bg-[#07F1D6]/80 font-black h-14 px-8 rounded-2xl shadow-xl shadow-[#07F1D6]/20 group">
-                  {generatingSummary ? "ANALYZING..." : <span className="flex items-center gap-3">{t.generateSummary} <TrendingUp className="h-5 w-5 group-hover:translate-x-1 transition-transform" /></span>}
+                <Button onClick={handleGenerateSummary} disabled={generatingSummary} className="bg-[#07F1D6] text-black font-black px-6 rounded-xl">
+                  {generatingSummary ? "ANALYZING..." : t.generateSummary}
                 </Button>
               </CardHeader>
-              <CardContent className="pt-8">
+              <CardContent className="pt-6">
                 {summary ? (
-                  <div className="space-y-10 animate-in fade-in zoom-in-95 duration-700">
-                    <div className="p-8 bg-black/60 rounded-[2rem] border border-white/10 text-xl leading-relaxed text-gray-200 font-medium">
-                      {summary.executiveSummary}
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-                      <div className="p-8 rounded-[2rem] bg-[#07F1D6]/5 border border-[#07F1D6]/20 transition-all hover:bg-[#07F1D6]/10 cursor-pointer" onClick={() => handleActionClick(t.achievements)}>
-                        <h4 className="text-sm font-black uppercase tracking-[0.15em] text-[#07F1D6] mb-6 flex items-center gap-3"><CheckCircle2 className="h-5 w-5" /> {t.achievements}</h4>
-                        <ul className="space-y-4 text-sm text-gray-300">{summary.keyAchievements.map((item, idx) => <li key={idx} className="flex gap-3"><span className="text-[#07F1D6] font-black">•</span> {item}</li>)}</ul>
+                  <div className="space-y-8">
+                    <div className="p-6 bg-black/40 rounded-2xl border border-white/5 leading-relaxed text-gray-300">{summary.executiveSummary}</div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      <div className="p-6 rounded-2xl bg-[#07F1D6]/5 border border-[#07F1D6]/20">
+                        <h4 className="text-xs font-black text-[#07F1D6] uppercase mb-4 flex items-center gap-2"><CheckCircle2 className="h-4 w-4" /> {t.achievements}</h4>
+                        <ul className="text-xs space-y-2 text-gray-400">{summary.keyAchievements.map((item, idx) => <li key={idx}>• {item}</li>)}</ul>
                       </div>
-                      <div className="p-8 rounded-[2rem] bg-[#F71F26]/5 border border-[#F71F26]/20 transition-all hover:bg-[#F71F26]/10 cursor-pointer" onClick={() => handleActionClick(t.challenges)}>
-                        <h4 className="text-sm font-black uppercase tracking-[0.15em] text-[#F71F26] mb-6 flex items-center gap-3"><AlertCircle className="h-5 w-5" /> {t.challenges}</h4>
-                        <ul className="space-y-4 text-sm text-gray-300">{summary.significantChallenges.map((item, idx) => <li key={idx} className="flex gap-3"><span className="text-[#F71F26] font-black">•</span> {item}</li>)}</ul>
+                      <div className="p-6 rounded-2xl bg-[#F71F26]/5 border border-[#F71F26]/20">
+                        <h4 className="text-xs font-black text-[#F71F26] uppercase mb-4 flex items-center gap-2"><AlertCircle className="h-4 w-4" /> {t.challenges}</h4>
+                        <ul className="text-xs space-y-2 text-gray-400">{summary.significantChallenges.map((item, idx) => <li key={idx}>• {item}</li>)}</ul>
                       </div>
-                      <div className="p-8 rounded-[2rem] bg-white/5 border border-white/10 transition-all hover:bg-white/10 cursor-pointer" onClick={() => handleActionClick(t.causes)}>
-                        <h4 className="text-sm font-black uppercase tracking-[0.15em] text-white mb-6 flex items-center gap-3"><HelpCircle className="h-5 w-5" /> {t.causes}</h4>
-                        <ul className="space-y-4 text-sm text-gray-300">{summary.potentialCauses.map((item, idx) => <li key={idx} className="flex gap-3"><span className="text-white font-black">•</span> {item}</li>)}</ul>
+                      <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
+                        <h4 className="text-xs font-black text-white uppercase mb-4 flex items-center gap-2"><HelpCircle className="h-4 w-4" /> {t.causes}</h4>
+                        <ul className="text-xs space-y-2 text-gray-400">{summary.potentialCauses.map((item, idx) => <li key={idx}>• {item}</li>)}</ul>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="py-24 text-center text-gray-500 font-black uppercase tracking-[0.3em] border-2 border-dashed border-white/10 rounded-[2.5rem] bg-black/20">CLICK GENERATE SUMMARY FOR AI ANALYSIS</div>
+                  <div className="py-20 text-center text-gray-500 font-bold uppercase tracking-widest border border-dashed border-white/10 rounded-2xl bg-black/10">CLICK GENERATE SUMMARY FOR AI INSIGHTS</div>
                 )}
               </CardContent>
             </Card>
 
-            <div className="grid grid-cols-1 xl:grid-cols-3 gap-12">
-              <Card className="xl:col-span-2 bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl overflow-hidden">
-                <CardHeader className="border-b border-white/5 flex flex-row items-center justify-between py-6">
-                  <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase tracking-tight">Geographic Data View</CardTitle>
-                </CardHeader>
-                <CardContent className="pt-10 space-y-12">
-                  <div className="relative aspect-[2.4/1] rounded-[2.5rem] overflow-hidden border border-white/10 group">
-                    {mapImage && <Image src={mapImage.imageUrl} alt="Map" fill className="object-cover opacity-50 group-hover:scale-105 transition-transform duration-[2000ms]" data-ai-hint={mapImage.imageHint} />}
-                    <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-                    <div className="absolute bottom-8 left-8 right-8 grid grid-cols-2 lg:grid-cols-3 gap-6 bg-black/70 backdrop-blur-2xl p-8 rounded-[2rem] border border-white/10">
-                      {stateCropProduction.map((s, idx) => (
-                        <div key={idx} className="text-xs group/item cursor-pointer" onClick={() => handleActionClick(s.state)}>
-                          <span className="font-black text-[#07F1D6] block mb-2 text-sm flex items-center gap-2 group-hover/item:translate-x-1 transition-transform">{s.state} <span className="text-lg">{s.status}</span></span>
-                          <span className="text-gray-400 font-medium">{s.crop}</span>
+            <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+              <Card className="xl:col-span-2 bg-card/80 border-white/5">
+                <CardHeader className="border-b border-white/5 py-4"><CardTitle className="text-lg font-black uppercase text-[#07F1D6]">Agriculture Trends</CardTitle></CardHeader>
+                <CardContent className="pt-8 space-y-8">
+                  <div className="relative aspect-[2.4/1] rounded-2xl overflow-hidden border border-white/10">
+                    {mapImage && <Image src={mapImage.imageUrl} alt="Map" fill className="object-cover opacity-40" data-ai-hint={mapImage.imageHint} />}
+                    <div className="absolute bottom-4 left-4 right-4 grid grid-cols-3 gap-4 bg-black/80 backdrop-blur-xl p-4 rounded-xl">
+                      {stateCropProduction.slice(0, 3).map((s, idx) => (
+                        <div key={idx} className="text-[10px]">
+                          <span className="font-black text-[#07F1D6] block">{s.state} {s.status}</span>
+                          <span className="text-gray-500 truncate block">{s.crop}</span>
                         </div>
                       ))}
                     </div>
                   </div>
-                  <div className="h-[320px]">
+                  <div className="h-[300px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={historicalCropTrends}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#222" vertical={false} />
-                        <XAxis dataKey="year" stroke="#444" fontSize={12} fontWeight="bold" />
-                        <YAxis stroke="#444" fontSize={12} fontWeight="bold" />
-                        <RechartsTooltip contentStyle={{ backgroundColor: '#161C21', border: '1px solid #333', borderRadius: '16px' }} />
-                        <Legend verticalAlign="top" height={40} />
-                        <Line type="monotone" dataKey="wheat" stroke="#07F1D6" strokeWidth={5} name="WHEAT" dot={{ r: 6 }} />
-                        <Line type="monotone" dataKey="rice" stroke="#FFFFFF" strokeWidth={5} name="RICE" dot={{ r: 6 }} />
-                        <Line type="monotone" dataKey="sugar" stroke="#fbbf24" strokeWidth={5} name="SUGAR" dot={{ r: 6 }} />
+                        <XAxis dataKey="year" stroke="#444" fontSize={10} />
+                        <YAxis stroke="#444" fontSize={10} />
+                        <RechartsTooltip contentStyle={{ backgroundColor: '#161C21', border: 'none', borderRadius: '12px' }} />
+                        <Line type="monotone" dataKey="wheat" stroke="#07F1D6" strokeWidth={3} dot={{ r: 4 }} />
+                        <Line type="monotone" dataKey="rice" stroke="#FFFFFF" strokeWidth={3} dot={{ r: 4 }} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl flex flex-col">
-                <CardHeader className="border-b border-white/5 py-6"><CardTitle className="text-2xl text-[#07F1D6] font-black uppercase tracking-tight">{t.coop}</CardTitle></CardHeader>
-                <CardContent className="pt-10 space-y-12 flex-grow">
-                  <div className="h-[280px] relative cursor-pointer" onClick={() => handleActionClick("Bank Analysis")}>
+              <Card className="bg-card/80 border-white/5 flex flex-col">
+                <CardHeader className="border-b border-white/5 py-4"><CardTitle className="text-lg font-black uppercase text-[#07F1D6]">{t.coop}</CardTitle></CardHeader>
+                <CardContent className="pt-8 flex-grow space-y-8">
+                  <div className="h-[220px] relative">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
-                        <Pie data={loanDistribution} cx="50%" cy="50%" innerRadius={75} outerRadius={105} paddingAngle={12} dataKey="value" stroke="none">
+                        <Pie data={loanDistribution} cx="50%" cy="50%" innerRadius={60} outerRadius={85} paddingAngle={8} dataKey="value" stroke="none">
                           {loanDistribution.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
                         </Pie>
-                        <RechartsTooltip contentStyle={{ backgroundColor: '#161C21', border: 'none', borderRadius: '16px' }} />
+                        <RechartsTooltip />
                       </PieChart>
                     </ResponsiveContainer>
-                    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-4xl font-black neon-text">₹8.9Cr</span>
-                      <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">TOTAL LOAN</span>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                      <span className="text-2xl font-black">₹8.9Cr</span>
+                      <span className="text-[8px] text-gray-500 font-bold uppercase">TOTAL LOAN</span>
                     </div>
                   </div>
-                  <div className="space-y-4">
+                  <div className="space-y-3">
                     {cooperativeDetailed.map((bank, i) => (
-                      <div key={i} className="flex items-center justify-between p-4 rounded-2xl bg-black/40 border border-white/5 hover:border-[#07F1D6]/30 transition-all cursor-pointer group" onClick={() => handleActionClick(bank.name)}>
-                        <div className="flex items-center gap-3"><Building2 className="h-5 w-5 text-[#07F1D6]" /><span className="text-xs font-black uppercase">{bank.name}</span></div>
-                        <div className="text-right"><span className="text-sm font-black block text-[#07F1D6]">₹{bank.loan} Cr</span><span className={`text-[10px] font-bold ${bank.npa.startsWith('8') ? 'text-[#F71F26]' : 'text-gray-500'}`}>NPA: {bank.npa}</span></div>
+                      <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/5">
+                        <span className="text-[10px] font-black uppercase">{bank.name}</span>
+                        <div className="text-right"><span className="text-xs font-black text-[#07F1D6]">₹{bank.loan} Cr</span></div>
                       </div>
                     ))}
                   </div>
@@ -439,81 +327,70 @@ export default function TrackerDashboard() {
               </Card>
             </div>
 
-            {/* AI PREDICTION SECTION */}
-            <Card className="bg-card/90 backdrop-blur-3xl border-primary/20 neon-glow overflow-hidden">
-               <CardHeader className="border-b border-white/5 py-8 flex flex-row items-center justify-between">
+            <Card className="bg-card/90 border-primary/20">
+              <CardHeader className="flex flex-row items-center justify-between border-b border-white/5">
                 <div>
-                  <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight"><BrainCircuit className="h-8 w-8 text-[#07F1D6]" /> AI Crop Yield Prediction</CardTitle>
-                  <CardDescription className="text-gray-400 font-bold">Predicting harvest with high accuracy</CardDescription>
+                  <CardTitle className="text-xl flex items-center gap-3 text-[#07F1D6] font-black uppercase"><BrainCircuit className="h-6 w-6" /> AI Yield Prediction</CardTitle>
+                  <CardDescription>ML predictions for the 2026 season</CardDescription>
                 </div>
-                <Button onClick={() => handlePredictYield("सहारनपुर", "Wheat")} disabled={predictingYield} className="bg-[#07F1D6] text-black font-black h-14 px-8 rounded-2xl shadow-xl shadow-[#07F1D6]/10">
-                  {predictingYield ? <Loader2 className="animate-spin h-5 w-5 mr-3" /> : <Zap className="h-5 w-5 mr-3" />} PREDICT WHEAT
+                <Button onClick={handlePredictYield} disabled={predictingYield} className="bg-[#07F1D6] text-black font-black px-6 rounded-xl">
+                  {predictingYield ? <Loader2 className="animate-spin h-4 w-4 mr-2" /> : <Zap className="h-4 w-4 mr-2" />} PREDICT WHEAT
                 </Button>
               </CardHeader>
-              <CardContent className="p-8">
+              <CardContent className="pt-6">
                 {yieldResult ? (
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 animate-in fade-in slide-in-from-bottom-5 duration-700">
-                    <div className="space-y-8">
-                      <div className="p-10 bg-black/50 border border-[#07F1D6]/30 rounded-[2.5rem] flex items-center justify-between">
-                        <div><p className="text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Predicted Yield</p><h4 className="text-6xl font-black text-[#07F1D6] neon-text">{yieldResult.predictedYield} <span className="text-2xl font-bold text-gray-400">{yieldResult.yieldUnit}</span></h4></div>
-                        <Badge className="bg-[#07F1D6] text-black text-xl font-black px-4 py-2 rounded-xl">{yieldResult.confidenceScore}%</Badge>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
+                    <div className="p-8 bg-black/40 border border-[#07F1D6]/30 rounded-2xl flex items-center justify-between">
+                      <div>
+                        <p className="text-[10px] text-gray-500 uppercase font-black mb-1">Predicted Yield</p>
+                        <h4 className="text-5xl font-black text-[#07F1D6]">{yieldResult.predictedYield} <span className="text-xl text-gray-400">{yieldResult.yieldUnit}</span></h4>
                       </div>
-                      <div className="space-y-4">
-                        <h5 className="text-sm font-black uppercase tracking-widest text-[#07F1D6]">Recommendations</h5>
-                        {yieldResult.recommendations.map((rec, i) => <div key={i} className="p-4 bg-white/5 rounded-xl text-sm text-gray-200">• {rec}</div>)}
-                      </div>
+                      <Badge className="bg-[#07F1D6] text-black font-black text-lg p-2">{yieldResult.confidenceScore}%</Badge>
                     </div>
                     <div className="space-y-4">
-                      <h5 className="text-sm font-black uppercase tracking-widest text-[#F71F26]">Risk Factors</h5>
-                      {yieldResult.riskFactors.map((risk, i) => (
-                        <div key={i} className="p-6 bg-black/40 border border-white/5 rounded-[2rem]">
-                          <div className="flex justify-between items-center mb-2"><span className="text-lg font-black">{risk.factor}</span><Badge variant="destructive">{risk.likelihood}</Badge></div>
-                          <p className="text-xs text-gray-400 italic mb-2">Impact: {risk.impact}</p>
-                          <div className="text-xs text-gray-300">Suggestion: {risk.mitigationSuggestion}</div>
-                        </div>
-                      ))}
+                      <h5 className="text-[10px] font-black uppercase text-[#07F1D6]">Top Recommendations</h5>
+                      {yieldResult.recommendations.slice(0, 3).map((rec, i) => <div key={i} className="text-xs p-3 bg-white/5 rounded-lg border border-white/5">• {rec}</div>)}
                     </div>
                   </div>
                 ) : (
-                  <div className="py-24 text-center border-2 border-dashed border-white/10 rounded-[2.5rem] bg-black/20">SELECT A DISTRICT AND CROP TO START PREDICTIVE ANALYSIS</div>
+                  <div className="py-20 text-center border border-dashed border-white/10 rounded-2xl bg-black/10 text-gray-500 font-bold uppercase">SELECT CROP FOR AI PREDICTION</div>
                 )}
               </CardContent>
             </Card>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-              <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl overflow-hidden">
-                <CardHeader className="border-b border-white/5 py-8"><CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight"><Wheat className="h-8 w-8 text-[#07F1D6]" /> Agriculture Stats</CardTitle></CardHeader>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <Card className="bg-card/80 border-white/5 overflow-hidden">
+                <CardHeader className="border-b border-white/5 py-4"><CardTitle className="text-lg font-black uppercase text-[#07F1D6]">Agriculture Summary</CardTitle></CardHeader>
                 <CardContent className="p-0">
                   <Table>
-                    <TableHeader className="bg-white/5"><TableRow className="border-white/10"><TableHead className="pl-6">DISTRICT</TableHead><TableHead>CROP</TableHead><TableHead className="text-right">ACHIEVEMENT (%)</TableHead><TableHead className="text-center pr-6">STATUS</TableHead></TableRow></TableHeader>
+                    <TableHeader className="bg-white/5"><TableRow className="border-none"><TableHead className="pl-6">DISTRICT</TableHead><TableHead>ACHIEVEMENT</TableHead><TableHead className="text-center pr-6">STATUS</TableHead></TableRow></TableHeader>
                     <TableBody>
                       {districtAgricultureData.map((row, i) => (
-                        <TableRow key={i} className="advanced-table-row cursor-pointer" onClick={() => handleActionClick(row.district)}>
-                          <TableCell className="text-sm font-black text-[#07F1D6] pl-6">{row.district}</TableCell>
-                          <TableCell className="text-sm text-gray-400 font-bold">{row.crop}</TableCell>
-                          <TableCell className="text-right text-sm font-black">{row.achievement}</TableCell>
-                          <TableCell className="text-center text-2xl pr-6">{row.status}</TableCell>
+                        <TableRow key={i} className="border-white/5">
+                          <TableCell className="font-bold text-[#07F1D6] pl-6">{row.district}</TableCell>
+                          <TableCell className="text-xs">{row.achievement}</TableCell>
+                          <TableCell className="text-center text-xl pr-6">{row.status}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
                   </Table>
                 </CardContent>
               </Card>
-              <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl relative overflow-hidden">
-                <CardHeader className="border-b border-white/5 py-8"><CardTitle className="text-2xl flex items-center gap-5 text-[#F71F26] font-black uppercase tracking-tight"><AlertCircle className="h-8 w-8 animate-pulse text-[#F71F26]" /> Critical Alerts</CardTitle></CardHeader>
-                <CardContent className="pt-10 space-y-4">
+              <Card className="bg-card/80 border-white/5">
+                <CardHeader className="border-b border-white/5 py-4"><CardTitle className="text-lg font-black uppercase text-[#F71F26] flex items-center gap-3"><AlertCircle className="h-5 w-5 animate-pulse" /> Critical Alerts</CardTitle></CardHeader>
+                <CardContent className="pt-6 space-y-4">
                   {alerts.map((alert) => (
                     <div key={alert.id} className="space-y-4">
-                      <div className="flex items-center justify-between p-5 rounded-2xl bg-black/50 border border-white/5 hover:border-[#F71F26]/40 cursor-pointer" onClick={() => handleAnalyzeAlert(alert.id, alert.msg)}>
-                        <p className="text-sm font-bold text-gray-200">{alert.msg}</p>
-                        {analyzingId === alert.id ? <Loader2 className="animate-spin h-5 w-5 text-[#07F1D6]" /> : <Microscope className="h-5 w-5 text-[#07F1D6]" />}
+                      <div className="flex items-center justify-between p-4 rounded-xl bg-black/50 border border-white/5 cursor-pointer hover:border-[#07F1D6]/40 transition-all" onClick={() => handleAnalyzeAlert(alert.id, alert.msg)}>
+                        <p className="text-xs font-bold">{alert.msg}</p>
+                        {analyzingId === alert.id ? <Loader2 className="animate-spin h-4 w-4 text-[#07F1D6]" /> : <Microscope className="h-4 w-4 text-[#07F1D6]" />}
                       </div>
                       {analysisResult[alert.id] && (
-                        <div className="p-6 bg-black/70 border border-[#07F1D6]/30 rounded-[2rem] text-sm animate-in slide-in-from-left-4">
-                          <p className="italic text-[#07F1D6] mb-4">{analysisResult[alert.id].analysis}</p>
-                          <div className="grid grid-cols-2 gap-4">
-                            <div><p className="text-[10px] font-black text-[#F71F26] uppercase mb-2">CAUSES</p>{analysisResult[alert.id].probableCauses.map((c, i) => <p key={i} className="text-gray-400 text-xs">• {c}</p>)}</div>
-                            <div><p className="text-[10px] font-black text-[#07F1D6] uppercase mb-2">SUGGESTIONS</p>{analysisResult[alert.id].recommendations.map((r, i) => <p key={i} className="text-gray-400 text-xs">• {r}</p>)}</div>
+                        <div className="p-4 bg-black/70 border border-[#07F1D6]/30 rounded-xl text-xs space-y-2 animate-in slide-in-from-left-2">
+                          <p className="italic text-[#07F1D6]">{analysisResult[alert.id].analysis}</p>
+                          <div className="grid grid-cols-2 gap-2 text-[10px]">
+                            <div><p className="font-black text-[#F71F26] uppercase">CAUSES</p>{analysisResult[alert.id].probableCauses.slice(0, 2).map((c, i) => <p key={i}>- {c}</p>)}</div>
+                            <div><p className="font-black text-[#07F1D6] uppercase">ACTION</p>{analysisResult[alert.id].recommendations.slice(0, 2).map((r, i) => <p key={i}>- {r}</p>)}</div>
                           </div>
                         </div>
                       )}
@@ -523,38 +400,33 @@ export default function TrackerDashboard() {
               </Card>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-               <Card className="bg-card/80 backdrop-blur-2xl border-white/5 shadow-2xl rounded-[2.5rem]">
-                <CardHeader className="border-b border-white/5 py-8"><CardTitle className="text-2xl flex items-center gap-5 text-[#07F1D6] font-black uppercase tracking-tight"><FileSpreadsheet className="h-8 w-8 text-[#07F1D6]" /> {t.form.title}</CardTitle></CardHeader>
-                <CardContent className="pt-10">
-                  <form className="space-y-6" onSubmit={handleFormSubmit}>
-                    <div className="space-y-2"><Label className="text-[11px] font-black uppercase text-gray-500 ml-2">{t.form.district}</Label><Input value={formData.district} onChange={(e) => setFormData({...formData, district: e.target.value})} placeholder="District Name" className="bg-black/50 h-12 rounded-xl" /></div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <Card className="bg-card/80 border-white/5">
+                <CardHeader className="border-b border-white/5 py-4"><CardTitle className="text-lg font-black uppercase text-[#07F1D6] flex items-center gap-3"><FileSpreadsheet className="h-5 w-5" /> {t.form.title}</CardTitle></CardHeader>
+                <CardContent className="pt-6">
+                  <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); toast({ title: "Data Synced", description: "Database updated successfully." }); }}>
+                    <div className="space-y-1"><Label className="text-[10px] uppercase text-gray-500 font-black">{t.form.district}</Label><Input placeholder="District Name" className="bg-black/50 h-10 border-white/10" /></div>
                     <div className="grid grid-cols-2 gap-4">
-                      <div className="space-y-2"><Label className="text-[11px] font-black uppercase text-gray-500 ml-2">Crop</Label><Input placeholder="Wheat/Rice" className="bg-black/50 h-12 rounded-xl" /></div>
-                      <div className="space-y-2"><Label className="text-[11px] font-black uppercase text-gray-500 ml-2">Production</Label><Input type="number" placeholder="0.0" className="bg-black/50 h-12 rounded-xl" /></div>
+                      <div className="space-y-1"><Label className="text-[10px] uppercase text-gray-500 font-black">Crop</Label><Input placeholder="Crop Name" className="bg-black/50 h-10 border-white/10" /></div>
+                      <div className="space-y-1"><Label className="text-[10px] uppercase text-gray-500 font-black">Production</Label><Input type="number" placeholder="0.0" className="bg-black/50 h-10 border-white/10" /></div>
                     </div>
-                    <Button type="submit" className="w-full bg-[#07F1D6] text-black font-black h-14 rounded-xl hover:bg-[#07F1D6]/80"><Save className="h-5 w-5 mr-3" /> {t.form.submit}</Button>
+                    <Button className="w-full bg-[#07F1D6] text-black font-black h-12 rounded-xl"><Save className="h-4 w-4 mr-2" /> {t.form.submit}</Button>
                   </form>
                 </CardContent>
               </Card>
-              <div className="grid grid-cols-2 gap-6">
-                {[{ label: "FLOOD ALERT", icon: CloudRain, color: "blue" }, { label: "PEST WATCH", icon: Bug, color: "red" }, { label: "MARKET WATCH", icon: TrendingUp, color: "cyan" }, { label: "WEATHER ADVISORY", icon: Wind, color: "orange" }].map((btn, i) => (
-                  <Button key={i} variant="outline" className="h-full bg-card/80 border-white/5 hover:border-[#07F1D6]/50 flex flex-col gap-4 rounded-[2rem] p-8 shadow-xl" onClick={() => handleActionClick(btn.label)}>
-                    <btn.icon className={`h-10 w-10 text-${btn.color}-500`} />
-                    <span className="text-[10px] font-black uppercase tracking-widest">{btn.label}</span>
+              <div className="grid grid-cols-2 gap-4">
+                {[{ label: "FLOODS", icon: CloudRain, color: "text-blue-500" }, { label: "PESTS", icon: Bug, color: "text-red-500" }, { label: "MARKET", icon: TrendingUp, color: "text-cyan-500" }, { label: "WEATHER", icon: Wind, color: "text-orange-500" }].map((btn, i) => (
+                  <Button key={i} variant="outline" className="h-full bg-card/80 border-white/5 hover:border-[#07F1D6]/40 flex flex-col gap-2 p-6" onClick={() => toast({ title: `${btn.label} Module Active` })}>
+                    <btn.icon className={`h-8 w-8 ${btn.color}`} />
+                    <span className="text-[10px] font-black uppercase">{btn.label}</span>
                   </Button>
                 ))}
               </div>
             </div>
           </main>
           
-          <footer className="mt-24 border-t border-white/10 py-12 px-10 bg-background/90 backdrop-blur-3xl">
-            <div className="max-w-[1750px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
-              <div className="flex items-center gap-6">
-                <div className="h-12 w-12 bg-[#07F1D6] rounded-xl flex items-center justify-center text-black font-black text-2xl shadow-lg shadow-[#07F1D6]/20">G</div>
-                <div><p className="font-black text-xl text-white">© 2026 {t.subtitle}</p><p className="text-[10px] text-[#07F1D6] font-black uppercase tracking-widest">Digital Governance Initiative</p></div>
-              </div>
-            </div>
+          <footer className="mt-12 border-t border-white/5 py-8 px-10 bg-black/40 text-center">
+            <p className="text-xs text-gray-600 font-black uppercase tracking-widest">© 2026 {t.subtitle} • Digital Governance Dashboard</p>
           </footer>
           <AssistantChatbot />
         </SidebarInset>
