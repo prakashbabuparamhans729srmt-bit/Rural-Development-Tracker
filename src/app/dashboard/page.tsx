@@ -446,7 +446,7 @@ export default function TrackerDashboard() {
                   <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase flex items-center gap-5 tracking-tight"><BrainCircuit className="h-8 w-8 text-[#07F1D6]" /> AI Crop Yield Prediction</CardTitle>
                   <CardDescription className="text-gray-400 font-bold">Predicting harvest with high accuracy</CardDescription>
                 </div>
-                <Button onClick={() => handlePredictYield("सहारनपुर", "Wheat")} disabled={predictingYield} className="bg-[#07F1D6] text-black font-black hover:bg-[#07F1D6]/80 rounded-2xl h-14 px-8 shadow-xl shadow-[#07F1D6]/10">
+                <Button onClick={() => handlePredictYield("सहारनपुर", "Wheat")} disabled={predictingYield} className="bg-[#07F1D6] text-black font-black h-14 px-8 rounded-2xl shadow-xl shadow-[#07F1D6]/10">
                   {predictingYield ? <Loader2 className="animate-spin h-5 w-5 mr-3" /> : <Zap className="h-5 w-5 mr-3" />} PREDICT WHEAT
                 </Button>
               </CardHeader>

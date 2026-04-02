@@ -275,7 +275,7 @@ export const translations: Record<Language, any> = {
       title: "ਪੇਂਡੂ ਵਿਕਾਸ ਡੇਟਾ ਫਾਰਮ",
       district: "ਜ਼ਿਲ੍ਹਾ/ਬਲਾਕ ਦਾ ਨਾਮ",
       crops: "ਮੁੱਖ ਫ਼ਸਲਾਂ",
-      production: "ਉਤਪਾদਨ (L Ton)",
+      production: "ਉਤਪਾਦਨ (L Ton)",
       coopCount: "ਸਹਿਕਾਰੀ ਸਭਾਵਾਂ",
       loanAmt: "ਕਰਜ਼ਾ ਵੰਡ (Cr)",
       livestockCount: "ਪਸ਼ੂਧਨ (ਲੱਖ)",
@@ -306,7 +306,7 @@ export const translations: Record<Language, any> = {
     aiSummary: "AI ಕಾರ್ಯನಿರ್ವಾಹಕ ಸಾರಾಂಶ",
     achievements: "ಪ್ರಮುಖ ಸಾಧನೆಗಳು",
     challenges: "ಗಂಭೀರ ಸವಾಲುಗಳು",
-    causes: "ಸಂಭವನೀಯ ಕಾರಣಗಳು",
+    causes: "ಸಂಭವನೀಯ कारणಗಳು",
     generateSummary: "ಸಾರಾಂಶ ತಯಾರಿಸಿ",
     form: {
       title: "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಡೇಟಾ ಫಾರ್ಮ್",
@@ -511,17 +511,17 @@ export const translations: Record<Language, any> = {
     subtitle: "भारत सरकार",
     home: "হোম",
     agri: "লৌউ-শিংউ",
-    coop: "কোওপরেটিভ",
+    coop: "কোওপরেティブ",
     live: "শন-লান চাউখৎ-থৌরাং",
     kvk: "KVK",
     rural: "খুঙ্গং চাউখৎ-থৌরাং",
     reports: "রিপোর্ট",
     settings: "সেটিংস",
     search: "থিবী...",
-    allDistricts: "ডিস্ট্রিক্ট পুম্নমক",
+    allDistricts: "ডিস্ট্রিক্ট পুম্নमক",
     metrics: {
       farmers: "কান্নবা ফংলবা লৌমি ইমুংশিং",
-      coopSoc: "কোওপরেটিভ সোসাইটিশিং",
+      coopSoc: "কোওপরেティブ সোসাইटीশিং",
       livestock: "শন-লান (এরোম-শঙ্গোম)",
       loan: "লৌমিশিংদা লোন ফংহনবা"
     },
@@ -531,11 +531,11 @@ export const translations: Record<Language, any> = {
     causes: "ওইথোকপা য়াবা मরমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
-      title: "খুঙ্গং চাউখৎ-থৌরাং ডেटा ফর্ম",
-      district: "ডিস্ট্রিক্ট/ব্লक মমিং",
+      title: "খুঙ্গং চাউখৎ-থৌরাং डेटा फॉर्म",
+      district: "ডিস্ট্রিক্ট/ब्लक मমিং",
       crops: "মরুওইবা মহৈ-মরোংশিং",
       production: "পুথোকপা (L Ton)",
-      coopCount: "কোওপরেটিভ সোসাইটিশিং",
+      coopCount: "কোওপরেティブ সোসাইটিশিং",
       loanAmt: "লোন ফংহনবা (Cr)",
       livestockCount: "শন-লान (লাখ)",
       vaccination: "টিকা কাপ্পा %",
@@ -623,7 +623,7 @@ export const translations: Record<Language, any> = {
     home: "هوم",
     agri: "کيتي باڙي",
     coop: "سهڪاريت",
-    live: "माल مالڪي",
+    live: "माल मालڪي",
     kvk: "KVK",
     rural: "ڳوઠಾಣي ترقي",
     reports: "رپورٽون",
@@ -651,7 +651,7 @@ export const translations: Record<Language, any> = {
       livestockCount: "جانور (لک)",
       vaccination: "ٽيڪاڪاري %",
       kvkAct: "KVK سرگرميون",
-      submit: "ڊيٽا جمع ڪريو"
+      submit: "ڊيٽا جمع ڪريो"
     }
   },
   sat: {
@@ -674,13 +674,13 @@ export const translations: Record<Language, any> = {
       loan: "ᱪᱟᱹᱥᱤ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱨᱤᱱ"
     },
     aiSummary: "AI ᱠᱟᱹᱢᱤᱭᱟᱹ ᱥᱟᱨ",
-    achievements: "ᱢᱟᱨᱟᱝ ᱡᱤতᱠᱟᱹᱨ",
+    achievements: "ᱢᱟᱨᱟᱝ ᱡᱤतᱠᱟᱹᱨ",
     challenges: "ᱢᱟᱨᱟᱝ ᱟᱱᱟᱴ",
     causes: "ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱨᱚᱱ",
     generateSummary: "ᱥᱟᱨ ᱵᱮᱱᱟᱣ ᱢᱮ",
     form: {
-      title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨᱢ",
-      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩম",
+      title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴा ᱯᱷᱚᱨᱢ",
+      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩᱢ",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
       coopCount: "ᱥᱚᱢᱚᱵाय ᱜᱟᱶᱛा",
