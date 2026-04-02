@@ -151,6 +151,7 @@ export default function TrackerDashboard() {
     kvk: ''
   })
 
+  // Advanced Search Crawling Logic
   React.useEffect(() => {
     if (searchQuery.trim().length < 2) {
       setSearchResults([])
@@ -161,24 +162,28 @@ export default function TrackerDashboard() {
     const results: {type: string, title: string, context: string}[] = []
     const q = searchQuery.toLowerCase()
 
+    // Crawl Agriculture Data
     districtAgricultureData.forEach(d => {
       if (d.district.toLowerCase().includes(q) || d.crop.toLowerCase().includes(q)) {
         results.push({ type: "Agriculture", title: d.district, context: `${d.crop} Yield: ${d.yield}` })
       }
     })
 
+    // Crawl Banking/Coop Data
     cooperativeDetailed.forEach(b => {
       if (b.name.toLowerCase().includes(q)) {
         results.push({ type: "Banking", title: b.name, context: `Loan: ₹${b.loan} Cr, NPA: ${b.npa}` })
       }
     })
 
+    // Crawl Schemes
     schemeProgress.forEach(s => {
       if (s.name.toLowerCase().includes(q)) {
         results.push({ type: "Government Scheme", title: s.name, context: `Achievement: ${s.achievement}` })
       }
     })
 
+    // Crawl Livestock
     animalHusbandryData.forEach(l => {
       if (l.state.toLowerCase().includes(q)) {
         results.push({ type: "Livestock", title: l.state, context: `Milk: ${l.milk} L Ton` })
@@ -273,6 +278,7 @@ export default function TrackerDashboard() {
           
           <main className="p-4 md:p-8 space-y-12 max-w-[1750px] mx-auto w-full relative">
             
+            {/* SEARCH RESULTS OVERLAY (CRAWLER) */}
             {isSearchOpen && (
               <div className="absolute top-0 left-0 right-0 z-[100] px-4 md:px-8">
                 <Card className="bg-[#161C21]/95 backdrop-blur-3xl border-[#07F1D6]/30 shadow-2xl rounded-[2.5rem] overflow-hidden max-h-[500px] flex flex-col">
@@ -433,6 +439,7 @@ export default function TrackerDashboard() {
               </Card>
             </div>
 
+            {/* AI PREDICTION SECTION */}
             <Card className="bg-card/90 backdrop-blur-3xl border-primary/20 neon-glow overflow-hidden">
                <CardHeader className="border-b border-white/5 py-8 flex flex-row items-center justify-between">
                 <div>

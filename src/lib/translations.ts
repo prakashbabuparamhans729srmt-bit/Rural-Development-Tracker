@@ -201,7 +201,7 @@ export const translations: Record<Language, any> = {
       title: "గ్రామీణ అభివృద్ధి డేటా ఫారమ్",
       district: "జిల్లా/బ్లాక్ పేరు",
       crops: "ప్రధాన పంటలు",
-      production: "ఉత్పత్తి (L Ton)",
+      production: "ఉற்பత్తి (L Ton)",
       coopCount: "సహకార సంఘాలు",
       loanAmt: "రుణ పంపిణీ (Cr)",
       livestockCount: "పశుసంపద (లక్షలు)",
@@ -275,7 +275,7 @@ export const translations: Record<Language, any> = {
       title: "ਪੇਂਡੂ ਵਿਕਾਸ ਡੇਟਾ ਫਾਰਮ",
       district: "ਜ਼ਿਲ੍ਹਾ/ਬਲਾਕ ਦਾ ਨਾਮ",
       crops: "ਮੁੱਖ ਫ਼ਸਲਾਂ",
-      production: "ਉਤਪਾਦਨ (L Ton)",
+      production: "ਉਤਪਾদਨ (L Ton)",
       coopCount: "ਸਹਿਕਾਰੀ ਸਭਾਵਾਂ",
       loanAmt: "ਕਰਜ਼ਾ ਵੰਡ (Cr)",
       livestockCount: "ਪਸ਼ੂਧਨ (ਲੱਖ)",
@@ -528,11 +528,11 @@ export const translations: Record<Language, any> = {
     aiSummary: "AI এগজিক্যুটিব সমরী",
     achievements: "অচৌবা মাইপাকপশিং",
     challenges: "অকন্বा চেলেঞ্জশিং",
-    causes: "ওইথোকপা য়াবা মরমশিং",
+    causes: "ওইথোকপা য়াবা मরমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
       title: "খুঙ্গং চাউখৎ-থৌরাং ডেटा ফর্ম",
-      district: "ডিস্ট্রিক্ট/ব্লক মমিং",
+      district: "ডিস্ট্রিক্ট/ব্লक মমিং",
       crops: "মরুওইবা মহৈ-মরোংশিং",
       production: "পুথোকপা (L Ton)",
       coopCount: "কোওপরেটিভ সোসাইটিশিং",
@@ -540,7 +540,7 @@ export const translations: Record<Language, any> = {
       livestockCount: "শন-লान (লাখ)",
       vaccination: "টিকা কাপ্পা %",
       kvkAct: "KVK থৌরমশিং",
-      submit: "ডেটা সাবমিট তৌবী"
+      submit: "ডেটা সাবমিट তৌবী"
     }
   },
   br: {
@@ -631,7 +631,7 @@ export const translations: Record<Language, any> = {
     search: "ڳوليو...",
     allDistricts: "سڀ ضلعا",
     metrics: {
-      farmers: "فائدي वारी हारी खान्دان",
+      farmers: "فائدي वारी हاري خان्دان",
       coopSoc: "सहकारी सोसायٽيون",
       livestock: "جانور (ڳئون-مينهون)",
       loan: "هارين کي قرض جي ورڇ"
@@ -642,7 +642,7 @@ export const translations: Record<Language, any> = {
     causes: "ممڪن سبب",
     generateSummary: "خلاصو تيار ڪريو",
     form: {
-      title: "ڳوઠಾಣي ترقيءَ جي ڊيٽา فارم",
+      title: "ڳوઠಾಣي ترقيءَ جي ڊيٽา فارম",
       district: "ضلعي/بلاڪ جو نالو",
       crops: "مکيه فصل",
       production: "पैदावार (L Ton)",
@@ -680,7 +680,7 @@ export const translations: Record<Language, any> = {
     generateSummary: "ᱥᱟᱨ ᱵᱮᱱᱟᱣ ᱢᱮ",
     form: {
       title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨᱢ",
-      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩᱢ",
+      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩમ",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
       coopCount: "ᱥᱚᱢᱚᱵाय ᱜᱟᱶᱛा",
@@ -688,7 +688,7 @@ export const translations: Record<Language, any> = {
       livestockCount: "ᱰᱟᱝᱜᱽᱨᱟ (ᱞᱟᱠᱷ)",
       vaccination: "ᱴᱤᱠᱟᱹ %",
       kvkAct: "KVK ᱠᱟᱹᱢᱤ ᱠᱚ",
-      submit: "ᱰᱮᱴา ᱥᱟᱵᱽᱢᱤᱴ ᱢᱮ"
+      submit: "ᱰᱮᱴा ᱥᱟᱵᱽᱢᱤᱴ ᱢᱮ"
     }
   },
   mai: {
