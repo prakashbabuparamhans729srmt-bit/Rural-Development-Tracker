@@ -194,7 +194,7 @@ export const translations: Record<Language, any> = {
     },
     aiSummary: "AI కార్యనిర్వాహక సారాంశం",
     achievements: "ప్రధాన విజయాలు",
-    challenges: "ముఖ్యమైన సవాళ్లు",
+    challenges: "ముధాన సవాళ్లు",
     causes: "సంభావ్య కారణాలు",
     generateSummary: "సారాంశాన్ని రూపొందించు",
     form: {
@@ -538,7 +538,7 @@ export const translations: Record<Language, any> = {
       coopCount: "কোওপরেটিভ সোসাইটিশিং",
       loanAmt: "লোন ফংহনবা (Cr)",
       livestockCount: "শন-লान (লাখ)",
-      vaccination: "টিকা কাপ্পা %",
+      vaccination: "টিকা কাপ্পा %",
       kvkAct: "KVK থৌরমশিং",
       submit: "ডেটা সাবমিट তৌবী"
     }
@@ -623,7 +623,7 @@ export const translations: Record<Language, any> = {
     home: "هوم",
     agri: "کيتي باڙي",
     coop: "سهڪاريت",
-    live: "مال مالڪي",
+    live: "माल مالڪي",
     kvk: "KVK",
     rural: "ڳوઠಾಣي ترقي",
     reports: "رپورٽون",
@@ -631,7 +631,7 @@ export const translations: Record<Language, any> = {
     search: "ڳوليو...",
     allDistricts: "سڀ ضلعا",
     metrics: {
-      farmers: "فائدي वारी हاري خان्دان",
+      farmers: "فائدي वاري हاري خان्دان",
       coopSoc: "सहकारी सोसायٽيون",
       livestock: "جانور (ڳئون-مينهون)",
       loan: "هارين کي قرض جي ورڇ"
@@ -642,7 +642,7 @@ export const translations: Record<Language, any> = {
     causes: "ممڪن سبب",
     generateSummary: "خلاصو تيار ڪريو",
     form: {
-      title: "ڳوઠಾಣي ترقيءَ جي ڊيٽา فارম",
+      title: "ڳوઠಾಣي ترقيءَ جي ڊيٽا فارम",
       district: "ضلعي/بلاڪ جو نالو",
       crops: "مکيه فصل",
       production: "पैदावार (L Ton)",
@@ -674,13 +674,13 @@ export const translations: Record<Language, any> = {
       loan: "ᱪᱟᱹᱥᱤ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱨᱤᱱ"
     },
     aiSummary: "AI ᱠᱟᱹᱢᱤᱭᱟᱹ ᱥᱟᱨ",
-    achievements: "ᱢᱟᱨᱟᱝ ᱡᱤᱛᱠᱟᱹᱨ",
+    achievements: "ᱢᱟᱨᱟᱝ ᱡᱤতᱠᱟᱹᱨ",
     challenges: "ᱢᱟᱨᱟᱝ ᱟᱱᱟᱴ",
     causes: "ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱨᱚᱱ",
     generateSummary: "ᱥᱟᱨ ᱵᱮᱱᱟᱣ ᱢᱮ",
     form: {
       title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨᱢ",
-      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩમ",
+      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩম",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
       coopCount: "ᱥᱚᱢᱚᱵाय ᱜᱟᱶᱛा",
