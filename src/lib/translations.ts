@@ -275,7 +275,7 @@ export const translations: Record<Language, any> = {
       title: "ਪੇਂਡੂ ਵਿਕਾਸ ਡੇਟਾ ਫਾਰਮ",
       district: "ਜ਼ਿਲ੍ਹਾ/ਬਲਾਕ ਦਾ ਨਾਮ",
       crops: "ਮੁੱਖ ਫ਼ਸਲਾਂ",
-      production: "ਉਤਪਾদਨ (L Ton)",
+      production: "ਉਤਪਾਦਨ (L Ton)",
       coopCount: "ਸਹਿਕਾਰੀ ਸਭਾਵਾਂ",
       loanAmt: "ਕਰਜ਼ਾ ਵੰਡ (Cr)",
       livestockCount: "ਪਸ਼ੂਧਨ (ਲੱਖ)",
@@ -511,7 +511,7 @@ export const translations: Record<Language, any> = {
     subtitle: "भारत सरकार",
     home: "হোম",
     agri: "লৌউ-শিংউ",
-    coop: "কোওপরেティブ",
+    coop: "কোওপরেটিভ",
     live: "শন-লান চাউখৎ-থৌরাং",
     kvk: "KVK",
     rural: "খুঙ্গং চাউখৎ-থৌরাং",
@@ -540,7 +540,7 @@ export const translations: Record<Language, any> = {
       livestockCount: "শন-লान (লাখ)",
       vaccination: "টিকা কাপ্পा %",
       kvkAct: "KVK থৌরমশিং",
-      submit: "ডেটা সাবমিট তৌবী"
+      submit: "ডেটা সাবমিट তৌবী"
     }
   },
   br: {
@@ -576,7 +576,7 @@ export const translations: Record<Language, any> = {
       loanAmt: "रिन् (Cr)",
       livestockCount: "जुनार (लाख)",
       vaccination: "टिका (Vaccination) %",
-      kvkAct: "KVK हाबाफारि",
+      kvkAct: "KVK हाबाফারি",
       submit: "डेटा सबमिट खालाम"
     }
   },
@@ -642,7 +642,7 @@ export const translations: Record<Language, any> = {
     causes: "ممڪन سبب",
     generateSummary: "خلاصو تيار ڪريو",
     form: {
-      title: "ڳوઠಾಣي ترقيءَ جي ڊيٽا فارम",
+      title: "ڳوઠಾಣي ترقيءَ جي ڊيٽा فارम",
       district: "ضلعي/بلاڪ جو نالو",
       crops: "مکيه فصل",
       production: "पैदावार (L Ton)",
@@ -651,7 +651,7 @@ export const translations: Record<Language, any> = {
       livestockCount: "جانور (لک)",
       vaccination: "ٽيڪاڪاري %",
       kvkAct: "KVK سرگرميون",
-      submit: "ڊيٽا جمع ڪريो"
+      submit: "ڊيٽा جمع ڪريो"
     }
   },
   sat: {
@@ -676,7 +676,7 @@ export const translations: Record<Language, any> = {
     aiSummary: "AI ᱠᱟᱹᱢᱤᱭᱟᱹ ᱥᱟᱨ",
     achievements: "ᱢᱟᱨᱟᱝ ᱡᱤतᱠᱟᱹᱨ",
     challenges: "ᱢᱟᱨᱟᱝ ᱟᱱᱟᱴ",
-    causes: "ᱦᱩᱭ ᱫᱟᱲᱮᱭाᱜ ᱠᱟᱨᱚᱱ",
+    causes: "ᱦᱩᱭ ᱫᱟᱲေᱭाᱜ ᱠᱟᱨᱚᱱ",
     generateSummary: "ᱥᱟᱨ ᱵᱮᱱᱟᱣ ᱢᱮ",
     form: {
       title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴा ᱯᱷᱚᱨᱢ",
