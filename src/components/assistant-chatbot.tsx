@@ -71,7 +71,7 @@ export function AssistantChatbot() {
   }
 
   return (
-    <div className="fixed bottom-8 right-8 z-[100] group">
+    <div className="fixed bottom-8 right-8 z-[100]">
       {!isOpen && (
         <Button 
           onClick={() => setIsOpen(true)}
@@ -85,27 +85,25 @@ export function AssistantChatbot() {
         <Card className="w-[400px] h-[600px] bg-[#161C21]/95 backdrop-blur-2xl border-[#07F1D6]/30 shadow-2xl flex flex-col rounded-[2.5rem] overflow-hidden animate-in slide-in-from-bottom-10 duration-500">
           <CardHeader className="bg-[#07F1D6] text-black flex flex-row items-center justify-between p-6">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-black/10 rounded-xl">
-                <Bot className="h-6 w-6" />
-              </div>
+              <Bot className="h-6 w-6" />
               <div>
-                <CardTitle className="text-lg font-black uppercase tracking-tight">AI SAHAYAK</CardTitle>
-                <p className="text-[10px] font-bold opacity-70">Always Active • Multi-lingual</p>
+                <CardTitle className="text-lg font-black uppercase">AI SAHAYAK</CardTitle>
+                <p className="text-[10px] font-bold opacity-70">Active • Multi-lingual</p>
               </div>
             </div>
-            <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)} className="hover:bg-black/10 rounded-full text-black">
+            <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)} className="text-black hover:bg-black/10 rounded-full">
               <X className="h-6 w-6" />
             </Button>
           </CardHeader>
           
           <CardContent className="flex-1 p-0 overflow-hidden">
-            <ScrollArea ref={scrollRef} className="h-full p-6 space-y-6">
+            <ScrollArea ref={scrollRef} className="h-full p-6">
               {messages.map((msg, i) => (
                 <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'} mb-6`}>
                   <div className={`max-w-[80%] p-4 rounded-2xl text-sm font-medium ${
                     msg.role === 'user' 
-                    ? 'bg-[#07F1D6] text-black rounded-tr-none' 
-                    : 'bg-black/40 text-gray-200 border border-white/5 rounded-tl-none'
+                    ? 'bg-[#07F1D6] text-black rounded-tr-none shadow-lg' 
+                    : 'bg-black/40 text-gray-200 border border-white/5 rounded-tl-none shadow-lg'
                   }`}>
                     {msg.content}
                   </div>
@@ -115,7 +113,7 @@ export function AssistantChatbot() {
                 <div className="flex justify-start mb-6">
                   <div className="bg-black/40 p-4 rounded-2xl rounded-tl-none border border-white/5 flex items-center gap-2">
                     <Loader2 className="h-4 w-4 animate-spin text-[#07F1D6]" />
-                    <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">Assistant is typing...</span>
+                    <span className="text-[10px] font-black text-gray-500 uppercase">typing...</span>
                   </div>
                 </div>
               )}
@@ -127,7 +125,7 @@ export function AssistantChatbot() {
               variant="outline" 
               size="icon" 
               onClick={startListening}
-              className={`rounded-xl border-white/10 h-12 w-12 ${isListening ? 'bg-[#F71F26]/20 text-[#F71F26] border-[#F71F26]/40 animate-pulse' : 'bg-white/5 text-gray-400 hover:text-[#07F1D6]'}`}
+              className={`rounded-xl border-white/10 h-12 w-12 ${isListening ? 'bg-red-500/20 text-red-500 border-red-500/40 animate-pulse' : 'bg-white/5 text-gray-400'}`}
             >
               {isListening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
             </Button>
@@ -135,13 +133,10 @@ export function AssistantChatbot() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-              placeholder="Ask anything about the app..."
+              placeholder="Ask anything..."
               className="bg-black/50 border-white/10 h-12 rounded-xl focus:ring-[#07F1D6] text-white"
             />
-            <Button 
-              onClick={handleSend}
-              className="bg-[#07F1D6] text-black h-12 w-12 rounded-xl hover:bg-[#07F1D6]/80"
-            >
+            <Button onClick={handleSend} className="bg-[#07F1D6] text-black h-12 w-12 rounded-xl hover:bg-[#07F1D6]/80">
               <Send className="h-5 w-5" />
             </Button>
           </CardFooter>

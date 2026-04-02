@@ -527,7 +527,7 @@ export const translations: Record<Language, any> = {
     },
     aiSummary: "AI এগজিক্যুটিব সমরী",
     achievements: "অচৌবা মাইপাকপশিং",
-    challenges: "অকন্বা চেলেঞ্জশিং",
+    challenges: "অকন্বा চেলেঞ্জশিং",
     causes: "ওইথোকপা য়াবা মরমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
@@ -537,7 +537,7 @@ export const translations: Record<Language, any> = {
       production: "পুথোকপা (L Ton)",
       coopCount: "কোওপরেটিভ সোসাইটিশিং",
       loanAmt: "লোন ফংহনবা (Cr)",
-      livestockCount: "শন-লান (লাখ)",
+      livestockCount: "শন-লान (লাখ)",
       vaccination: "টিকা কাপ্পা %",
       kvkAct: "KVK থৌরমশিং",
       submit: "ডেটা সাবমিট তৌবী"
@@ -642,7 +642,7 @@ export const translations: Record<Language, any> = {
     causes: "ممڪن سبب",
     generateSummary: "خلاصو تيار ڪريو",
     form: {
-      title: "ڳوઠಾಣي ترقيءَ جي ڊيٽا فارم",
+      title: "ڳوઠಾಣي ترقيءَ جي ڊيٽา فارم",
       district: "ضلعي/بلاڪ جو نالو",
       crops: "مکيه فصل",
       production: "पैदावार (L Ton)",
@@ -669,7 +669,7 @@ export const translations: Record<Language, any> = {
     allDistricts: "ᱡᱚᱛᱚ ᱡᱤᱞᱞᱟᱹ",
     metrics: {
       farmers: "ᱪᱟᱹᱥᱤ ᱜᱷᱟᱨᱚᱸᱡᱽ",
-      coopSoc: "ᱥᱚᱢᱚᱵᱟᱭ ᱜᱟᱶᱛᱟ",
+      coopSoc: "ᱥᱚᱢᱚᱵᱟᱭ ᱜᱟᱶᱛा",
       livestock: "ᱰᱟᱝᱜᱽᱨᱟ (ᱜᱟᱹᱭ-ᱵᱤᱴᱠᱤᱞ)",
       loan: "ᱪᱟᱹᱥᱤ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱨᱤᱱ"
     },
@@ -683,12 +683,12 @@ export const translations: Record<Language, any> = {
       district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩᱢ",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
-      coopCount: "ᱥᱚᱢᱚᱵाय ᱜᱟᱶᱛᱟ",
+      coopCount: "ᱥᱚᱢᱚᱵाय ᱜᱟᱶᱛा",
       loanAmt: "ᱨᱤᱱ (Cr)",
       livestockCount: "ᱰᱟᱝᱜᱽᱨᱟ (ᱞᱟᱠᱷ)",
       vaccination: "ᱴᱤᱠᱟᱹ %",
       kvkAct: "KVK ᱠᱟᱹᱢᱤ ᱠᱚ",
-      submit: "ᱰᱮᱴᱟ ᱥᱟᱵᱽᱢᱤᱴ ᱢᱮ"
+      submit: "ᱰᱮᱴา ᱥᱟᱵᱽᱢᱤᱴ ᱢᱮ"
     }
   },
   mai: {
