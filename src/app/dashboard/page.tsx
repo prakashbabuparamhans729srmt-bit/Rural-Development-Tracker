@@ -46,7 +46,8 @@ import {
   Search as SearchIcon,
   X,
   BrainCircuit,
-  ShieldCheck
+  ShieldCheck,
+  Loader2
 } from "lucide-react"
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid, Legend } from "recharts"
 import Image from "next/image"
@@ -984,5 +985,3 @@ export default function TrackerDashboard() {
     </SidebarProvider>
   )
 }
-const Loader2 = ({ className }: { className?: string }) => <div className={`animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-current ${className}`} />
-
