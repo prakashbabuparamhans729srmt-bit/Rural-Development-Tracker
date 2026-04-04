@@ -41,7 +41,9 @@ import {
   Loader2,
   X,
   Search as SearchIcon,
-  ArrowRight
+  ArrowRight,
+  RefreshCw,
+  Activity
 } from "lucide-react"
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts"
 import Image from "next/image"
@@ -92,6 +94,7 @@ const loanDistribution = [
 
 export default function TrackerDashboard() {
   const { t } = useLanguage()
+  const [isInitializing, setIsInitializing] = React.useState(true)
   const [analyzingId, setAnalyzingId] = React.useState<number | null>(null)
   const [analysisResult, setAnalysisResult] = React.useState<Record<number, IntelligentAlertAnalysisOutput>>({})
   const [generatingSummary, setGeneratingSummary] = React.useState(false)
@@ -104,6 +107,18 @@ export default function TrackerDashboard() {
 
   const [districts, setDistricts] = React.useState(initialDistrictAgricultureData)
   const [formState, setFormState] = React.useState({ district: '', crop: '', production: '' })
+
+  // Simulate System A to Z Initialization
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsInitializing(false)
+      toast({
+        title: "A to Z System Active",
+        description: "Rural databases and AI modules are now fully synchronized.",
+      })
+    }, 2000)
+    return () => clearTimeout(timer)
+  }, [])
 
   React.useEffect(() => {
     if (searchQuery.trim().length < 2) {
@@ -222,6 +237,18 @@ export default function TrackerDashboard() {
           
           <main className="p-4 md:p-8 space-y-12 max-w-[1750px] mx-auto w-full relative">
             
+            {isInitializing && (
+              <div className="absolute inset-0 z-[150] bg-background/80 backdrop-blur-md flex items-center justify-center rounded-[2.5rem]">
+                <div className="flex flex-col items-center gap-6 p-10 bg-card border border-primary/20 rounded-[2.5rem] shadow-2xl animate-in zoom-in-95">
+                  <Loader2 className="h-16 w-16 text-primary animate-spin" />
+                  <div className="text-center">
+                    <h2 className="text-2xl font-black text-white uppercase tracking-tighter">Initializing A to Z Flow</h2>
+                    <p className="text-sm text-gray-500 font-bold mt-2 uppercase tracking-widest">Connecting Rural Databases...</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {isSearchOpen && (
               <div className="absolute top-0 left-0 right-0 z-[100] px-4">
                 <Card className="bg-[#161C21]/95 backdrop-blur-3xl border-[#07F1D6]/30 shadow-2xl rounded-[2rem] overflow-hidden">
@@ -271,6 +298,7 @@ export default function TrackerDashboard() {
                   <CardDescription>AI Insights from real-time data</CardDescription>
                 </div>
                 <Button onClick={handleGenerateSummary} disabled={generatingSummary} className="bg-[#07F1D6] text-black font-black px-6 rounded-xl hover:bg-[#07F1D6]/80 transition-all">
+                  {generatingSummary ? <Loader2 className="animate-spin h-4 w-4 mr-2" /> : <Activity className="h-4 w-4 mr-2" />}
                   {generatingSummary ? "ANALYZING..." : t.generateSummary}
                 </Button>
               </CardHeader>
@@ -363,7 +391,7 @@ export default function TrackerDashboard() {
                   <CardDescription>ML predictions for the 2026 season</CardDescription>
                 </div>
                 <Button onClick={handlePredictYield} disabled={predictingYield} className="bg-[#07F1D6] text-black font-black px-6 rounded-xl hover:scale-105 transition-all">
-                  {predictingYield ? <Loader2 className="animate-spin h-4 w-4 mr-2" /> : <Zap className="h-4 w-4 mr-2" />} PREDICT WHEAT
+                  {predictingYield ? <Loader2 className="animate-spin h-4 w-4 mr-2" /> : <RefreshCw className="h-4 w-4 mr-2" />} PREDICT WHEAT
                 </Button>
               </CardHeader>
               <CardContent className="pt-6">

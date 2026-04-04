@@ -262,7 +262,7 @@ export const translations: Record<Language, any> = {
     allDistricts: "ਸਾਰੇ ਜ਼ਿਲ੍ਹੇ",
     metrics: {
       farmers: "ਲਾਭਪਾਤਰੀ ਕਿਸਾਨ ਪਰਿਵਾਰ",
-      coopSoc: "ਸਹਿਕਾਰੀ ସਭਾਵਾਂ",
+      coopSoc: "ਸਹਿਕਾਰੀ ସଭା",
       livestock: "ਪਸ਼ੂਧਨ (ਗਊ-ਮੱਝ)",
       loan: "ਕਿਸਾਨਾਂ ਨੂੰ ਕਰਜ਼ਾ ਵੰਡ"
     },
@@ -276,7 +276,7 @@ export const translations: Record<Language, any> = {
       district: "ਜ਼ਿਲ੍ਹਾ/ਬਲਾਕ ਦਾ ਨਾਮ",
       crops: "ਮੁੱਖ ਫ਼ਸਲਾਂ",
       production: "ਉਤਪਾਦਨ (L Ton)",
-      coopCount: "ਸਹਿਕਾਰੀ ਸਭਾਵਾਂ",
+      coopCount: "ਸਹਿਕਾਰੀ ਸਭਾ",
       loanAmt: "ਕਰਜ਼ਾ ਵੰਡ (Cr)",
       livestockCount: "ਪਸ਼ੂਧਨ (ਲੱਖ)",
       vaccination: "ਟੀਕਾਕਰਨ %",
@@ -397,7 +397,7 @@ export const translations: Record<Language, any> = {
   },
   or: {
     title: "ଗ୍ରାମ୍ୟ ଉନ୍ନୟନ ଟ୍ରାକର",
-    subtitle: "ଭାରত ସରକାର",
+    subtitle: "ଭାରତ ସରକାର",
     home: "ହୋମ୍",
     agri: "କୃଷି",
     coop: "ସମବାୟ",
