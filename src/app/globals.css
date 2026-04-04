@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -23,7 +24,7 @@
     --border: 206 19% 20%;
     --input: 206 19% 20%;
     --ring: 173 94% 48%;
-    --radius: 1.25rem;
+    --radius: 2rem;
     
     --sidebar-background: 206 19% 9%; /* #14181B */
     --sidebar-foreground: 0 0% 90%;
@@ -46,15 +47,15 @@
 }
 
 .neon-glow {
-  box-shadow: 0 0 25px hsla(173, 94%, 48%, 0.2);
+  box-shadow: 0 0 40px hsla(173, 94%, 48%, 0.15), 0 0 80px hsla(173, 94%, 48%, 0.05);
 }
 
 .neon-glow-red {
-  box-shadow: 0 0 25px hsla(358, 94%, 54%, 0.2);
+  box-shadow: 0 0 40px hsla(358, 94%, 54%, 0.15), 0 0 80px hsla(358, 94%, 54%, 0.05);
 }
 
 .neon-text {
-  text-shadow: 0 0 12px hsla(173, 94%, 48%, 0.6);
+  text-shadow: 0 0 15px hsla(173, 94%, 48%, 0.8);
 }
 
 .glass-card {
@@ -66,11 +67,24 @@
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
   @apply bg-background;
 }
 ::-webkit-scrollbar-thumb {
   @apply bg-primary/20 rounded-full hover:bg-primary/40 transition-colors;
+}
+
+.animate-pulse-slow {
+  animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
 }

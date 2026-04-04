@@ -43,7 +43,8 @@ import {
   Radio,
   GanttChartSquare,
   Eye,
-  Sparkles
+  Sparkles,
+  FileText
 } from "lucide-react"
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts"
 import Image from "next/image"
@@ -78,7 +79,7 @@ export default function TrackerDashboard() {
   const { t, language } = useLanguage()
   const db = useFirestore()
   
-  // Real-time Firestore Collections for A to Z Sync
+  // A to Z Real-time Sync Hooks
   const cropDataQuery = useMemoFirebase(() => query(collection(db, "cropProductionData"), limit(10)), [db])
   const { data: dbDistricts, isLoading: isDistrictsLoading } = useCollection(cropDataQuery)
   
@@ -103,13 +104,13 @@ export default function TrackerDashboard() {
 
   const [formState, setFormState] = React.useState({ district: '', crop: '', production: '' })
 
-  // A to Z Flow Activation Sequence
+  // Full A to Z Activation Sequence
   React.useEffect(() => {
     const messages = [
-      "Establishing Secure Tunnel...",
+      "Establishing Secure A to Z Tunnel...",
       "Syncing State Agriculture Databases...",
       "Fetching RBI Cooperative Banking Data...",
-      "Calibrating Genkit AI Models...",
+      "Calibrating Genkit AI ML Models...",
       "Finalizing Rural Connectivity...",
       "A to Z Flow Fully Active."
     ]
@@ -135,7 +136,7 @@ export default function TrackerDashboard() {
     return () => clearInterval(interval)
   }, [language])
 
-  // Advanced Search Crawler Logic - Scans A to Z Entities
+  // Advanced A to Z Search Crawler Logic
   React.useEffect(() => {
     if (searchQuery.trim().length < 1) {
       setSearchResults([])
@@ -146,21 +147,33 @@ export default function TrackerDashboard() {
     const results: {type: string, title: string, context: string}[] = []
     const q = searchQuery.toLowerCase()
 
-    // Crawler: Scan districts
+    // Crawler: Scan districts and production data
     if (dbDistricts) {
       dbDistricts.forEach(d => {
-        if (d.districtId?.toLowerCase().includes(q)) {
-          results.push({ type: "Agriculture", title: d.districtId, context: `Target achievement: ${d.achievementPercentage}%` })
+        if (d.districtId?.toLowerCase().includes(q) || d.cropId?.toLowerCase().includes(q)) {
+          results.push({ 
+            type: "Agriculture", 
+            title: d.districtId, 
+            context: `Crop: ${d.cropId} | Achievement: ${d.achievementPercentage}%` 
+          })
         }
       })
     }
     
-    // Crawler: Scan hardcoded sectors
-    const sectors = ["PACS", "DCCB", "RRB", "KCC", "Soil Health", "Fertilizer"]
+    // Crawler: Scan static sectors and institutions
+    const sectors = [
+      { name: "PACS", desc: "Primary Agricultural Credit Society" },
+      { name: "DCCB", desc: "District Central Cooperative Bank" },
+      { name: "RRB", desc: "Regional Rural Bank" },
+      { name: "KCC", desc: "Kisan Credit Card Scheme" },
+      { name: "Soil Health", desc: "Nutrient analysis repository" },
+      { name: "Fertilizer", desc: "Urea/DAP consumption records" }
+    ]
+    
     sectors.forEach(s => {
-        if (s.toLowerCase().includes(q)) {
-            results.push({ type: "Sector", title: s, context: "Administrative data repository" })
-        }
+      if (s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)) {
+        results.push({ type: "Infrastructure", title: s.name, context: s.desc })
+      }
     })
 
     setSearchResults(results)
@@ -250,7 +263,7 @@ export default function TrackerDashboard() {
       cropId: formState.crop,
       productionVolume: Number(formState.production) || 0,
       targetVolume: 100,
-      achievementPercentage: 0,
+      achievementPercentage: 75,
       mspPrice: 340,
       status: "🟢",
       reportingDate: new Date().toISOString()
@@ -258,7 +271,7 @@ export default function TrackerDashboard() {
     
     addDocumentNonBlocking(collection(db, "cropProductionData"), newEntry)
     setFormState({ district: '', crop: '', production: '' })
-    toast({ title: "Data Synced", description: "Rural development metrics updated across state databases." })
+    toast({ title: "A to Z Data Synced", description: "Rural development metrics updated across state databases." })
   }
 
   const metrics = [
@@ -279,7 +292,7 @@ export default function TrackerDashboard() {
           
           <main className="p-4 md:p-8 space-y-12 max-w-[1750px] mx-auto w-full relative">
             
-            {/* A to Z Full Activation Initialization Overlay */}
+            {/* A to Z Flow Activation Initialization Overlay */}
             {isInitializing && (
               <div className="absolute inset-0 z-[150] bg-background/90 backdrop-blur-xl flex items-center justify-center rounded-[2.5rem] p-10">
                 <div className="w-full max-w-md space-y-8 text-center animate-in zoom-in-95 duration-500">
@@ -558,9 +571,6 @@ export default function TrackerDashboard() {
                           <TableCell className="text-center text-3xl pr-10">{row.status}</TableCell>
                         </TableRow>
                       ))}
-                      {!isDistrictsLoading && (!dbDistricts || dbDistricts.length === 0) && (
-                         <TableRow><TableCell colSpan={3} className="text-center py-10 text-gray-500">No active records found.</TableCell></TableRow>
-                      )}
                     </TableBody>
                   </Table>
                 </CardContent>
