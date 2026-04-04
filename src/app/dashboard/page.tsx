@@ -47,7 +47,8 @@ import {
   Activity,
   ShieldCheck,
   Database,
-  Radio
+  Radio,
+  GanttChartSquare
 } from "lucide-react"
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts"
 import Image from "next/image"
@@ -306,7 +307,7 @@ export default function TrackerDashboard() {
                   </CardHeader>
                   <CardContent className="p-0 max-h-[400px] overflow-auto">
                     {searchResults.map((res, i) => (
-                      <div key={i} className="p-4 hover:bg-white/5 cursor-pointer border-b border-white/5 transition-colors group">
+                      <div key={i} className="p-4 hover:bg-white/5 cursor-pointer border-b border-white/5 transition-colors group" onClick={() => {setSearchQuery(""); setIsSearchOpen(false); toast({ title: `Viewing ${res.title}`, description: "Database focus shifted."})}}>
                         <div className="flex justify-between items-center">
                           <div className="flex items-center gap-4">
                             <div className="p-2 rounded-lg bg-black/50 text-[#07F1D6] border border-white/5"><Database className="h-4 w-4" /></div>

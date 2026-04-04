@@ -342,7 +342,7 @@ export const translations: Record<Language, any> = {
     },
     aiSummary: "AI എക്സിക്യൂട്ടീവ് സംഗ്രഹം",
     achievements: "പ്രധാന നേട്ടങ്ങൾ",
-    challenges: "ഗുരുതരമായ വെല്ലുവിളികൾ",
+    challenges: "গুরুতরമായ വെല്ലുവിളികൾ",
     causes: "സാധ്യമായ കാരണങ്ങൾ",
     generateSummary: "സംഗ്രഹം തയ്യാറാക്കുക",
     form: {
@@ -536,7 +536,7 @@ export const translations: Record<Language, any> = {
       crops: "মরুওইবা মহৈ-মরোংশিং",
       production: "পুথোকপা (L Ton)",
       coopCount: "কোওপরেটিভ সোসাইটিশিং",
-      loanAmt: "লোन ফংহনবা (Cr)",
+      loanAmt: "লোন ফংহনবা (Cr)",
       livestockCount: "শন-লান (লাখ)",
       vaccination: "টিকা কাপ্পা %",
       kvkAct: "KVK থৌরমশিং",
@@ -631,7 +631,7 @@ export const translations: Record<Language, any> = {
     search: "ڳوليو...",
     allDistricts: "سڀ ضلعا",
     metrics: {
-      farmers: "فائدي वاري هاري خاندان",
+      farmers: "فائدي واري هاري خاندان",
       coopSoc: "सहकारी सोसायٽيون",
       livestock: "جانور (ڳئون-مينهون)",
       loan: "هارين کي قرض جي ورڇ"
@@ -679,8 +679,8 @@ export const translations: Record<Language, any> = {
     causes: "ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱨᱚᱱ",
     generateSummary: "ᱥᱟᱨ ᱵᱮᱱᱟᱣ ᱢᱮ",
     form: {
-      title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨম",
-      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩম",
+      title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨम",
+      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩᱢ",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
       coopCount: "ᱥᱚᱢᱚᱵায় ᱜᱟᱶᱛा",
