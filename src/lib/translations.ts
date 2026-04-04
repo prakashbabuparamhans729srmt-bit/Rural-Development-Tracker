@@ -262,7 +262,7 @@ export const translations: Record<Language, any> = {
     allDistricts: "ਸਾਰੇ ਜ਼ਿਲ੍ਹੇ",
     metrics: {
       farmers: "ਲਾਭਪਾਤਰੀ ਕਿਸਾਨ ਪਰਿਵਾਰ",
-      coopSoc: "ਸਹਿਕਾਰੀ ਸਭਾਵਾਂ",
+      coopSoc: "ਸਹਿਕਾਰੀ ಸਭਾਵਾਂ",
       livestock: "ਪਸ਼ੂਧਨ (ਗਊ-ਮੱਝ)",
       loan: "ਕਿਸਾਨਾਂ ਨੂੰ ਕਰਜ਼ਾ ਵੰਡ"
     },
@@ -522,21 +522,21 @@ export const translations: Record<Language, any> = {
     metrics: {
       farmers: "কান্নবা ফংলবা লৌমি ইমুংশিং",
       coopSoc: "কোওপরেটিভ সোসাইটীশিং",
-      livestock: "শন-লান (এরোম-शঙ্গোম)",
+      livestock: "শন-লান (এরোম-শঙ্গোম)",
       loan: "লৌমিশিংদা লোন ফংহনবা"
     },
     aiSummary: "AI এগজিক্যুটিব সমরী",
-    achievements: "অचৌবা মাইপাকপশিং",
-    challenges: "অকন্বा চেলেঞ্জশিং",
-    causes: "ওইথোকপা য়াবা মরমশিং",
+    achievements: "অচৌবা মাইপাকপশিং",
+    challenges: "অকন্বা চেলেঞ্জশিং",
+    causes: "ওইথোকপা য়াবা मরমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
       title: "খুঙ্গং চাউখৎ-থৌরাং ডেটা ফর্ম",
-      district: "ডিস্ট্রিক্ট/ব্লক মমিং",
+      district: "ডিস্ট্রিক্ট/ब्लক মমিং",
       crops: "মরুওইবা মহৈ-মরোংশিং",
       production: "পুথোকপা (L Ton)",
-      coopCount: "কোओপরেটিভ সোসাইটিশিং",
-      loanAmt: "লোন ফংহনবা (Cr)",
+      coopCount: "কোওপরেটিভ সোসাইটিশিং",
+      loanAmt: "লোन ফংহনবা (Cr)",
       livestockCount: "শন-লান (লাখ)",
       vaccination: "টিকা কাপ্পা %",
       kvkAct: "KVK থৌরমশিং",
@@ -642,7 +642,7 @@ export const translations: Record<Language, any> = {
     causes: "ممڪن سبب",
     generateSummary: "خلاصو تيار ڪريو",
     form: {
-      title: "ڳوઠಾಣي ترقيءَ جي ڊيٽا فارم",
+      title: "ڳوઠಾಣي ترقيءَ جي ڊيٽा فارم",
       district: "ضلعي/بلاڪ جو نالو",
       crops: "مکيه فصل",
       production: "पैदावार (L Ton)",
