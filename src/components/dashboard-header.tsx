@@ -15,7 +15,6 @@ import { useState, useEffect } from "react"
 import { toast } from "@/hooks/use-toast"
 import { useLanguage } from "@/components/language-context"
 import { languages, Language } from "@/lib/translations"
-import { useTheme } from "next-themes"
 
 interface DashboardHeaderProps {
   onSearchChange?: (val: string) => void
@@ -47,10 +46,10 @@ export function DashboardHeader({ onSearchChange }: DashboardHeaderProps) {
     if (onSearchChange) onSearchChange(val)
   }
 
-  // A to Z Active Voice Recognition Flow
+  // A to Z Active Voice Recognition Search Flow
   const startVoiceSearch = () => {
     if (!('webkitSpeechRecognition' in window) && !('speechRecognition' in window)) {
-      toast({ title: "Unsupported Browser", description: "Voice recognition not supported in this browser.", variant: "destructive" })
+      toast({ title: "Unsupported Browser", description: "Voice recognition is not supported in this browser.", variant: "destructive" })
       return
     }
     const SpeechRecognition = (window as any).webkitSpeechRecognition || (window as any).speechRecognition
@@ -70,7 +69,7 @@ export function DashboardHeader({ onSearchChange }: DashboardHeaderProps) {
     }
     recognition.onerror = () => {
       setIsListening(false)
-      toast({ title: "Voice Search Error", description: "System failed to capture audio.", variant: "destructive" })
+      toast({ title: "Voice Search Error", description: "System failed to capture audio input.", variant: "destructive" })
     }
     recognition.start()
   }
