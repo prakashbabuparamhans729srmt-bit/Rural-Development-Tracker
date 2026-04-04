@@ -40,7 +40,8 @@ import {
   BrainCircuit,
   Loader2,
   X,
-  Search as SearchIcon
+  Search as SearchIcon,
+  ArrowRight
 } from "lucide-react"
 import { PieChart, Pie, Cell, ResponsiveContainer, RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid, Legend } from "recharts"
 import Image from "next/image"
@@ -208,10 +209,15 @@ export default function TrackerDashboard() {
                   </CardHeader>
                   <CardContent className="p-0 max-h-[400px] overflow-auto">
                     {searchResults.map((res, i) => (
-                      <div key={i} className="p-4 hover:bg-white/5 cursor-pointer border-b border-white/5 transition-colors">
-                        <Badge variant="outline" className="mb-1 text-[10px] uppercase border-[#07F1D6]/30 text-[#07F1D6]">{res.type}</Badge>
-                        <h4 className="font-black text-white">{res.title}</h4>
-                        <p className="text-xs text-gray-500">{res.context}</p>
+                      <div key={i} className="p-4 hover:bg-white/5 cursor-pointer border-b border-white/5 transition-colors group">
+                        <div className="flex justify-between items-center">
+                          <div>
+                            <Badge variant="outline" className="mb-1 text-[10px] uppercase border-[#07F1D6]/30 text-[#07F1D6]">{res.type}</Badge>
+                            <h4 className="font-black text-white">{res.title}</h4>
+                            <p className="text-xs text-gray-500">{res.context}</p>
+                          </div>
+                          <ArrowRight className="h-5 w-5 text-[#07F1D6] opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0" />
+                        </div>
                       </div>
                     ))}
                   </CardContent>
@@ -221,10 +227,10 @@ export default function TrackerDashboard() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {metrics.map((m, i) => (
-                <Card key={i} className="bg-card/80 border-white/5 hover:border-[#07F1D6]/40 transition-all cursor-pointer">
+                <Card key={i} className="bg-card/80 border-white/5 hover:border-[#07F1D6]/40 transition-all cursor-pointer group">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
-                      <div className={`p-3 rounded-xl bg-black/50 ${m.color} border border-white/5`}><m.icon className="h-6 w-6" /></div>
+                      <div className={`p-3 rounded-xl bg-black/50 ${m.color} border border-white/5 group-hover:scale-110 transition-transform`}><m.icon className="h-6 w-6" /></div>
                       <Badge className="bg-[#07F1D6]/10 text-[#07F1D6] border-none font-black">{m.sub}</Badge>
                     </div>
                     <div className="mt-6">
@@ -320,8 +326,8 @@ export default function TrackerDashboard() {
                   </div>
                   <div className="space-y-3">
                     {cooperativeDetailed.map((bank, i) => (
-                      <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/5 hover:border-[#07F1D6]/40 transition-all cursor-pointer">
-                        <span className="text-[10px] font-black uppercase">{bank.name}</span>
+                      <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/5 hover:border-[#07F1D6]/40 transition-all cursor-pointer group">
+                        <span className="text-[10px] font-black uppercase group-hover:text-[#07F1D6] transition-colors">{bank.name}</span>
                         <div className="text-right flex flex-col"><span className="text-xs font-black text-[#07F1D6]">₹{bank.loan} Cr</span><span className="text-[8px] font-black text-[#F71F26]">{bank.npa} NPA</span></div>
                       </div>
                     ))}
@@ -369,8 +375,8 @@ export default function TrackerDashboard() {
                     <TableHeader className="bg-white/5"><TableRow className="border-none"><TableHead className="pl-6 font-black uppercase text-[10px] tracking-widest">DISTRICT</TableHead><TableHead className="font-black uppercase text-[10px] tracking-widest">ACHIEVEMENT</TableHead><TableHead className="text-center pr-6 font-black uppercase text-[10px] tracking-widest">STATUS</TableHead></TableRow></TableHeader>
                     <TableBody>
                       {districtAgricultureData.map((row, i) => (
-                        <TableRow key={i} className="border-white/5 hover:bg-white/5 transition-colors cursor-pointer">
-                          <TableCell className="font-black text-[#07F1D6] pl-6 text-base">{row.district}</TableCell>
+                        <TableRow key={i} className="border-white/5 hover:bg-white/5 transition-colors cursor-pointer group">
+                          <TableCell className="font-black text-[#07F1D6] pl-6 text-base group-hover:translate-x-1 transition-transform">{row.district}</TableCell>
                           <TableCell className="text-xs font-bold text-gray-300">{row.achievement}</TableCell>
                           <TableCell className="text-center text-xl pr-6">{row.status}</TableCell>
                         </TableRow>
@@ -384,8 +390,8 @@ export default function TrackerDashboard() {
                 <CardContent className="pt-6 space-y-4">
                   {alerts.map((alert) => (
                     <div key={alert.id} className="space-y-4">
-                      <div className="flex items-center justify-between p-4 rounded-xl bg-black/50 border border-white/5 cursor-pointer hover:border-[#07F1D6]/40 transition-all shadow-lg" onClick={() => handleAnalyzeAlert(alert.id, alert.msg)}>
-                        <p className="text-xs font-black text-gray-200">{alert.msg}</p>
+                      <div className="flex items-center justify-between p-4 rounded-xl bg-black/50 border border-white/5 cursor-pointer hover:border-[#07F1D6]/40 transition-all shadow-lg group" onClick={() => handleAnalyzeAlert(alert.id, alert.msg)}>
+                        <p className="text-xs font-black text-gray-200 group-hover:text-[#07F1D6] transition-colors">{alert.msg}</p>
                         {analyzingId === alert.id ? <Loader2 className="animate-spin h-4 w-4 text-[#07F1D6]" /> : <Microscope className="h-4 w-4 text-[#07F1D6] hover:scale-125 transition-transform" />}
                       </div>
                       {analysisResult[alert.id] && (
@@ -419,8 +425,8 @@ export default function TrackerDashboard() {
               </Card>
               <div className="grid grid-cols-2 gap-4">
                 {[{ label: "FLOODS", icon: CloudRain, color: "text-blue-500" }, { label: "PESTS", icon: Bug, color: "text-red-500" }, { label: "MARKET", icon: TrendingUp, color: "text-cyan-500" }, { label: "WEATHER", icon: Wind, color: "text-orange-500" }].map((btn, i) => (
-                  <Button key={i} variant="outline" className="h-full bg-card/80 border-white/5 hover:border-[#07F1D6]/40 flex flex-col gap-3 p-8 rounded-[2rem] transition-all hover:scale-105 shadow-xl" onClick={() => toast({ title: `${btn.label} Module Active`, description: "Fetching latest ground reports..." })}>
-                    <btn.icon className={`h-10 w-10 ${btn.color}`} />
+                  <Button key={i} variant="outline" className="h-full bg-card/80 border-white/5 hover:border-[#07F1D6]/40 flex flex-col gap-3 p-8 rounded-[2rem] transition-all hover:scale-105 shadow-xl group" onClick={() => toast({ title: `${btn.label} Module Active`, description: "Fetching latest ground reports..." })}>
+                    <btn.icon className={`h-10 w-10 ${btn.color} group-hover:scale-110 transition-transform`} />
                     <span className="text-[10px] font-black uppercase tracking-[0.2em]">{btn.label}</span>
                   </Button>
                 ))}
@@ -431,9 +437,9 @@ export default function TrackerDashboard() {
           <footer className="mt-12 border-t border-white/5 py-10 px-10 bg-black/40 text-center">
             <p className="text-xs text-gray-600 font-black uppercase tracking-[0.5em] mb-2">© 2026 {t.subtitle} • NIC • Digital Governance</p>
             <div className="flex justify-center gap-6 mt-4">
-              <ExternalLink className="h-4 w-4 text-gray-700 cursor-pointer hover:text-[#07F1D6]" />
-              <FileSpreadsheet className="h-4 w-4 text-gray-700 cursor-pointer hover:text-[#07F1D6]" />
-              <Building2 className="h-4 w-4 text-gray-700 cursor-pointer hover:text-[#07F1D6]" />
+              <ExternalLink className="h-4 w-4 text-gray-700 cursor-pointer hover:text-[#07F1D6] transition-colors" />
+              <FileSpreadsheet className="h-4 w-4 text-gray-700 cursor-pointer hover:text-[#07F1D6] transition-colors" />
+              <Building2 className="h-4 w-4 text-gray-700 cursor-pointer hover:text-[#07F1D6] transition-colors" />
             </div>
           </footer>
           <AssistantChatbot />

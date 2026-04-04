@@ -532,13 +532,13 @@ export const translations: Record<Language, any> = {
     generateSummary: "সমরী শেম্বী",
     form: {
       title: "খুঙ্গং চাউখৎ-থৌরাং ডেটা ফর্ম",
-      district: "ডিস্ট্রিক্ট/ब्लক মমিং",
+      district: "ডিস্ট্রিক্ট/ब्लক मমিং",
       crops: "মরুওইবা মহৈ-মরোংশিং",
       production: "পুথোকপা (L Ton)",
       coopCount: "কোওপরেটিভ সোসাইটিশিং",
       loanAmt: "লোन ফংহনবা (Cr)",
       livestockCount: "শন-লान (লাখ)",
-      vaccination: "টিকা কাপ্পা %",
+      vaccination: "টিকা কাপ্পा %",
       kvkAct: "KVK থৌরমশিং",
       submit: "ডেটা সাবমিট তৌবী"
     }
