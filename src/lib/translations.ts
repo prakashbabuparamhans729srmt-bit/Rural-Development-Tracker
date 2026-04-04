@@ -16,7 +16,7 @@ export const languages: { code: Language; name: string; nativeName: string }[] =
   { code: "ne", name: "Nepali", nativeName: "नेपाली" },
   { code: "ko", name: "Konkani", nativeName: "कोंकणी" },
   { code: "mn", name: "Manipuri", nativeName: "মৈতৈলোন" },
-  { code: "br", name: "Bodo", nativeName: "বর'" },
+  { code: "br", name: "Bodo", nativeName: "बर'" },
   { code: "dg", name: "Dogri", nativeName: "डोगरी" },
   { code: "sd", name: "Sindhi", nativeName: "सिंधी" },
   { code: "sat", name: "Santhali", nativeName: "संताली" },
@@ -211,7 +211,7 @@ export const translations: Record<Language, any> = {
     }
   },
   gu: {
-    title: "ગ્રામીણ વિકાસ ટ્રેકર",
+    title: "ગ્રામીણ विकास ટ્રેકર",
     subtitle: "ભારત સરકાર",
     home: "હોમ",
     agri: "કૃષિ",
@@ -428,7 +428,7 @@ export const translations: Record<Language, any> = {
       loanAmt: "ଋଣ ବଣ୍ଟନ (Cr)",
       livestockCount: "ପଶୁଧନ (ଲକ୍ଷ)",
       vaccination: "ଟିକାକରଣ %",
-      kvkAct: "KVK କାର୍ଯ୍ୟକଳାপ",
+      kvkAct: "KVK କାର୍ଯ୍ୟକଳାପ",
       submit: "ଡାଟା ଦାଖଲ କରନ୍ତୁ"
     }
   },
@@ -527,7 +527,7 @@ export const translations: Record<Language, any> = {
     },
     aiSummary: "AI এগজিক্যুটিব সমরী",
     achievements: "অচৌবা মাইপাকপশিং",
-    challenges: "অকন্বা চেলেঞ্জশিং",
+    challenges: "অকন্বा চেলেঞ্জশিং",
     causes: "ওইথোকপা য়াবা মররমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
@@ -536,11 +536,11 @@ export const translations: Record<Language, any> = {
       crops: "মরুওইবা মহৈ-মরোংশিং",
       production: "পুথোকপা (L Ton)",
       coopCount: "কোওপরেটিভ সোসাইটিশিং",
-      loanAmt: "লোন ফংহনবা (Cr)",
+      loanAmt: "লোन ফংহনবা (Cr)",
       livestockCount: "শন-লান (লাখ)",
       vaccination: "টিকা কাপ্পা %",
       kvkAct: "KVK থৌরমশিং",
-      submit: "ডেটা সাবমিট তৌবী"
+      submit: "ডেটা সাবমিट তৌবী"
     }
   },
   br: {

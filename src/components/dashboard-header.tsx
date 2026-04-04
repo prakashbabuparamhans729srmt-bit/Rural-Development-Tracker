@@ -47,6 +47,7 @@ export function DashboardHeader({ onSearchChange }: DashboardHeaderProps) {
     if (onSearchChange) onSearchChange(val)
   }
 
+  // Active Voice Recognition Flow
   const startVoiceSearch = () => {
     if (!('webkitSpeechRecognition' in window) && !('speechRecognition' in window)) {
       toast({ title: "Unsupported Browser", description: "Voice recognition not supported in this browser." })

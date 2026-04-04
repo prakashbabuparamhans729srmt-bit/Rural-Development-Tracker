@@ -121,6 +121,7 @@ export default function TrackerDashboard() {
     return () => clearTimeout(timer)
   }, [])
 
+  // Live Search Crawler Activation
   React.useEffect(() => {
     if (searchQuery.trim().length < 2) {
       setSearchResults([])
@@ -238,6 +239,7 @@ export default function TrackerDashboard() {
           
           <main className="p-4 md:p-8 space-y-12 max-w-[1750px] mx-auto w-full relative">
             
+            {/* Full Activation Initializer Overlay */}
             {isInitializing && (
               <div className="absolute inset-0 z-[150] bg-background/80 backdrop-blur-md flex items-center justify-center rounded-[2.5rem]">
                 <div className="flex flex-col items-center gap-6 p-10 bg-card border border-primary/20 rounded-[2.5rem] shadow-2xl animate-in zoom-in-95">
@@ -250,6 +252,7 @@ export default function TrackerDashboard() {
               </div>
             )}
 
+            {/* A to Z System Status Header */}
             <div className="flex items-center justify-between mb-4">
                <div className="flex items-center gap-3 bg-[#07F1D6]/10 px-4 py-2 rounded-full border border-[#07F1D6]/20">
                   <ShieldCheck className="h-4 w-4 text-[#07F1D6]" />
@@ -257,6 +260,7 @@ export default function TrackerDashboard() {
                </div>
             </div>
 
+            {/* Live Search Result Overlay */}
             {isSearchOpen && (
               <div className="absolute top-0 left-0 right-0 z-[100] px-4 animate-in slide-in-from-top-4 duration-300">
                 <Card className="bg-[#161C21]/95 backdrop-blur-3xl border-[#07F1D6]/30 shadow-2xl rounded-[2rem] overflow-hidden">
@@ -299,6 +303,7 @@ export default function TrackerDashboard() {
               ))}
             </div>
 
+            {/* AI Summary Activation */}
             <Card className="bg-card/90 border-[#07F1D6]/30 neon-glow">
               <CardHeader className="flex flex-row items-center justify-between border-b border-white/5">
                 <div>
@@ -392,6 +397,7 @@ export default function TrackerDashboard() {
               </Card>
             </div>
 
+            {/* AI Yield Prediction Activation */}
             <Card className="bg-card/90 border-[#07F1D6]/20 neon-glow-red">
               <CardHeader className="flex flex-row items-center justify-between border-b border-white/5">
                 <div>
