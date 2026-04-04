@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -48,7 +47,8 @@ import {
   ShieldCheck,
   Database,
   Radio,
-  GanttChartSquare
+  GanttChartSquare,
+  Eye
 } from "lucide-react"
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts"
 import Image from "next/image"
@@ -56,6 +56,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { analyzeAlert, type IntelligentAlertAnalysisOutput } from "@/ai/flows/intelligent-alert-analysis-flow"
 import { performanceInsightsSummary, type PerformanceInsightsSummaryOutput } from "@/ai/flows/performance-insights-summary-flow"
 import { predictiveCropYields, type PredictiveCropYieldsOutput } from "@/ai/flows/predictive-crop-yields-flow"
+import { visualizeRuralFuture, type VisualizeRuralFutureOutput } from "@/ai/flows/visualize-rural-future-flow"
 import { toast } from "@/hooks/use-toast"
 
 const initialCropProduction = [
@@ -112,6 +113,8 @@ export default function TrackerDashboard() {
   const [isSearchOpen, setIsSearchOpen] = React.useState(false)
   const [predictingYield, setPredictingYield] = React.useState(false)
   const [yieldResult, setYieldResult] = React.useState<PredictiveCropYieldsOutput | null>(null)
+  const [visualizing, setVisualizing] = React.useState(false)
+  const [visualization, setVisualization] = React.useState<VisualizeRuralFutureOutput | null>(null)
 
   const [districts, setDistricts] = React.useState(initialDistrictAgricultureData)
   const [formState, setFormState] = React.useState({ district: '', crop: '', production: '' })
@@ -227,6 +230,22 @@ export default function TrackerDashboard() {
     }
   }
 
+  const handleVisualizeFuture = async () => {
+    setVisualizing(true)
+    try {
+      const result = await visualizeRuralFuture({
+        topic: "High-Tech Cooperative Farming",
+        region: districts[0]?.district || "Uttar Pradesh",
+      })
+      setVisualization(result)
+      toast({ title: "Visualization Ready" })
+    } catch (error) {
+      toast({ title: "Visualization Failed", variant: "destructive" })
+    } finally {
+      setVisualizing(false)
+    }
+  }
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!formState.district || !formState.crop) {
@@ -297,7 +316,7 @@ export default function TrackerDashboard() {
                </div>
             </div>
 
-            {/* Live Search Result Overlay (Activated Flow) */}
+            {/* Live Search Result Overlay */}
             {isSearchOpen && (
               <div className="absolute top-0 left-0 right-0 z-[100] px-4 animate-in slide-in-from-top-4 duration-300">
                 <Card className="bg-[#161C21]/95 backdrop-blur-3xl border-[#07F1D6]/30 shadow-2xl rounded-[2rem] overflow-hidden">
@@ -390,11 +409,21 @@ export default function TrackerDashboard() {
               <Card className="xl:col-span-2 bg-card/80 border-white/5 shadow-2xl overflow-hidden">
                 <CardHeader className="border-b border-white/5 py-4 bg-black/10 flex flex-row items-center justify-between">
                   <CardTitle className="text-lg font-black uppercase text-[#07F1D6]">Regional Agriculture Intelligence</CardTitle>
-                  <Badge className="bg-white/5 text-gray-400 border-none font-bold uppercase tracking-widest text-[8px]">Live Feed</Badge>
+                  <div className="flex items-center gap-3">
+                    <Button variant="outline" size="sm" onClick={handleVisualizeFuture} disabled={visualizing} className="h-10 rounded-xl border-[#07F1D6]/30 text-[#07F1D6] hover:bg-[#07F1D6]/10">
+                      {visualizing ? <Loader2 className="animate-spin h-4 w-4 mr-2" /> : <Eye className="h-4 w-4 mr-2" />}
+                      Visualize Future
+                    </Button>
+                    <Badge className="bg-white/5 text-gray-400 border-none font-bold uppercase tracking-widest text-[8px]">Live Feed</Badge>
+                  </div>
                 </CardHeader>
                 <CardContent className="pt-8 space-y-8">
                   <div className="relative aspect-[2.4/1] rounded-3xl overflow-hidden border border-white/10 shadow-2xl group">
-                    {mapImage && <Image src={mapImage.imageUrl} alt="Map" fill className="object-cover opacity-30 group-hover:scale-105 transition-transform duration-1000" data-ai-hint={mapImage.imageHint} />}
+                    {visualization ? (
+                      <Image src={visualization.imageUrl} alt="Future Visualization" fill className="object-cover animate-in fade-in duration-1000" />
+                    ) : (
+                      mapImage && <Image src={mapImage.imageUrl} alt="Map" fill className="object-cover opacity-30 group-hover:scale-105 transition-transform duration-1000" data-ai-hint={mapImage.imageHint} />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                     <div className="absolute bottom-6 left-6 right-6 grid grid-cols-3 gap-6 bg-black/60 backdrop-blur-2xl p-6 rounded-2xl border border-white/5 shadow-2xl">
                       {initialCropProduction.slice(0, 3).map((s, idx) => (
@@ -407,6 +436,12 @@ export default function TrackerDashboard() {
                         </div>
                       ))}
                     </div>
+                    {visualization && (
+                      <div className="absolute top-6 left-6 max-w-[300px] p-4 bg-primary text-black rounded-2xl font-black text-[10px] uppercase tracking-wider animate-in slide-in-from-left-4">
+                        <Zap className="h-4 w-4 mb-2" />
+                        AI Projection: {visualization.description}
+                      </div>
+                    )}
                   </div>
                   <div className="h-[320px] p-4 bg-black/20 rounded-2xl border border-white/5">
                     <ResponsiveContainer width="100%" height="100%">
@@ -458,7 +493,7 @@ export default function TrackerDashboard() {
               </Card>
             </div>
 
-            {/* AI Yield Prediction Card (Activated Flow) */}
+            {/* AI Yield Prediction Card */}
             <Card className="bg-card/90 border-[#07F1D6]/20 neon-glow-red overflow-hidden">
               <CardHeader className="flex flex-row items-center justify-between border-b border-white/5 bg-black/20">
                 <div>
