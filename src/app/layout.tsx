@@ -4,6 +4,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import { LanguageProvider } from "@/components/language-context"
 import { ThemeProvider } from "@/components/theme-provider"
+import { FirebaseClientProvider } from "@/firebase/client-provider"
 
 export const metadata: Metadata = {
   title: 'ग्रामीण विकास ट्रैकर | Rural Development Tracker',
@@ -29,10 +30,12 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <LanguageProvider>
-            {children}
-            <Toaster />
-          </LanguageProvider>
+          <FirebaseClientProvider>
+            <LanguageProvider>
+              {children}
+              <Toaster />
+            </LanguageProvider>
+          </FirebaseClientProvider>
         </ThemeProvider>
       </body>
     </html>
