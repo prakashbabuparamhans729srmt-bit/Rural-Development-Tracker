@@ -1,0 +1,1065 @@
+{
+  "entities": {
+    "State": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "State",
+      "type": "object",
+      "description": "Represents a geographical state in India, serving as a primary administrative unit for data aggregation and filtering.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the State entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The official name of the state (e.g., 'उत्तर प्रदेश', 'Rajasthan')."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "District": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "District",
+      "type": "object",
+      "description": "Represents a geographical district, a subdivision within a state, used for granular data tracking and filtering.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the District entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The official name of the district (e.g., 'सहारनपुर', 'Muzaffarnagar')."
+        },
+        "stateId": {
+          "type": "string",
+          "description": "Reference to the State this district belongs to. (Relationship: State 1:N District)"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "stateId"
+      ]
+    },
+    "Crop": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Crop",
+      "type": "object",
+      "description": "Defines different types of agricultural crops being tracked for production and other related data.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Crop entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The common name of the crop (e.g., 'गेहूं' (Wheat), 'चावल' (Rice), 'गन्ना' (Sugarcane))."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "CropProductionData": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CropProductionData",
+      "type": "object",
+      "description": "Stores detailed district-wise and crop-specific agricultural production data, including targets, achievements, and Minimum Support Price (MSP).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CropProductionData entry."
+        },
+        "districtId": {
+          "type": "string",
+          "description": "Reference to the District where this production data was recorded. (Relationship: District 1:N CropProductionData)"
+        },
+        "cropId": {
+          "type": "string",
+          "description": "Reference to the Crop being tracked in this production record. (Relationship: Crop 1:N CropProductionData)"
+        },
+        "productionVolume": {
+          "type": "number",
+          "description": "Actual agricultural production volume for the crop in lakh tons."
+        },
+        "targetVolume": {
+          "type": "number",
+          "description": "Targeted agricultural production volume for the crop in lakh tons."
+        },
+        "achievementPercentage": {
+          "type": "number",
+          "description": "Percentage of the target production volume that was achieved."
+        },
+        "mspPrice": {
+          "type": "number",
+          "description": "The Minimum Support Price (MSP) per unit of the crop (e.g., ₹340 for sugarcane, ₹2,275 for wheat)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Indicates the status of achievement relative to the target, represented by an emoji or status code (e.g., '🟢' for good, '🟡' for warning, '🔴' for critical)."
+        },
+        "reportingDate": {
+          "type": "string",
+          "description": "The specific date and time when this crop production data was reported or recorded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "districtId",
+        "cropId",
+        "productionVolume",
+        "targetVolume",
+        "achievementPercentage",
+        "mspPrice",
+        "status",
+        "reportingDate"
+      ]
+    },
+    "CooperativeInstitutionType": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CooperativeInstitutionType",
+      "type": "object",
+      "description": "Categorizes different types of cooperative institutions (e.g., PACS, DCCB, StCB, RRB) involved in rural development and finance.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CooperativeInstitutionType entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the cooperative institution type (e.g., 'PACS', 'जिला सहकारी बैंक', 'ग्रामीण बैंक (RRB)')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description explaining the role or nature of this institution type."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ]
+    },
+    "CooperativePerformance": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CooperativePerformance",
+      "type": "object",
+      "description": "Records the aggregated performance metrics for various types of cooperative institutions, including their numbers, membership, loan distribution, NPA, and profitability.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CooperativePerformance entry."
+        },
+        "institutionTypeId": {
+          "type": "string",
+          "description": "Reference to the type of cooperative institution whose performance is being recorded. (Relationship: CooperativeInstitutionType 1:N CooperativePerformance)"
+        },
+        "count": {
+          "type": "number",
+          "description": "Total number of institutions of this type (e.g., 95,000 PACS)."
+        },
+        "memberCount": {
+          "type": "number",
+          "description": "Total number of members associated with these institutions, in lakhs."
+        },
+        "loanDisbursement": {
+          "type": "number",
+          "description": "Total amount of loans disbursed by these institutions, in crores."
+        },
+        "outstandingLoan": {
+          "type": "number",
+          "description": "Total outstanding loan amount, in crores."
+        },
+        "npaPercentage": {
+          "type": "number",
+          "description": "Non-Performing Assets (NPA) percentage for the institution type."
+        },
+        "profit": {
+          "type": "number",
+          "description": "Profit generated by these institutions, in crores (can be negative, indicating loss)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Indicates the overall financial health status of the cooperative institution type (e.g., '🟢' for good, '🟡' for warning, '🔴' for critical)."
+        },
+        "reportingDate": {
+          "type": "string",
+          "description": "The specific date and time when this cooperative performance data was reported or recorded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "institutionTypeId",
+        "count",
+        "memberCount",
+        "loanDisbursement",
+        "outstandingLoan",
+        "npaPercentage",
+        "profit",
+        "status",
+        "reportingDate"
+      ]
+    },
+    "LoanCategory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LoanCategory",
+      "type": "object",
+      "description": "Defines different categories or purposes for which loans are disbursed (e.g., Agriculture, Livestock).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the LoanCategory entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the loan category (e.g., 'कृषि ऋण' (Agriculture Loan), 'पशुपालन ऋण' (Livestock Loan))."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "LoanDisbursementBreakdown": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LoanDisbursementBreakdown",
+      "type": "object",
+      "description": "Captures the percentage distribution of total loan disbursements across various predefined categories for a specific reporting period.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the LoanDisbursementBreakdown entry."
+        },
+        "loanCategoryId": {
+          "type": "string",
+          "description": "Reference to the category of the loan being reported. (Relationship: LoanCategory 1:N LoanDisbursementBreakdown)"
+        },
+        "percentageOfTotalDisbursement": {
+          "type": "number",
+          "description": "The percentage of the total loan disbursement attributed to this specific category."
+        },
+        "reportingDate": {
+          "type": "string",
+          "description": "The specific date and time when this loan disbursement breakdown data was reported or recorded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "loanCategoryId",
+        "percentageOfTotalDisbursement",
+        "reportingDate"
+      ]
+    },
+    "LivestockCensus": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LivestockCensus",
+      "type": "object",
+      "description": "Contains state-wise aggregated data on livestock population, milk production, vaccination coverage, and treated animals.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the LivestockCensus entry."
+        },
+        "stateId": {
+          "type": "string",
+          "description": "Reference to the State for which this livestock data is reported. (Relationship: State 1:N LivestockCensus)"
+        },
+        "livestockCount": {
+          "type": "number",
+          "description": "Total livestock count in the state, in lakhs (e.g., 'गाय-भैंस' cattle population)."
+        },
+        "milkProduction": {
+          "type": "number",
+          "description": "Total milk production in the state, in lakh tons."
+        },
+        "vaccinationPercentage": {
+          "type": "number",
+          "description": "Percentage of livestock vaccinated in the state."
+        },
+        "treatedAnimalsCount": {
+          "type": "number",
+          "description": "Number of animals treated in veterinary facilities in the state, in lakhs."
+        },
+        "status": {
+          "type": "string",
+          "description": "Indicates the overall health and care status of livestock in the state (e.g., '🟢', '🟡', '🔴')."
+        },
+        "reportingDate": {
+          "type": "string",
+          "description": "The specific date and time when this livestock data was reported or recorded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "stateId",
+        "livestockCount",
+        "milkProduction",
+        "vaccinationPercentage",
+        "treatedAnimalsCount",
+        "status",
+        "reportingDate"
+      ]
+    },
+    "LivestockInfrastructure": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LivestockInfrastructure",
+      "type": "object",
+      "description": "Tracks the number of key veterinary infrastructure facilities available within a given state.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the LivestockInfrastructure entry."
+        },
+        "stateId": {
+          "type": "string",
+          "description": "Reference to the State for which this infrastructure data is reported. (Relationship: State 1:N LivestockInfrastructure)"
+        },
+        "veterinaryHospitalsCount": {
+          "type": "number",
+          "description": "Total number of veterinary hospitals in the state."
+        },
+        "veterinarySubCentersCount": {
+          "type": "number",
+          "description": "Total number of veterinary sub-centers in the state."
+        },
+        "artificialInseminationCentersCount": {
+          "type": "number",
+          "description": "Total number of artificial insemination centers in the state."
+        },
+        "reportingDate": {
+          "type": "string",
+          "description": "The specific date and time when this infrastructure data was reported or recorded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "stateId",
+        "veterinaryHospitalsCount",
+        "veterinarySubCentersCount",
+        "artificialInseminationCentersCount",
+        "reportingDate"
+      ]
+    },
+    "Region": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Region",
+      "type": "object",
+      "description": "Defines geographical regions used for categorizing and aggregating Krishi Vigyan Kendra (KVK) activities.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Region entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the region (e.g., 'उत्तर क्षेत्र' (North Zone), 'पूर्व क्षेत्र' (East Zone))."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "KVKActivityReport": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "KVKActivityReport",
+      "type": "object",
+      "description": "Summarizes the activities and impact of Krishi Vigyan Kendras (KVKs) within a specific geographical region, including farmer training, seed distribution, and soil testing.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the KVKActivityReport entry."
+        },
+        "regionId": {
+          "type": "string",
+          "description": "Reference to the geographical Region for which this KVK report is applicable. (Relationship: Region 1:N KVKActivityReport)"
+        },
+        "kvkCount": {
+          "type": "number",
+          "description": "Total number of KVKs operating in the region."
+        },
+        "trainedFarmersMonthly": {
+          "type": "number",
+          "description": "Number of farmers trained monthly by KVKs in the region."
+        },
+        "demonstrationUnitsCount": {
+          "type": "number",
+          "description": "Number of active demonstration units managed by KVKs in the region."
+        },
+        "seedDistributionQuintals": {
+          "type": "number",
+          "description": "Total volume of seeds distributed by KVKs in quintals."
+        },
+        "soilTestingSamplesCount": {
+          "type": "number",
+          "description": "Total number of soil testing samples processed by KVKs."
+        },
+        "status": {
+          "type": "string",
+          "description": "Indicates the overall performance status of KVK activities in the region (e.g., '🟢', '🟡', '🔴')."
+        },
+        "reportingDate": {
+          "type": "string",
+          "description": "The specific date and time when this KVK activity data was reported or recorded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "regionId",
+        "kvkCount",
+        "trainedFarmersMonthly",
+        "demonstrationUnitsCount",
+        "seedDistributionQuintals",
+        "soilTestingSamplesCount",
+        "status",
+        "reportingDate"
+      ]
+    },
+    "GovernmentScheme": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "GovernmentScheme",
+      "type": "object",
+      "description": "Tracks the progress and key metrics of various government-sponsored rural development schemes, including beneficiaries, budget, expenditure, and achievement.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the GovernmentScheme entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The official name of the government scheme (e.g., 'PM किसान सम्मान निधि', 'PM फसल बीमा योजना')."
+        },
+        "beneficiaryCount": {
+          "type": "number",
+          "description": "Total number of beneficiaries under the scheme, in lakhs."
+        },
+        "budgetAllocated": {
+          "type": "number",
+          "description": "Total budget allocated for the scheme, in crores."
+        },
+        "expenditure": {
+          "type": "number",
+          "description": "Actual expenditure incurred for the scheme, in crores."
+        },
+        "achievementPercentage": {
+          "type": "number",
+          "description": "Percentage of the scheme's overall target that has been achieved."
+        },
+        "status": {
+          "type": "string",
+          "description": "Indicates the overall progress status of the scheme (e.g., '🟢' for on track, '🟡' for minor deviations, '🔴' for significant delays)."
+        },
+        "reportingDate": {
+          "type": "string",
+          "description": "The specific date and time when this scheme progress data was reported or recorded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "beneficiaryCount",
+        "budgetAllocated",
+        "expenditure",
+        "achievementPercentage",
+        "status",
+        "reportingDate"
+      ]
+    },
+    "SoilHealthSurvey": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SoilHealthSurvey",
+      "type": "object",
+      "description": "Records state-wise aggregated data on soil health status, categorizing land into good, medium, and bad health percentages.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SoilHealthSurvey entry."
+        },
+        "stateId": {
+          "type": "string",
+          "description": "Reference to the State for which this soil health data is reported. (Relationship: State 1:N SoilHealthSurvey)"
+        },
+        "goodPercentage": {
+          "type": "number",
+          "description": "Percentage of soil categorized as 'उत्तम' (good) health."
+        },
+        "mediumPercentage": {
+          "type": "number",
+          "description": "Percentage of soil categorized as 'मध्यम' (medium) health."
+        },
+        "badPercentage": {
+          "type": "number",
+          "description": "Percentage of soil categorized as 'खराब' (bad) health."
+        },
+        "reportingDate": {
+          "type": "string",
+          "description": "The specific date and time when this soil health data was reported or recorded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "stateId",
+        "goodPercentage",
+        "mediumPercentage",
+        "badPercentage",
+        "reportingDate"
+      ]
+    },
+    "FertilizerType": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FertilizerType",
+      "type": "object",
+      "description": "Defines different types of chemical fertilizers commonly used in agriculture.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the FertilizerType entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the fertilizer type (e.g., 'यूरिया' (Urea), 'डीएपी' (DAP), 'पोटाश' (Potash))."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "FertilizerConsumption": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FertilizerConsumption",
+      "type": "object",
+      "description": "Records state-wise consumption volumes for different types of fertilizers.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the FertilizerConsumption entry."
+        },
+        "stateId": {
+          "type": "string",
+          "description": "Reference to the State for which this fertilizer consumption data is reported. (Relationship: State 1:N FertilizerConsumption)"
+        },
+        "fertilizerTypeId": {
+          "type": "string",
+          "description": "Reference to the type of fertilizer consumed. (Relationship: FertilizerType 1:N FertilizerConsumption)"
+        },
+        "usageVolume": {
+          "type": "number",
+          "description": "Volume of the specific fertilizer type used, in lakh tons."
+        },
+        "reportingDate": {
+          "type": "string",
+          "description": "The specific date and time when this fertilizer usage data was reported or recorded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "stateId",
+        "fertilizerTypeId",
+        "usageVolume",
+        "reportingDate"
+      ]
+    },
+    "Alert": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Alert",
+      "type": "object",
+      "description": "Stores system-generated alerts and notifications, categorized by severity, along with details about the triggering entity.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Alert entity."
+        },
+        "type": {
+          "type": "string",
+          "description": "The severity type of the alert (e.g., '🔴 Critical', '🟡 Warning', '🟢 Information')."
+        },
+        "message": {
+          "type": "string",
+          "description": "Detailed message describing the alert and its implications."
+        },
+        "sourceEntityType": {
+          "type": "string",
+          "description": "The type of data entity that triggered this alert (e.g., 'CooperativePerformance', 'LivestockCensus', 'GovernmentScheme')."
+        },
+        "sourceEntityId": {
+          "type": "string",
+          "description": "The unique identifier of the specific entity instance that triggered the alert. This is a generic foreign key and its interpretation depends on 'sourceEntityType'."
+        },
+        "alertTimestamp": {
+          "type": "string",
+          "description": "The specific date and time when the alert was generated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "message",
+        "sourceEntityType",
+        "sourceEntityId",
+        "alertTimestamp"
+      ]
+    },
+    "CropProductionTrend": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CropProductionTrend",
+      "type": "object",
+      "description": "Aggregated historical crop production data over multiple years, used for long-term trend analysis.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CropProductionTrend entry."
+        },
+        "cropId": {
+          "type": "string",
+          "description": "Reference to the Crop for which historical production data is recorded. (Relationship: Crop 1:N CropProductionTrend)"
+        },
+        "year": {
+          "type": "number",
+          "description": "The calendar year for which the production data is recorded (e.g., 2022, 2023)."
+        },
+        "productionVolume": {
+          "type": "number",
+          "description": "Total production volume for the crop in that year, in lakh tons."
+        }
+      },
+      "required": [
+        "id",
+        "cropId",
+        "year",
+        "productionVolume"
+      ]
+    },
+    "KCCEnrollment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "KCCEnrollment",
+      "type": "object",
+      "description": "Records the annual progress of the Kisan Credit Card (KCC) scheme, detailing applications received, approvals, and total amounts disbursed.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the KCCEnrollment entry."
+        },
+        "year": {
+          "type": "number",
+          "description": "The calendar year for which the KCC progress data is recorded."
+        },
+        "applicationsCount": {
+          "type": "number",
+          "description": "Total number of KCC applications received, in lakhs."
+        },
+        "approvedCount": {
+          "type": "number",
+          "description": "Total number of KCC applications approved, in lakhs."
+        },
+        "amountDisbursed": {
+          "type": "number",
+          "description": "Total amount disbursed through KCCs, in crores."
+        }
+      },
+      "required": [
+        "id",
+        "year",
+        "applicationsCount",
+        "approvedCount",
+        "amountDisbursed"
+      ]
+    },
+    "SoilHealthCardIssuance": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SoilHealthCardIssuance",
+      "type": "object",
+      "description": "Tracks the state-wise distribution and coverage of Soil Health Cards, including the number of samples collected and cards issued.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SoilHealthCardIssuance entry."
+        },
+        "stateId": {
+          "type": "string",
+          "description": "Reference to the State for which this Soil Health Card issuance data is reported. (Relationship: State 1:N SoilHealthCardIssuance)"
+        },
+        "samplesCollected": {
+          "type": "number",
+          "description": "Number of soil samples collected for testing in the state, in lakhs."
+        },
+        "cardsIssued": {
+          "type": "number",
+          "description": "Number of Soil Health Cards issued in the state, in lakhs."
+        },
+        "coveragePercentage": {
+          "type": "number",
+          "description": "Percentage of target coverage achieved for Soil Health Card issuance in the state."
+        },
+        "reportingYear": {
+          "type": "number",
+          "description": "The calendar year for which the Soil Health Card issuance data is recorded."
+        }
+      },
+      "required": [
+        "id",
+        "stateId",
+        "samplesCollected",
+        "cardsIssued",
+        "coveragePercentage",
+        "reportingYear"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/admins/{adminId}",
+        "definition": {
+          "entityName": "Admin",
+          "schema": {
+            "$ref": "#/backend/entities/Admin"
+          },
+          "description": "Stores documents representing administrator users. The document ID corresponds to the Firebase Auth UID of the admin. Used for DBAC to grant write access to dashboard data, ensuring authorization independence for all write operations. Only authorized admins can write data to the application's core collections. This collection itself is only writable by other admins and readable by the admin themselves."
+        }
+      },
+      {
+        "path": "/states/{stateId}",
+        "definition": {
+          "entityName": "State",
+          "schema": {
+            "$ref": "#/backend/entities/State"
+          },
+          "description": "Collection for geographical State entities. All documents in this collection are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the state.",
+          "params": [
+            {
+              "name": "stateId",
+              "description": "The unique identifier of the State."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/districts/{districtId}",
+        "definition": {
+          "entityName": "District",
+          "schema": {
+            "$ref": "#/backend/entities/District"
+          },
+          "description": "Collection for geographical District entities. Includes a `stateId` field to link to its parent State. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the district.",
+          "params": [
+            {
+              "name": "districtId",
+              "description": "The unique identifier of the District."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/crops/{cropId}",
+        "definition": {
+          "entityName": "Crop",
+          "schema": {
+            "$ref": "#/backend/entities/Crop"
+          },
+          "description": "Collection for agricultural Crop types. Serves as reference data for other production-related entities. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the crop.",
+          "params": [
+            {
+              "name": "cropId",
+              "description": "The unique identifier of the Crop."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cropProductionData/{cropProductionDataId}",
+        "definition": {
+          "entityName": "CropProductionData",
+          "schema": {
+            "$ref": "#/backend/entities/CropProductionData"
+          },
+          "description": "Collection for district-wise and crop-specific agricultural production data. Includes `districtId` and `cropId` for data relationships. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the production data entry.",
+          "params": [
+            {
+              "name": "cropProductionDataId",
+              "description": "The unique identifier of the CropProductionData entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cooperativeInstitutionTypes/{cooperativeInstitutionTypeId}",
+        "definition": {
+          "entityName": "CooperativeInstitutionType",
+          "schema": {
+            "$ref": "#/backend/entities/CooperativeInstitutionType"
+          },
+          "description": "Collection for types of cooperative institutions. Serves as reference data. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the institution type.",
+          "params": [
+            {
+              "name": "cooperativeInstitutionTypeId",
+              "description": "The unique identifier of the CooperativeInstitutionType."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cooperativePerformance/{cooperativePerformanceId}",
+        "definition": {
+          "entityName": "CooperativePerformance",
+          "schema": {
+            "$ref": "#/backend/entities/CooperativePerformance"
+          },
+          "description": "Collection for aggregated performance metrics of cooperative institutions. Includes `institutionTypeId` for data relationships. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the performance entry.",
+          "params": [
+            {
+              "name": "cooperativePerformanceId",
+              "description": "The unique identifier of the CooperativePerformance entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/loanCategories/{loanCategoryId}",
+        "definition": {
+          "entityName": "LoanCategory",
+          "schema": {
+            "$ref": "#/backend/entities/LoanCategory"
+          },
+          "description": "Collection for different categories of loans. Serves as reference data. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the loan category.",
+          "params": [
+            {
+              "name": "loanCategoryId",
+              "description": "The unique identifier of the LoanCategory."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/loanDisbursementBreakdowns/{loanDisbursementBreakdownId}",
+        "definition": {
+          "entityName": "LoanDisbursementBreakdown",
+          "schema": {
+            "$ref": "#/backend/entities/LoanDisbursementBreakdown"
+          },
+          "description": "Collection for the percentage distribution of loan disbursements across categories. Includes `loanCategoryId` for data relationships. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the breakdown entry.",
+          "params": [
+            {
+              "name": "loanDisbursementBreakdownId",
+              "description": "The unique identifier of the LoanDisbursementBreakdown entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/livestockCensuses/{livestockCensusId}",
+        "definition": {
+          "entityName": "LivestockCensus",
+          "schema": {
+            "$ref": "#/backend/entities/LivestockCensus"
+          },
+          "description": "Collection for state-wise aggregated livestock data. Includes `stateId` for data relationships. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the census entry.",
+          "params": [
+            {
+              "name": "livestockCensusId",
+              "description": "The unique identifier of the LivestockCensus entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/livestockInfrastructure/{livestockInfrastructureId}",
+        "definition": {
+          "entityName": "LivestockInfrastructure",
+          "schema": {
+            "$ref": "#/backend/entities/LivestockInfrastructure"
+          },
+          "description": "Collection for state-wise veterinary infrastructure facilities. Includes `stateId` for data relationships. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the infrastructure entry.",
+          "params": [
+            {
+              "name": "livestockInfrastructureId",
+              "description": "The unique identifier of the LivestockInfrastructure entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/regions/{regionId}",
+        "definition": {
+          "entityName": "Region",
+          "schema": {
+            "$ref": "#/backend/entities/Region"
+          },
+          "description": "Collection for geographical regions used for KVK activities. Serves as reference data. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the region.",
+          "params": [
+            {
+              "name": "regionId",
+              "description": "The unique identifier of the Region."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/kvkActivityReports/{kvkActivityReportId}",
+        "definition": {
+          "entityName": "KVKActivityReport",
+          "schema": {
+            "$ref": "#/backend/entities/KVKActivityReport"
+          },
+          "description": "Collection for summarized activities and impact of Krishi Vigyan Kendras (KVKs). Includes `regionId` for data relationships. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the report entry.",
+          "params": [
+            {
+              "name": "kvkActivityReportId",
+              "description": "The unique identifier of the KVKActivityReport entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/governmentSchemes/{governmentSchemeId}",
+        "definition": {
+          "entityName": "GovernmentScheme",
+          "schema": {
+            "$ref": "#/backend/entities/GovernmentScheme"
+          },
+          "description": "Collection for tracking the progress and key metrics of government-sponsored rural development schemes. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the scheme.",
+          "params": [
+            {
+              "name": "governmentSchemeId",
+              "description": "The unique identifier of the GovernmentScheme."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/soilHealthSurveys/{soilHealthSurveyId}",
+        "definition": {
+          "entityName": "SoilHealthSurvey",
+          "schema": {
+            "$ref": "#/backend/entities/SoilHealthSurvey"
+          },
+          "description": "Collection for state-wise aggregated soil health status data. Includes `stateId` for data relationships. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the survey entry.",
+          "params": [
+            {
+              "name": "soilHealthSurveyId",
+              "description": "The unique identifier of the SoilHealthSurvey entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/fertilizerTypes/{fertilizerTypeId}",
+        "definition": {
+          "entityName": "FertilizerType",
+          "schema": {
+            "$ref": "#/backend/entities/FertilizerType"
+          },
+          "description": "Collection for different types of chemical fertilizers. Serves as reference data. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the fertilizer type.",
+          "params": [
+            {
+              "name": "fertilizerTypeId",
+              "description": "The unique identifier of the FertilizerType."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/fertilizerConsumption/{fertilizerConsumptionId}",
+        "definition": {
+          "entityName": "FertilizerConsumption",
+          "schema": {
+            "$ref": "#/backend/entities/FertilizerConsumption"
+          },
+          "description": "Collection for state-wise consumption volumes of fertilizers. Includes `stateId` and `fertilizerTypeId` for data relationships. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the consumption entry.",
+          "params": [
+            {
+              "name": "fertilizerConsumptionId",
+              "description": "The unique identifier of the FertilizerConsumption entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/alerts/{alertId}",
+        "definition": {
+          "entityName": "Alert",
+          "schema": {
+            "$ref": "#/backend/entities/Alert"
+          },
+          "description": "Collection for system-generated alerts and notifications. All documents are publicly readable, and writable only by authorized administrators or automated systems. The document ID is the `id` of the alert.",
+          "params": [
+            {
+              "name": "alertId",
+              "description": "The unique identifier of the Alert."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cropProductionTrends/{cropProductionTrendId}",
+        "definition": {
+          "entityName": "CropProductionTrend",
+          "schema": {
+            "$ref": "#/backend/entities/CropProductionTrend"
+          },
+          "description": "Collection for aggregated historical crop production data for trend analysis. Includes `cropId` for data relationships. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the trend entry.",
+          "params": [
+            {
+              "name": "cropProductionTrendId",
+              "description": "The unique identifier of the CropProductionTrend entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/kccEnrollments/{kccEnrollmentId}",
+        "definition": {
+          "entityName": "KCCEnrollment",
+          "schema": {
+            "$ref": "#/backend/entities/KCCEnrollment"
+          },
+          "description": "Collection for annual progress data of the Kisan Credit Card (KCC) scheme. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the enrollment entry.",
+          "params": [
+            {
+              "name": "kccEnrollmentId",
+              "description": "The unique identifier of the KCCEnrollment entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/soilHealthCardIssuances/{soilHealthCardIssuanceId}",
+        "definition": {
+          "entityName": "SoilHealthCardIssuance",
+          "schema": {
+            "$ref": "#/backend/entities/SoilHealthCardIssuance"
+          },
+          "description": "Collection for state-wise distribution and coverage of Soil Health Cards. Includes `stateId` for data relationships. All documents are publicly readable, and writable only by authorized administrators. The document ID is the `id` of the issuance entry.",
+          "params": [
+            {
+              "name": "soilHealthCardIssuanceId",
+              "description": "The unique identifier of the SoilHealthCardIssuance entry."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure for the 'Rural Development Tracker' dashboard is designed with a strong emphasis on Authorization Independence, Structural Segregation, and Query Ability, adhering to the core design principles for secure and scalable applications. All entities are stored in top-level collections, which provides a simple and consistent read security model for public dashboard access and an explicit, independent write security model for authorized administrators.\n\nAuthorization Independence is achieved primarily through two mechanisms:\n1.  **Public Read Access**: For all core dashboard data (e.g., CropProductionData, LivestockCensus, GovernmentScheme), read access is globally granted (allow read: if true;). This means no `get()` calls are required in security rules for reading data, making read operations atomic and eliminating hierarchical authorization dependencies. This supports the 'QAPs (Rules are not Filters)' mandate, as clients can perform flexible queries (e.g., filtering by `stateId` or `reportingDate`) without being constrained by security rules trying to filter data at the database level. All data is intended to be publicly viewable for monitoring.\n2.  **Admin Write Access**: For data entry and management, an explicit 'admin' role is implemented using a dedicated top-level collection: `/admins/{adminId}`. A user's UID must exist as a document ID in this collection to grant them write privileges to any data collection. This check, `get(/databases/$(database)/documents/admins/$(request.auth.uid)).exists()`, is atomic and self-contained, ensuring that write authorization is independent of the data being written or any other hierarchical document relationships. This fulfills the 'DBAC (No Custom Claims)' principle and ensures atomic operations for data modifications.\n\nStructural Segregation is implemented by creating a separate top-level collection for each distinct entity type (e.g., `/states`, `/cropProductionData`, `/governmentSchemes`). This ensures that all documents within a given collection share the same security posture (public read, admin write). This homogeneous security posture within collections simplifies security rules significantly and inherently supports 'QAPs' by allowing full read queries on the collections without complex rule-based filtering. Relationships between entities are managed via foreign keys (e.g., `stateId` in `District`, `cropId` in `CropProductionData`), which are used for client-side filtering and querying, not for authorization.\n\nThe overall design prioritizes clarity, consistency, and predictable access patterns, making the system easy to debug and manage. Denormalization of authorization context is not required for data entities themselves, as the data is not user-owned or collaboratively edited by non-admins in a way that would necessitate embedding authorization fields within each document."
+  }
+}

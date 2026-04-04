@@ -1,0 +1,316 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * RURAL DEVELOPMENT TRACKER - SECURITY RULES DOCUMENTATION
+     *
+     * Core Philosophy: 
+     * This ruleset implements a centralized Administrative Control model for a public-facing 
+     * dashboard. The primary goal is to ensure that while the general public can view 
+     * agricultural and development metrics, only verified personnel (Admins) can modify the data.
+     *
+     * Data Structure: 
+     * All data entities (States, Districts, Crops, etc.) are organized in top-level collections. 
+     * This flat structure facilitates easy querying and avoids deep hierarchical dependency 
+     * that can lead to performance bottlenecks in security checks.
+     *
+     * Key Security Decisions:
+     * 1. DBAC (Database-Based Access Control): Authorization for write operations is managed 
+     *    via an `/admins` collection. If a user's UID exists in this collection, they are 
+     *    granted administrative privileges across the application.
+     * 2. Public Read Access: All dashboard data is explicitly marked as public (allow read: if true). 
+     *    This removes the need for complex authorization logic during high-traffic read events.
+     * 3. Prototyping Flexibility: While authorization is strictly enforced (who can write), 
+     *    data shapes are not strictly validated to allow for rapid iteration of the dashboard metrics.
+     * 4. Relational Consistency: For creation, the rules enforce that the internal 'id' field 
+     *    of a document matches its Firestore document ID to ensure data integrity.
+     */
+
+    // --- Helper Functions ---
+
+    /**
+     * @description Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Determines if the current authenticated user has an entry in the /admins collection.
+     */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    /**
+     * @description Combines admin check with a verification that the resource being modified exists.
+     */
+    function isExistingAdmin() {
+      return isAdmin() && resource != null;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Stores administrator profiles. Access is restricted to the owner for profile viewing and other admins for management.
+     * @path /admins/{adminId}
+     * @allow (get) If the user is the owner of the admin document.
+     * @deny (create) If the request is from a non-admin user.
+     * @principle Database-Based Access Control (DBAC).
+     */
+    match /admins/{adminId} {
+      allow get: if request.auth.uid == adminId;
+      allow list: if isAdmin();
+      allow create: if isAdmin();
+      allow update: if isExistingAdmin();
+      allow delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Reference data for States. Publicly readable, admin-only writes.
+     * @path /states/{stateId}
+     * @allow (get, list) For any user (public).
+     * @deny (update) If the user is not a verified admin.
+     * @principle Public read with owner-role writes.
+     */
+    match /states/{stateId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == stateId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Reference data for Districts.
+     * @path /districts/{districtId}
+     * @allow (create) If admin and data.id matches the document path.
+     * @deny (create) If district ID in path does not match ID in payload.
+     * @principle Path-to-data consistency.
+     */
+    match /districts/{districtId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == districtId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Reference data for Crops.
+     * @path /crops/{cropId}
+     * @allow (list) Publicly for dashboard population.
+     * @deny (delete) Any non-admin request.
+     * @principle Role-based write access.
+     */
+    match /crops/{cropId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == cropId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description District-wise crop production metrics.
+     * @path /cropProductionData/{cropProductionDataId}
+     * @allow (get) Publicly.
+     * @deny (update) If modifying the districtId (relational immutability).
+     * @principle Prototyping relational integrity.
+     */
+    match /cropProductionData/{cropProductionDataId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == cropProductionDataId;
+      allow update: if isExistingAdmin() && request.resource.data.districtId == resource.data.districtId;
+      allow delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Categories for cooperative institutions (PACS, DCCB, etc.).
+     * @path /cooperativeInstitutionTypes/{typeId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /cooperativeInstitutionTypes/{typeId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == typeId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Financial performance metrics for cooperative institutions.
+     * @path /cooperativePerformance/{perfId}
+     * @allow (list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /cooperativePerformance/{perfId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == perfId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Reference categories for loans (Agriculture, Livestock).
+     * @path /loanCategories/{categoryId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /loanCategories/{categoryId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == categoryId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Breakdowns of loan disbursements.
+     * @path /loanDisbursementBreakdowns/{breakdownId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /loanDisbursementBreakdowns/{breakdownId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == breakdownId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description State-wise livestock census data.
+     * @path /livestockCensuses/{censusId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /livestockCensuses/{censusId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == censusId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Veterinary infrastructure tracking.
+     * @path /livestockInfrastructure/{infraId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /livestockInfrastructure/{infraId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == infraId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Geographical regions for KVK reports.
+     * @path /regions/{regionId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /regions/{regionId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == regionId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Krishi Vigyan Kendra (KVK) activity and impact reports.
+     * @path /kvkActivityReports/{reportId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /kvkActivityReports/{reportId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == reportId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Progress tracking for government rural schemes.
+     * @path /governmentSchemes/{schemeId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /governmentSchemes/{schemeId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == schemeId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description State-wise soil health surveys.
+     * @path /soilHealthSurveys/{surveyId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /soilHealthSurveys/{surveyId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == surveyId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Reference data for types of fertilizers.
+     * @path /fertilizerTypes/{typeId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /fertilizerTypes/{typeId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == typeId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Fertilizer usage and consumption data.
+     * @path /fertilizerConsumption/{consumptionId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /fertilizerConsumption/{consumptionId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == consumptionId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description System alerts based on production or financial data.
+     * @path /alerts/{alertId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /alerts/{alertId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == alertId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Long-term trends for crop production.
+     * @path /cropProductionTrends/{trendId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /cropProductionTrends/{trendId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == trendId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Kisan Credit Card (KCC) scheme progress.
+     * @path /kccEnrollments/{kccId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /kccEnrollments/{kccId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == kccId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Distribution data for Soil Health Cards.
+     * @path /soilHealthCardIssuances/{issuanceId}
+     * @allow (get, list) Publicly.
+     * @principle Role-based write access.
+     */
+    match /soilHealthCardIssuances/{issuanceId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.id == issuanceId;
+      allow update, delete: if isExistingAdmin();
+    }
+
+  }
+}
