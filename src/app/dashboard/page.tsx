@@ -43,7 +43,8 @@ import {
   Search as SearchIcon,
   ArrowRight,
   RefreshCw,
-  Activity
+  Activity,
+  ShieldCheck
 } from "lucide-react"
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts"
 import Image from "next/image"
@@ -248,6 +249,13 @@ export default function TrackerDashboard() {
                 </div>
               </div>
             )}
+
+            <div className="flex items-center justify-between mb-4">
+               <div className="flex items-center gap-3 bg-[#07F1D6]/10 px-4 py-2 rounded-full border border-[#07F1D6]/20">
+                  <ShieldCheck className="h-4 w-4 text-[#07F1D6]" />
+                  <span className="text-[10px] font-black text-[#07F1D6] uppercase tracking-[0.2em]">A to Z System Active</span>
+               </div>
+            </div>
 
             {isSearchOpen && (
               <div className="absolute top-0 left-0 right-0 z-[100] px-4">

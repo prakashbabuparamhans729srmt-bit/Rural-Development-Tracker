@@ -118,7 +118,7 @@ export const translations: Record<Language, any> = {
       livestock: "पशुधन (गाय-म्हैस)",
       loan: "शेतकऱ्यांना कर्ज वाटप"
     },
-    aiSummary: "एआय कार्यकारी सारांश",
+    aiSummary: "एआई कार्यकारी सारांश",
     achievements: "प्रमुख यश",
     challenges: "गंभीर आव्हाने",
     causes: "संभाव्य कारणे",
@@ -262,7 +262,7 @@ export const translations: Record<Language, any> = {
     allDistricts: "ਸਾਰੇ ਜ਼ਿਲ੍ਹੇ",
     metrics: {
       farmers: "ਲਾਭਪਾਤਰੀ ਕਿਸਾਨ ਪਰਿਵਾਰ",
-      coopSoc: "ਸਹਿਕਾਰੀ ସଭା",
+      coopSoc: "ਸਹਿਕਾਰੀ ਸਭਾ",
       livestock: "ਪਸ਼ੂਧਨ (ਗਊ-ਮੱਝ)",
       loan: "ਕਿਸਾਨਾਂ ਨੂੰ ਕਰਜ਼ਾ ਵੰਡ"
     },
@@ -285,14 +285,14 @@ export const translations: Record<Language, any> = {
     }
   },
   kn: {
-    title: "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಟ್ರ್ಯಾಕರ್",
+    title: "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಟ್ರ್ಯಾಕರ್",
     subtitle: "ಭಾರತ ಸರ್ಕಾರ",
     home: "ಹೋಮ್",
     agri: "ಕೃಷಿ",
     coop: "ಸಹಕಾರ",
     live: "ಪಶುಸಂಗೋಪನೆ",
     kvk: "KVK",
-    rural: "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ",
+    rural: "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ",
     reports: "ವರದಿಗಳು",
     settings: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
     search: "ಹುಡುಕಿ...",
@@ -309,7 +309,7 @@ export const translations: Record<Language, any> = {
     causes: "ಸಂಭವನೀಯ ಕಾರಣಗಳು",
     generateSummary: "ಸಾರಾಂಶ ತಯಾರಿಸಿ",
     form: {
-      title: "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಡೇಟಾ ಫಾರ್ಮ್",
+      title: "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಡೇಟಾ ಫಾರ್ಮ್",
       district: "ಜಿಲ್ಲೆ/ಬ್ಲಾಕ್ ಹೆಸರು",
       crops: "ಪ್ರಮುಖ ಬೆಳೆಗಳು",
       production: "ಉತ್ಪಾದನೆ (L Ton)",
@@ -359,14 +359,14 @@ export const translations: Record<Language, any> = {
     }
   },
   as: {
-    title: "গ্ৰামোন্নয়ন ট্ৰেকাৰ",
+    title: "গ্ৰামোন্নয়ন ট্ৰেকাৰ",
     subtitle: "ভাৰত চৰকাৰ",
     home: "গৃহ",
     agri: "কৃষি",
-    coop: "সমবায়",
+    coop: "সমবায়",
     live: "পশুপালন",
     kvk: "KVK",
-    rural: "গ্ৰামোন্নয়ন",
+    rural: "গ্ৰামোন্নয়ন",
     reports: "প্ৰতিবেদন",
     settings: "ছেটিংছ",
     search: "সন্ধান কৰক...",
@@ -383,7 +383,7 @@ export const translations: Record<Language, any> = {
     causes: "সম্ভাব্য কাৰণ",
     generateSummary: "সাৰাংশ প্ৰস্তুত কৰক",
     form: {
-      title: "গ্ৰামোন্নয়ন তথ্য প্ৰপত্ৰ",
+      title: "গ্ৰামোন্নয়ন তথ্য প্ৰপত্ৰ",
       district: "জিলা/ব্লকৰ নাম",
       crops: "প্ৰধান শস্য",
       production: "উৎপাদন (L Ton)",
@@ -409,7 +409,7 @@ export const translations: Record<Language, any> = {
     search: "ଖୋଜନ୍ତୁ...",
     allDistricts: "ସମସ୍ତ ଜିଲ୍ଲା",
     metrics: {
-      farmers: "ଉପକୃତ କୃଷକ ପରିବାର",
+      farmers: "ଉପକୃତ କୃଷକ ପରିବাৰ",
       coopSoc: "ସମବାୟ ସମିତି",
       livestock: "ପଶୁଧନ (ଗାଈ-ମଇଁଷି)",
       loan: "କୃଷକଙ୍କୁ ଋଣ ବଣ୍ଟନ"
@@ -428,7 +428,7 @@ export const translations: Record<Language, any> = {
       loanAmt: "ଋଣ ବଣ୍ଟନ (Cr)",
       livestockCount: "ପଶୁଧନ (ଲକ୍ଷ)",
       vaccination: "ଟିକାକରଣ %",
-      kvkAct: "KVK କାର୍ଯ୍ୟକଳାପ",
+      kvkAct: "KVK କାର୍ଯ୍ୟକଳାপ",
       submit: "ଡାଟା ଦାଖଲ କରନ୍ତୁ"
     }
   },
@@ -508,7 +508,7 @@ export const translations: Record<Language, any> = {
   },
   mn: {
     title: "খুঙ্গং চাউখৎ-থৌরাং ট্রেকার",
-    subtitle: "भारत सरकार",
+    subtitle: "ভারত সরকার",
     home: "হোম",
     agri: "লৌউ-শিংউ",
     coop: "কোওপরেটিভ",
@@ -618,14 +618,14 @@ export const translations: Record<Language, any> = {
     }
   },
   sd: {
-    title: "ڳوઠಾಣي ترقيءَ جو ٽريڪر",
+    title: "ڳوٺاڻي ترقيءَ جو ٽريڪر",
     subtitle: "ڀارت सरकार",
     home: "هوم",
     agri: "کيتي باڙي",
     coop: "سهڪاريت",
     live: "مال مالڪي",
     kvk: "KVK",
-    rural: "ڳوઠಾಣي ترقي",
+    rural: "ڳوٺاڻي ترقي",
     reports: "رپورٽون",
     settings: "سيٽنگون",
     search: "ڳوليو...",
@@ -642,7 +642,7 @@ export const translations: Record<Language, any> = {
     causes: "ممڪن سبب",
     generateSummary: "خلاصو تيار ڪريو",
     form: {
-      title: "ڳوઠಾಣي ترقيءَ جي ڊيٽा فارم",
+      title: "ڳوٺاڻي ترقيءَ جي ڊيٽा فارم",
       district: "ضلعي/بلاڪ جو نالو",
       crops: "مکيه فصل",
       production: "पैदावार (L Ton)",
