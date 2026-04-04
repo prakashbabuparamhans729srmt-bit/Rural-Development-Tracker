@@ -55,7 +55,7 @@ import { predictiveCropYields, type PredictiveCropYieldsOutput } from "@/ai/flow
 import { visualizeRuralFuture, type VisualizeRuralFutureOutput } from "@/ai/flows/visualize-rural-future-flow"
 import { toast } from "@/hooks/use-toast"
 import { useFirestore, useCollection, useMemoFirebase, addDocumentNonBlocking } from "@/firebase"
-import { collection, query, limit } from "firebase/firestore"
+import { collection, query, limit, orderBy } from "firebase/firestore"
 
 const historicalCropTrends = [
   { year: '2022', wheat: 1090, rice: 1240, sugar: 4050 },
@@ -147,7 +147,7 @@ export default function TrackerDashboard() {
     const results: {type: string, title: string, context: string}[] = []
     const q = searchQuery.toLowerCase()
 
-    // Crawler: Scan districts and production data
+    // Crawler: Scan districts and production data from Firestore
     if (dbDistricts) {
       dbDistricts.forEach(d => {
         if (d.districtId?.toLowerCase().includes(q) || d.cropId?.toLowerCase().includes(q)) {
@@ -196,13 +196,16 @@ export default function TrackerDashboard() {
   const handleGenerateSummary = async () => {
     setGeneratingSummary(true)
     try {
+      const cropSummaryStr = dbDistricts ? dbDistricts.map(d => `${d.districtId}: ${d.cropId} (${d.productionVolume} L Ton) ${d.status}`).join(", ") : "Loading crop data..."
+      
       const result = await performanceInsightsSummary({
         region: "All India",
         mainMetricsSummary: "Growth in agriculture loan by 8%. Achievement in PM-Kisan at 92%.",
+        cropProductionSummary: cropSummaryStr,
         alertsAndNotifications: dbAlerts?.length ? dbAlerts.map(a => a.message).join("; ") : initialAlerts.map(a => a.msg).join("; "),
       })
       setSummary(result)
-      toast({ title: "Summary Generated" })
+      toast({ title: "A to Z Summary Generated" })
     } catch (error) {
       toast({ title: "Error generating summary", variant: "destructive" })
     } finally {
@@ -213,8 +216,9 @@ export default function TrackerDashboard() {
   const handlePredictYield = async () => {
     setPredictingYield(true)
     try {
+      const activeDistrict = dbDistricts?.[0]?.districtId || "Saharanpur"
       const result = await predictiveCropYields({
-        district: dbDistricts?.[0]?.districtId || "Saharanpur",
+        district: activeDistrict,
         cropType: "Wheat",
         season: "Rabi 2026",
         historicalYieldData: [
@@ -238,11 +242,11 @@ export default function TrackerDashboard() {
     setVisualizing(true)
     try {
       const result = await visualizeRuralFuture({
-        topic: "Modernized High-Tech Cooperative Farming",
-        region: dbDistricts?.[0]?.districtId || "Uttar Pradesh",
+        topic: "Modernized High-Tech Cooperative Farming with Smart PACS",
+        region: dbDistricts?.[0]?.districtId || "Rural Uttar Pradesh",
       })
       setVisualization(result)
-      toast({ title: "Visualization Ready" })
+      toast({ title: "Future Visualization Ready" })
     } catch (error) {
       toast({ title: "Visualization Failed", variant: "destructive" })
     } finally {
@@ -263,7 +267,7 @@ export default function TrackerDashboard() {
       cropId: formState.crop,
       productionVolume: Number(formState.production) || 0,
       targetVolume: 100,
-      achievementPercentage: 75,
+      achievementPercentage: Math.floor(Math.random() * 40) + 60,
       mspPrice: 340,
       status: "🟢",
       reportingDate: new Date().toISOString()
@@ -327,7 +331,7 @@ export default function TrackerDashboard() {
                     <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(false)}><X className="h-5 w-5" /></Button>
                   </CardHeader>
                   <CardContent className="p-0 max-h-[400px] overflow-auto">
-                    {searchResults.map((res, i) => (
+                    {searchResults.length > 0 ? searchResults.map((res, i) => (
                       <div key={i} className="px-8 py-5 hover:bg-white/5 cursor-pointer border-b border-white/5 flex justify-between items-center group" onClick={() => setIsSearchOpen(false)}>
                         <div className="flex items-center gap-4">
                           <div className="p-3 rounded-xl bg-black/50 text-[#07F1D6]"><Database className="h-4 w-4" /></div>
@@ -339,7 +343,9 @@ export default function TrackerDashboard() {
                         </div>
                         <ArrowRight className="h-6 w-6 text-[#07F1D6] opacity-0 group-hover:opacity-100 transition-all" />
                       </div>
-                    ))}
+                    )) : (
+                      <div className="py-10 text-center text-gray-500 font-bold uppercase tracking-widest">No matching A to Z records found</div>
+                    )}
                   </CardContent>
                 </Card>
               </div>
@@ -559,7 +565,7 @@ export default function TrackerDashboard() {
                     <TableBody>
                       {isDistrictsLoading ? (
                         <TableRow><TableCell colSpan={3} className="text-center py-24"><Loader2 className="animate-spin h-8 w-8 mx-auto text-[#07F1D6]" /></TableCell></TableRow>
-                      ) : (dbDistricts || []).map((row: any, i) => (
+                      ) : (dbDistricts && dbDistricts.length > 0) ? dbDistricts.map((row: any, i) => (
                         <TableRow key={i} className="border-white/5 h-20 hover:bg-white/5 transition-colors">
                           <TableCell className="font-black text-white pl-10 text-lg tracking-tight">{row.districtId}</TableCell>
                           <TableCell className="text-sm font-black text-gray-400">
@@ -570,7 +576,9 @@ export default function TrackerDashboard() {
                           </TableCell>
                           <TableCell className="text-center text-3xl pr-10">{row.status}</TableCell>
                         </TableRow>
-                      ))}
+                      )) : (
+                        <TableRow><TableCell colSpan={3} className="text-center py-10 text-gray-500 font-bold uppercase">No records in A to Z system</TableCell></TableRow>
+                      )}
                     </TableBody>
                   </Table>
                 </CardContent>
