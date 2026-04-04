@@ -182,7 +182,7 @@ export const translations: Record<Language, any> = {
     live: "పశుసంవర్ధక శాఖ",
     kvk: "KVK",
     rural: "గ్రామీణ అభివృద్ధి",
-    reports: "నివేదికలు",
+    reports: "নিবেదికలు",
     settings: "సెట్టింగ్లు",
     search: "వెతకండి...",
     allDistricts: "అన్ని జిల్లాలు",
@@ -232,7 +232,7 @@ export const translations: Record<Language, any> = {
     aiSummary: "AI એક્ઝિક્યુટિવ સારાંશ",
     achievements: "મુખ્ય સિદ્ધિઓ",
     challenges: "ગંભીર પડકારો",
-    causes: "સંભવિત कारणો",
+    causes: "સંભવિત કારણો",
     generateSummary: "સારાંશ તૈયાર કરો",
     form: {
       title: "ગ્રામીણ વિકાસ ડેટા ફોર્મ",
@@ -275,7 +275,7 @@ export const translations: Record<Language, any> = {
       title: "ਪੇਂਡੂ ਵਿਕਾਸ ਡੇਟਾ ਫਾਰਮ",
       district: "ਜ਼ਿਲ੍ਹਾ/ਬਲਾਕ ਦਾ ਨਾਮ",
       crops: "ਮੁੱਖ ਫ਼ਸਲਾਂ",
-      production: "ਉਤਪਾਦਨ (L Ton)",
+      production: "ਉਤਪਾদਨ (L Ton)",
       coopCount: "ਸਹਿਕਾਰੀ ਸਭਾਵਾਂ",
       loanAmt: "ਕਰਜ਼ਾ ਵੰਡ (Cr)",
       livestockCount: "ਪਸ਼ੂਧਨ (ਲੱਖ)",
@@ -540,7 +540,7 @@ export const translations: Record<Language, any> = {
       livestockCount: "শন-লান (লাখ)",
       vaccination: "টিকা কাপ্পा %",
       kvkAct: "KVK থৌরমশিং",
-      submit: "ডেটা সাবমিট তৌবী"
+      submit: "ডেটা সাবমিट তৌবী"
     }
   },
   br: {
@@ -680,7 +680,7 @@ export const translations: Record<Language, any> = {
     generateSummary: "ᱥᱟᱨ ᱵᱮᱱᱟᱣ ᱢᱮ",
     form: {
       title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨᱢ",
-      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩમ",
+      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩਮ",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
       coopCount: "ᱥᱚᱢᱚᱵায় ᱜᱟᱶᱛा",

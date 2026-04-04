@@ -51,7 +51,7 @@ import { performanceInsightsSummary, type PerformanceInsightsSummaryOutput } fro
 import { predictiveCropYields, type PredictiveCropYieldsOutput } from "@/ai/flows/predictive-crop-yields-flow"
 import { toast } from "@/hooks/use-toast"
 
-const stateCropProduction = [
+const initialCropProduction = [
   { state: "पंजाब", crop: "गेहूं (180 लाख टन), चावल (120 लाख टन)", status: "🟢" },
   { state: "उत्तर प्रदेश", crop: "गेहूं (320 लाख टन), गन्ना (1,800 लाख टन)", status: "🟢" },
   { state: "महाराष्ट्र", crop: "कपास (80 लाख गांठ), गन्ना (900 लाख टन)", status: "🟡" },
@@ -60,13 +60,13 @@ const stateCropProduction = [
   { state: "राजस्थान", crop: "सरसों (50 लाख टन), बाजरा (40 लाख टन)", status: "🟢" },
 ]
 
-const districtAgricultureData = [
+const initialDistrictAgricultureData = [
   { district: "सहारनपुर", crop: "गन्ना", yield: "89.5", target: "95.0", achievement: "94%", status: "🟡" },
   { district: "मुजफ्फरनगर", crop: "गन्ना", yield: "78.3", target: "82.0", achievement: "95%", status: "🟡" },
   { district: "बुलंदशहर", crop: "गेहूं", yield: "14.2", target: "14.0", achievement: "101%", status: "🟢" },
 ]
 
-const cooperativeDetailed = [
+const initialCooperativeDetailed = [
   { name: "PACS (प्राथमिक)", loan: "45,678", npa: "7.8%", status: "🟡" },
   { name: "जिला सहकारी (DCCB)", loan: "23,456", npa: "6.5%", status: "🟢" },
   { name: "ग्रामीण बैंक (RRB)", loan: "34,567", npa: "8.9%", status: "🔴" },
@@ -102,7 +102,8 @@ export default function TrackerDashboard() {
   const [predictingYield, setPredictingYield] = React.useState(false)
   const [yieldResult, setYieldResult] = React.useState<PredictiveCropYieldsOutput | null>(null)
 
-  const [formData, setFormData] = React.useState({ district: '', crops: '', production: '' })
+  const [districts, setDistricts] = React.useState(initialDistrictAgricultureData)
+  const [formState, setFormState] = React.useState({ district: '', crop: '', production: '' })
 
   React.useEffect(() => {
     if (searchQuery.trim().length < 2) {
@@ -114,19 +115,19 @@ export default function TrackerDashboard() {
     const results: {type: string, title: string, context: string}[] = []
     const q = searchQuery.toLowerCase()
 
-    districtAgricultureData.forEach(d => {
+    districts.forEach(d => {
       if (d.district.toLowerCase().includes(q)) results.push({ type: "Agriculture", title: d.district, context: `${d.crop} Achievement: ${d.achievement}` })
     })
-    cooperativeDetailed.forEach(b => {
+    initialCooperativeDetailed.forEach(b => {
       if (b.name.toLowerCase().includes(q)) results.push({ type: "Banking", title: b.name, context: `NPA: ${b.npa}` })
     })
-    stateCropProduction.forEach(s => {
+    initialCropProduction.forEach(s => {
       if (s.state.toLowerCase().includes(q) || s.crop.toLowerCase().includes(q)) results.push({ type: "State Data", title: s.state, context: s.crop })
     })
 
     setSearchResults(results)
     setIsSearchOpen(results.length > 0)
-  }, [searchQuery])
+  }, [searchQuery, districts])
 
   const handleAnalyzeAlert = async (id: number, msg: string) => {
     setAnalyzingId(id)
@@ -180,6 +181,27 @@ export default function TrackerDashboard() {
     } finally {
       setPredictingYield(false)
     }
+  }
+
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!formState.district || !formState.crop) {
+      toast({ title: "Validation Error", description: "All fields are required.", variant: "destructive" })
+      return
+    }
+    
+    const newEntry = {
+      district: formState.district,
+      crop: formState.crop,
+      yield: formState.production || "0",
+      target: "100.0",
+      achievement: "New Entry",
+      status: "🟢"
+    }
+    
+    setDistricts(prev => [newEntry, ...prev])
+    setFormState({ district: '', crop: '', production: '' })
+    toast({ title: "Data Synced", description: "Rural development metrics updated across state databases." })
   }
 
   const metrics = [
@@ -284,7 +306,7 @@ export default function TrackerDashboard() {
                   <div className="relative aspect-[2.4/1] rounded-2xl overflow-hidden border border-white/10">
                     {mapImage && <Image src={mapImage.imageUrl} alt="Map" fill className="object-cover opacity-40" data-ai-hint={mapImage.imageHint} />}
                     <div className="absolute bottom-4 left-4 right-4 grid grid-cols-3 gap-4 bg-black/80 backdrop-blur-xl p-4 rounded-xl border border-white/5 shadow-2xl">
-                      {stateCropProduction.slice(0, 3).map((s, idx) => (
+                      {initialCropProduction.slice(0, 3).map((s, idx) => (
                         <div key={idx} className="text-[10px]">
                           <span className="font-black text-[#07F1D6] block">{s.state} {s.status}</span>
                           <span className="text-gray-500 truncate block font-medium">{s.crop}</span>
@@ -296,8 +318,8 @@ export default function TrackerDashboard() {
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={historicalCropTrends}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#222" vertical={false} />
-                        <XAxis dataKey="year" stroke="#444" fontSize={10} fontVariant="black" />
-                        <YAxis stroke="#444" fontSize={10} fontVariant="black" />
+                        <XAxis dataKey="year" stroke="#444" fontSize={10} />
+                        <YAxis stroke="#444" fontSize={10} />
                         <Line type="monotone" dataKey="wheat" stroke="#07F1D6" strokeWidth={3} dot={{ r: 4 }} activeDot={{ r: 6, stroke: '#07F1D6', strokeWidth: 2 }} />
                         <Line type="monotone" dataKey="rice" stroke="#FFFFFF" strokeWidth={3} dot={{ r: 4 }} />
                       </LineChart>
@@ -323,7 +345,7 @@ export default function TrackerDashboard() {
                     </div>
                   </div>
                   <div className="space-y-3">
-                    {cooperativeDetailed.map((bank, i) => (
+                    {initialCooperativeDetailed.map((bank, i) => (
                       <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/5 hover:border-[#07F1D6]/40 transition-all cursor-pointer group">
                         <span className="text-[10px] font-black uppercase group-hover:text-[#07F1D6] transition-colors">{bank.name}</span>
                         <div className="text-right flex flex-col"><span className="text-xs font-black text-[#07F1D6]">₹{bank.loan} Cr</span><span className="text-[8px] font-black text-[#F71F26]">{bank.npa} NPA</span></div>
@@ -372,7 +394,7 @@ export default function TrackerDashboard() {
                   <Table>
                     <TableHeader className="bg-white/5"><TableRow className="border-none"><TableHead className="pl-6 font-black uppercase text-[10px] tracking-widest">DISTRICT</TableHead><TableHead className="font-black uppercase text-[10px] tracking-widest">ACHIEVEMENT</TableHead><TableHead className="text-center pr-6 font-black uppercase text-[10px] tracking-widest">STATUS</TableHead></TableRow></TableHeader>
                     <TableBody>
-                      {districtAgricultureData.map((row, i) => (
+                      {districts.map((row, i) => (
                         <TableRow key={i} className="border-white/5 hover:bg-white/5 transition-colors cursor-pointer group">
                           <TableCell className="font-black text-[#07F1D6] pl-6 text-base group-hover:translate-x-1 transition-transform">{row.district}</TableCell>
                           <TableCell className="text-xs font-bold text-gray-300">{row.achievement}</TableCell>
@@ -411,13 +433,38 @@ export default function TrackerDashboard() {
               <Card className="bg-card/80 border-white/5 shadow-2xl">
                 <CardHeader className="border-b border-white/5 py-4"><CardTitle className="text-lg font-black uppercase text-[#07F1D6] flex items-center gap-3"><FileSpreadsheet className="h-5 w-5" /> {t.form.title}</CardTitle></CardHeader>
                 <CardContent className="pt-6">
-                  <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); toast({ title: "Data Synced", description: "Rural development metrics updated across state databases." }); }}>
-                    <div className="space-y-2"><Label className="text-[10px] uppercase text-gray-500 font-black tracking-widest">{t.form.district}</Label><Input placeholder="E.g. Saharanpur" className="bg-black/50 h-12 border-white/10 rounded-xl focus:ring-[#07F1D6] font-bold" /></div>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="space-y-2"><Label className="text-[10px] uppercase text-gray-500 font-black tracking-widest">Crop</Label><Input placeholder="Wheat" className="bg-black/50 h-12 border-white/10 rounded-xl focus:ring-[#07F1D6] font-bold" /></div>
-                      <div className="space-y-2"><Label className="text-[10px] uppercase text-gray-500 font-black tracking-widest">Production</Label><Input type="number" placeholder="12.5" className="bg-black/50 h-12 border-white/10 rounded-xl focus:ring-[#07F1D6] font-bold" /></div>
+                  <form className="space-y-6" onSubmit={handleFormSubmit}>
+                    <div className="space-y-2">
+                      <Label className="text-[10px] uppercase text-gray-500 font-black tracking-widest">{t.form.district}</Label>
+                      <Input 
+                        placeholder="E.g. Saharanpur" 
+                        value={formState.district} 
+                        onChange={(e) => setFormState(prev => ({ ...prev, district: e.target.value }))}
+                        className="bg-black/50 h-12 border-white/10 rounded-xl focus:ring-[#07F1D6] font-bold" 
+                      />
                     </div>
-                    <Button className="w-full bg-[#07F1D6] text-black font-black h-14 rounded-xl shadow-xl shadow-[#07F1D6]/20 hover:scale-[1.02] transition-all"><Save className="h-5 w-5 mr-3" /> {t.form.submit}</Button>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label className="text-[10px] uppercase text-gray-500 font-black tracking-widest">Crop</Label>
+                        <Input 
+                          placeholder="Wheat" 
+                          value={formState.crop} 
+                          onChange={(e) => setFormState(prev => ({ ...prev, crop: e.target.value }))}
+                          className="bg-black/50 h-12 border-white/10 rounded-xl focus:ring-[#07F1D6] font-bold" 
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label className="text-[10px] uppercase text-gray-500 font-black tracking-widest">Production</Label>
+                        <Input 
+                          type="number" 
+                          placeholder="12.5" 
+                          value={formState.production} 
+                          onChange={(e) => setFormState(prev => ({ ...prev, production: e.target.value }))}
+                          className="bg-black/50 h-12 border-white/10 rounded-xl focus:ring-[#07F1D6] font-bold" 
+                        />
+                      </div>
+                    </div>
+                    <Button type="submit" className="w-full bg-[#07F1D6] text-black font-black h-14 rounded-xl shadow-xl shadow-[#07F1D6]/20 hover:scale-[1.02] transition-all"><Save className="h-5 w-5 mr-3" /> {t.form.submit}</Button>
                   </form>
                 </CardContent>
               </Card>
@@ -432,14 +479,6 @@ export default function TrackerDashboard() {
             </div>
           </main>
           
-          <footer className="mt-12 border-t border-white/5 py-10 px-10 bg-black/40 text-center">
-            <p className="text-xs text-gray-600 font-black uppercase tracking-[0.5em] mb-2">© 2026 {t.subtitle} • NIC • Digital Governance</p>
-            <div className="flex justify-center gap-6 mt-4">
-              <ExternalLink className="h-4 w-4 text-gray-700 cursor-pointer hover:text-[#07F1D6] transition-colors" />
-              <FileSpreadsheet className="h-4 w-4 text-gray-700 cursor-pointer hover:text-[#07F1D6] transition-colors" />
-              <Building2 className="h-4 w-4 text-gray-700 cursor-pointer hover:text-[#07F1D6] transition-colors" />
-            </div>
-          </footer>
           <AssistantChatbot />
         </SidebarInset>
       </div>
