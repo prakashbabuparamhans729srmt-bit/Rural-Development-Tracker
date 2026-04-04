@@ -43,7 +43,7 @@ import {
   Search as SearchIcon,
   ArrowRight
 } from "lucide-react"
-import { PieChart, Pie, Cell, ResponsiveContainer, RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts"
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { analyzeAlert, type IntelligentAlertAnalysisOutput } from "@/ai/flows/intelligent-alert-analysis-flow"

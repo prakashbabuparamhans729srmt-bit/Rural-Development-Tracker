@@ -182,7 +182,7 @@ export const translations: Record<Language, any> = {
     live: "పశుసంవర్ధక శాఖ",
     kvk: "KVK",
     rural: "గ్రామీణ అభివృద్ధి",
-    reports: "নিবেదికలు",
+    reports: "నివేదికలు",
     settings: "సెట్టింగ్లు",
     search: "వెతకండి...",
     allDistricts: "అన్ని జిల్లాలు",
@@ -194,7 +194,7 @@ export const translations: Record<Language, any> = {
     },
     aiSummary: "AI కార్యనిర్వాహక సారాంశం",
     achievements: "ప్రధాన విజయాలు",
-    challenges: "ముధాన సవాళ్లు",
+    challenges: "ప్రధాన సవాళ్లు",
     causes: "సంభావ్య కారణాలు",
     generateSummary: "సారాంశాన్ని రూపొందించు",
     form: {
@@ -262,7 +262,7 @@ export const translations: Record<Language, any> = {
     allDistricts: "ਸਾਰੇ ਜ਼ਿਲ੍ਹੇ",
     metrics: {
       farmers: "ਲਾਭਪਾਤਰੀ ਕਿਸਾਨ ਪਰਿਵਾਰ",
-      coopSoc: "ਸਹਿਕਾਰੀ ਸਭਾਵਾਂ",
+      coopSoc: "ਸਹਿਕਾਰੀ ସਭਾਵਾਂ",
       livestock: "ਪਸ਼ੂਧਨ (ਗਊ-ਮੱਝ)",
       loan: "ਕਿਸਾਨਾਂ ਨੂੰ ਕਰਜ਼ਾ ਵੰਡ"
     },
@@ -275,7 +275,7 @@ export const translations: Record<Language, any> = {
       title: "ਪੇਂਡੂ ਵਿਕਾਸ ਡੇਟਾ ਫਾਰਮ",
       district: "ਜ਼ਿਲ੍ਹਾ/ਬਲਾਕ ਦਾ ਨਾਮ",
       crops: "ਮੁੱਖ ਫ਼ਸਲਾਂ",
-      production: "ਉਤਪਾদਨ (L Ton)",
+      production: "ਉਤਪਾਦਨ (L Ton)",
       coopCount: "ਸਹਿਕਾਰੀ ਸਭਾਵਾਂ",
       loanAmt: "ਕਰਜ਼ਾ ਵੰਡ (Cr)",
       livestockCount: "ਪਸ਼ੂਧਨ (ਲੱਖ)",
@@ -397,7 +397,7 @@ export const translations: Record<Language, any> = {
   },
   or: {
     title: "ଗ୍ରାମ୍ୟ ଉନ୍ନୟନ ଟ୍ରାକର",
-    subtitle: "ଭାରତ ସରକାର",
+    subtitle: "ଭାରত ସରକାର",
     home: "ହୋମ୍",
     agri: "କୃଷି",
     coop: "ସମବାୟ",
@@ -528,7 +528,7 @@ export const translations: Record<Language, any> = {
     aiSummary: "AI এগজিক্যুটিব সমরী",
     achievements: "অচৌবা মাইপাকপশিং",
     challenges: "অকন্বा চেলেঞ্জশিং",
-    causes: "ওইথোকপা য়াবা मরমশিং",
+    causes: "ওইথোকপা য়াবা মররমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
       title: "খুঙ্গং চাউখৎ-থৌরাং डेटा फॉर्म",
@@ -540,7 +540,7 @@ export const translations: Record<Language, any> = {
       livestockCount: "শন-লান (লাখ)",
       vaccination: "টিকা কাপ্পा %",
       kvkAct: "KVK থৌরমশিং",
-      submit: "ডেটা সাবমিट তৌবী"
+      submit: "ডেটা সাবমিট তৌবী"
     }
   },
   br: {
@@ -680,7 +680,7 @@ export const translations: Record<Language, any> = {
     generateSummary: "ᱥᱟᱨ ᱵᱮᱱᱟᱣ ᱢᱮ",
     form: {
       title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨᱢ",
-      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩਮ",
+      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩᱢ",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
       coopCount: "ᱥᱚᱢᱚᱵায় ᱜᱟᱶᱛा",
