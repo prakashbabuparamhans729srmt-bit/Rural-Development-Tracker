@@ -94,7 +94,7 @@ const loanDistribution = [
 ]
 
 export default function TrackerDashboard() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [isInitializing, setIsInitializing] = React.useState(true)
   const [analyzingId, setAnalyzingId] = React.useState<number | null>(null)
   const [analysisResult, setAnalysisResult] = React.useState<Record<number, IntelligentAlertAnalysisOutput>>({})
@@ -114,12 +114,12 @@ export default function TrackerDashboard() {
     const timer = setTimeout(() => {
       setIsInitializing(false)
       toast({
-        title: "A to Z System Active",
-        description: "Rural databases and AI modules are now fully synchronized.",
+        title: language === 'hi' ? "A to Z सिस्टम सक्रिय" : "A to Z System Active",
+        description: language === 'hi' ? "ग्रामीण डेटाबेस और एआई मॉड्यूल पूरी तरह से सिंक हो गए हैं।" : "Rural databases and AI modules are now fully synchronized.",
       })
     }, 2000)
     return () => clearTimeout(timer)
-  }, [])
+  }, [language])
 
   // Live Search Crawler Activation
   React.useEffect(() => {
@@ -151,7 +151,7 @@ export default function TrackerDashboard() {
     try {
       const result = await analyzeAlert({ alertMessage: msg })
       setAnalysisResult(prev => ({ ...prev, [id]: result }))
-      toast({ title: "AI Analysis Complete", description: "Insights generated for the alert." })
+      toast({ title: language === 'hi' ? "एआई विश्लेषण पूर्ण" : "AI Analysis Complete", description: "Insights generated." })
     } catch (error) {
       toast({ title: "Analysis Error", variant: "destructive" })
     } finally {
