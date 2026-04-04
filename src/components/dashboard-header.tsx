@@ -49,7 +49,7 @@ export function DashboardHeader({ onSearchChange }: DashboardHeaderProps) {
 
   const startVoiceSearch = () => {
     if (!('webkitSpeechRecognition' in window) && !('speechRecognition' in window)) {
-      toast({ title: "Unsupported Browser", description: "Voice recognition not supported." })
+      toast({ title: "Unsupported Browser", description: "Voice recognition not supported in this browser." })
       return
     }
     const SpeechRecognition = (window as any).webkitSpeechRecognition || (window as any).speechRecognition
@@ -64,6 +64,7 @@ export function DashboardHeader({ onSearchChange }: DashboardHeaderProps) {
       if (onSearchChange) onSearchChange(transcript)
       toast({ title: "Voice Search Active", description: `Searching for: ${transcript}` })
     }
+    recognition.onerror = () => setIsListening(false)
     recognition.start()
   }
 
@@ -85,7 +86,7 @@ export function DashboardHeader({ onSearchChange }: DashboardHeaderProps) {
             variant="ghost" 
             size="icon" 
             onClick={startVoiceSearch}
-            className={`absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-xl ${isListening ? 'bg-red-500/20 text-red-500 animate-pulse' : 'text-gray-500 hover:text-[#07F1D6]'}`}
+            className={`absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-xl transition-all ${isListening ? 'bg-red-500/20 text-red-500 animate-pulse' : 'text-gray-500 hover:text-[#07F1D6]'}`}
           >
             {isListening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
           </Button>

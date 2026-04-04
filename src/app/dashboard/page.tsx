@@ -231,7 +231,7 @@ export default function TrackerDashboard() {
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full bg-background text-foreground">
+      <div className="flex min-h-screen w-full bg-background text-foreground transition-all">
         <DashboardSidebar />
         <SidebarInset>
           <DashboardHeader onSearchChange={setSearchQuery} />
@@ -258,7 +258,7 @@ export default function TrackerDashboard() {
             </div>
 
             {isSearchOpen && (
-              <div className="absolute top-0 left-0 right-0 z-[100] px-4">
+              <div className="absolute top-0 left-0 right-0 z-[100] px-4 animate-in slide-in-from-top-4 duration-300">
                 <Card className="bg-[#161C21]/95 backdrop-blur-3xl border-[#07F1D6]/30 shadow-2xl rounded-[2rem] overflow-hidden">
                   <CardHeader className="flex flex-row items-center justify-between border-b border-white/5">
                     <CardTitle className="text-lg flex items-center gap-3"><SearchIcon className="h-5 w-5 text-[#07F1D6]" /> Results for "{searchQuery}"</CardTitle>

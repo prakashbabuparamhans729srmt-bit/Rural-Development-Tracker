@@ -120,7 +120,7 @@ export const translations: Record<Language, any> = {
     },
     aiSummary: "एआई कार्यकारी सारांश",
     achievements: "प्रमुख यश",
-    challenges: "गंभीर आव्हाने",
+    challenges: "प्रमुख आव्हाने",
     causes: "संभाव्य कारणे",
     generateSummary: "सारांश तयार करा",
     form: {
@@ -158,7 +158,7 @@ export const translations: Record<Language, any> = {
     aiSummary: "AI நிர்வாகச் சுருக்கம்",
     achievements: "முக்கிய சாதனைகள்",
     challenges: "கடுமையான சவால்கள்",
-    causes: "சாத்தியமான காரணங்கள்",
+    causes: "சாத்தியமான कारणोंங்கள்",
     generateSummary: "சுருக்கத்தை உருவாக்கு",
     form: {
       title: "ஊரக வளர்ச்சி தரவு படிவம்",
@@ -409,7 +409,7 @@ export const translations: Record<Language, any> = {
     search: "ଖୋଜନ୍ତୁ...",
     allDistricts: "ସମସ୍ତ ଜିଲ୍ଲା",
     metrics: {
-      farmers: "ଉପକୃତ କୃଷକ ପରିବাৰ",
+      farmers: "ଉପକୃତ କୃଷକ ପରିବାର",
       coopSoc: "ସମବାୟ ସମିତି",
       livestock: "ପଶୁଧନ (ଗାଈ-ମଇଁଷି)",
       loan: "କୃଷକଙ୍କୁ ଋଣ ବଣ୍ଟନ"
@@ -527,7 +527,7 @@ export const translations: Record<Language, any> = {
     },
     aiSummary: "AI এগজিক্যুটিব সমরী",
     achievements: "অচৌবা মাইপাকপশিং",
-    challenges: "অকন্বा চেলেঞ্জশিং",
+    challenges: "অকন্বা চেলেঞ্জশিং",
     causes: "ওইথোকপা য়াবা মররমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
@@ -538,7 +538,7 @@ export const translations: Record<Language, any> = {
       coopCount: "কোওপরেটিভ সোসাইটিশিং",
       loanAmt: "লোন ফংহনবা (Cr)",
       livestockCount: "শন-লান (লাখ)",
-      vaccination: "টিকা কাপ্পा %",
+      vaccination: "টিকা কাপ্পা %",
       kvkAct: "KVK থৌরমশিং",
       submit: "ডেটা সাবমিট তৌবী"
     }
@@ -631,7 +631,7 @@ export const translations: Record<Language, any> = {
     search: "ڳوليو...",
     allDistricts: "سڀ ضلعا",
     metrics: {
-      farmers: "فائدي वاري هاري خاندان",
+      farmers: "فائدي واري هاري خاندان",
       coopSoc: "सहकारी सोसायٽيون",
       livestock: "جانور (ڳئون-مينهون)",
       loan: "هارين کي قرض جي ورڇ"
@@ -680,7 +680,7 @@ export const translations: Record<Language, any> = {
     generateSummary: "ᱥᱟᱨ ᱵᱮᱱᱟᱣ ᱢᱮ",
     form: {
       title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨᱢ",
-      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩᱢ",
+      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩມ",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
       coopCount: "ᱥᱚᱢᱚᱵায় ᱜᱟᱶᱛा",
