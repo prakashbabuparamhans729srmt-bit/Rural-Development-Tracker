@@ -158,7 +158,7 @@ export const translations: Record<Language, any> = {
     aiSummary: "AI நிர்வாகச் சுருக்கம்",
     achievements: "முக்கிய சாதனைகள்",
     challenges: "கடுமையான சவால்கள்",
-    causes: "சாத்தியமான कारणोंங்கள்",
+    causes: "சாத்தியமான காரணங்கள்",
     generateSummary: "சுருக்கத்தை உருவாக்கு",
     form: {
       title: "ஊரக வளர்ச்சி தரவு படிவம்",
@@ -342,7 +342,7 @@ export const translations: Record<Language, any> = {
     },
     aiSummary: "AI എക്സിക്യൂട്ടീവ് സംഗ്രഹം",
     achievements: "പ്രധാന നേട്ടങ്ങൾ",
-    challenges: "গুরুতরമായ വെല്ലുവിളികൾ",
+    challenges: "ഗുരുതരമായ വെല്ലുവിളികൾ",
     causes: "സാധ്യമായ കാരണങ്ങൾ",
     generateSummary: "സംഗ്രഹം തയ്യാറാക്കുക",
     form: {
@@ -527,7 +527,7 @@ export const translations: Record<Language, any> = {
     },
     aiSummary: "AI এগজিক্যুটিব সমরী",
     achievements: "অচৌবা মাইপাকপশিং",
-    challenges: "অকন্বा চেলেঞ্জশিং",
+    challenges: "অকন্বা চেলেঞ্জশিং",
     causes: "ওইথোকপা য়াবা মররমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
@@ -538,7 +538,7 @@ export const translations: Record<Language, any> = {
       coopCount: "কোওপরেটিভ সোসাইটিশিং",
       loanAmt: "লোন ফংহনবা (Cr)",
       livestockCount: "শন-লান (লাখ)",
-      vaccination: "টিকা কাপ্পা %",
+      vaccination: "টিকা কাপ্পा %",
       kvkAct: "KVK থৌরমশিং",
       submit: "ডেটা সাবমিট তৌবী"
     }
