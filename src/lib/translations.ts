@@ -278,7 +278,7 @@ export const translations: Record<Language, any> = {
       production: "ਉਤਪਾਦਨ (L Ton)",
       coopCount: "ਸਹਿਕਾਰੀ ਸਭਾਵਾਂ",
       loanAmt: "ਕਰਜ਼ਾ ਵੰਡ (Cr)",
-      livestockCount: "ਪਸ਼ੂਧਨ (ਲੱਖ)",
+      livestockCount: "ਪਸ਼ੂਧन (ਲੱਖ)",
       vaccination: "ਟੀਕਾਕਰਨ %",
       kvkAct: "KVK ਗਤੀਵਿਧੀਆਂ",
       submit: "ਡੇਟਾ ਸਬਮਿਟ ਕਰੋ"
@@ -522,12 +522,12 @@ export const translations: Record<Language, any> = {
     metrics: {
       farmers: "কান্নবা ফংলবা লৌমি ইমুংশিং",
       coopSoc: "কোওপরেটিভ সোসাইটীশিং",
-      livestock: "শন-লান (এরোম-শঙ্গোম)",
+      livestock: "শন-লান (এরোম-शঙ্গোম)",
       loan: "লৌমিশিংদা লোন ফংহনবা"
     },
     aiSummary: "AI এগজিক্যুটিব সমরী",
-    achievements: "অচৌবা মাইপাকপশিং",
-    challenges: "অকন্বা চেলেঞ্জশিং",
+    achievements: "অचৌবা মাইপাকপশিং",
+    challenges: "অকন্বा চেলেঞ্জশিং",
     causes: "ওইথোকপা য়াবা মরমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
@@ -535,7 +535,7 @@ export const translations: Record<Language, any> = {
       district: "ডিস্ট্রিক্ট/ব্লক মমিং",
       crops: "মরুওইবা মহৈ-মরোংশিং",
       production: "পুথোকপা (L Ton)",
-      coopCount: "কোওপরেটিভ সোসাইটিশিং",
+      coopCount: "কোओপরেটিভ সোসাইটিশিং",
       loanAmt: "লোন ফংহনবা (Cr)",
       livestockCount: "শন-লান (লাখ)",
       vaccination: "টিকা কাপ্পা %",
@@ -683,7 +683,7 @@ export const translations: Record<Language, any> = {
       district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩᱢ",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
-      coopCount: "ᱥᱚᱢᱚᱵាយ ᱜᱟᱶᱛᱟ",
+      coopCount: "ᱥᱚᱢᱚᱵាយ ᱜᱟᱶᱛा",
       loanAmt: "ᱨᱤᱱ (Cr)",
       livestockCount: "ᱰᱟᱝᱜᱽᱨᱟ (ᱞᱟᱠᱷ)",
       vaccination: "ᱴᱤᱠᱟᱹ %",
