@@ -262,7 +262,7 @@ export const translations: Record<Language, any> = {
     allDistricts: "ਸਾਰੇ ਜ਼ਿਲ੍ਹੇ",
     metrics: {
       farmers: "ਲਾਭਪਾਤਰੀ ਕਿਸਾਨ ਪਰਿਵਾਰ",
-      coopSoc: "ਸਹਿਕਾਰੀ ಸਭਾਵਾਂ",
+      coopSoc: "ਸਹਿਕਾਰੀ ਸਭਾਵਾਂ",
       livestock: "ਪਸ਼ੂਧਨ (ਗਊ-ਮੱਝ)",
       loan: "ਕਿਸਾਨਾਂ ਨੂੰ ਕਰਜ਼ਾ ਵੰਡ"
     },
@@ -278,7 +278,7 @@ export const translations: Record<Language, any> = {
       production: "ਉਤਪਾਦਨ (L Ton)",
       coopCount: "ਸਹਿਕਾਰੀ ਸਭਾਵਾਂ",
       loanAmt: "ਕਰਜ਼ਾ ਵੰਡ (Cr)",
-      livestockCount: "ਪਸ਼ੂਧन (ਲੱਖ)",
+      livestockCount: "ਪਸ਼ੂਧਨ (ਲੱਖ)",
       vaccination: "ਟੀਕਾਕਰਨ %",
       kvkAct: "KVK ਗਤੀਵਿਧੀਆਂ",
       submit: "ਡੇਟਾ ਸਬਮਿਟ ਕਰੋ"
@@ -531,12 +531,12 @@ export const translations: Record<Language, any> = {
     causes: "ওইথোকপা য়াবা मরমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
-      title: "খুঙ্গং চাউখৎ-থৌরাং ডেটা ফর্ম",
-      district: "ডিস্ট্রিক্ট/ब्लক मমিং",
+      title: "খুঙ্গং চাউখৎ-থৌরাং डेटा फॉर्म",
+      district: "ডিস্ট্রিক্ট/ब्लक मমিং",
       crops: "মরুওইবা মহৈ-মরোংশিং",
       production: "পুথোকপা (L Ton)",
       coopCount: "কোওপরেটিভ সোসাইটিশিং",
-      loanAmt: "লোन ফংহনবা (Cr)",
+      loanAmt: "লোন ফংহনবা (Cr)",
       livestockCount: "শন-লान (লাখ)",
       vaccination: "টিকা কাপ্পा %",
       kvkAct: "KVK থৌরমশিং",
@@ -631,7 +631,7 @@ export const translations: Record<Language, any> = {
     search: "ڳوليو...",
     allDistricts: "سڀ ضلعا",
     metrics: {
-      farmers: "فائدي واري هاري خاندان",
+      farmers: "فائدي वारी هاري خاندان",
       coopSoc: "सहकारी सोसायٽيون",
       livestock: "جانور (ڳئون-مينهون)",
       loan: "هارين کي قرض جي ورڇ"
@@ -680,10 +680,10 @@ export const translations: Record<Language, any> = {
     generateSummary: "ᱥᱟᱨ ᱵᱮᱱᱟᱣ ᱢᱮ",
     form: {
       title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨᱢ",
-      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩม",
+      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩম",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
-      coopCount: "ᱥᱚᱢᱚᱵាយ ᱜᱟᱶᱛा",
+      coopCount: "ᱥᱚᱢᱚᱵায় ᱜᱟᱶᱛा",
       loanAmt: "ᱨᱤᱱ (Cr)",
       livestockCount: "ᱰᱟᱝᱜᱽᱨᱟ (ᱞᱟᱠᱷ)",
       vaccination: "ᱴᱤᱠᱟᱹ %",
