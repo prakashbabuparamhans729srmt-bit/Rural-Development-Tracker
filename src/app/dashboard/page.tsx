@@ -43,7 +43,7 @@ import {
   Search as SearchIcon,
   ArrowRight
 } from "lucide-react"
-import { PieChart, Pie, Cell, ResponsiveContainer, RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid, Legend } from "recharts"
+import { PieChart, Pie, Cell, ResponsiveContainer, RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { analyzeAlert, type IntelligentAlertAnalysisOutput } from "@/ai/flows/intelligent-alert-analysis-flow"
@@ -298,7 +298,6 @@ export default function TrackerDashboard() {
                         <CartesianGrid strokeDasharray="3 3" stroke="#222" vertical={false} />
                         <XAxis dataKey="year" stroke="#444" fontSize={10} fontVariant="black" />
                         <YAxis stroke="#444" fontSize={10} fontVariant="black" />
-                        <RechartsTooltip contentStyle={{ backgroundColor: '#161C21', border: '1px solid #333', borderRadius: '12px' }} itemStyle={{ fontWeight: '900', fontSize: '12px' }} />
                         <Line type="monotone" dataKey="wheat" stroke="#07F1D6" strokeWidth={3} dot={{ r: 4 }} activeDot={{ r: 6, stroke: '#07F1D6', strokeWidth: 2 }} />
                         <Line type="monotone" dataKey="rice" stroke="#FFFFFF" strokeWidth={3} dot={{ r: 4 }} />
                       </LineChart>
@@ -316,7 +315,6 @@ export default function TrackerDashboard() {
                         <Pie data={loanDistribution} cx="50%" cy="50%" innerRadius={60} outerRadius={85} paddingAngle={8} dataKey="value" stroke="none">
                           {loanDistribution.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
                         </Pie>
-                        <RechartsTooltip />
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center">

@@ -537,7 +537,7 @@ export const translations: Record<Language, any> = {
       production: "পুথোকপা (L Ton)",
       coopCount: "কোওপরেটিভ সোসাইটিশিং",
       loanAmt: "লোন ফংহনবা (Cr)",
-      livestockCount: "শন-লान (লাখ)",
+      livestockCount: "শন-লান (লাখ)",
       vaccination: "টিকা কাপ্পा %",
       kvkAct: "KVK থৌরমশিং",
       submit: "ডেটা সাবমিট তৌবী"
@@ -631,7 +631,7 @@ export const translations: Record<Language, any> = {
     search: "ڳوليو...",
     allDistricts: "سڀ ضلعا",
     metrics: {
-      farmers: "فائدي वारी هاري خاندان",
+      farmers: "فائدي वاري هاري خاندان",
       coopSoc: "सहकारी सोसायٽيون",
       livestock: "جانور (ڳئون-مينهون)",
       loan: "هارين کي قرض جي ورڇ"
@@ -680,7 +680,7 @@ export const translations: Record<Language, any> = {
     generateSummary: "ᱥᱟᱨ ᱵᱮᱱᱟᱣ ᱢᱮ",
     form: {
       title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨᱢ",
-      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩম",
+      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩમ",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
       coopCount: "ᱥᱚᱢᱚᱵায় ᱜᱟᱶᱛा",
