@@ -260,7 +260,7 @@ export default function TrackerDashboard() {
     
     addDocumentNonBlocking(collection(db, "cropProductionData"), newEntry)
     setFormState({ district: '', crop: '', production: '' })
-    toast({ title: "A to Z Data Synced", description: "Record successfully committed to rereal-time database." })
+    toast({ title: "A to Z Data Synced", description: "Record successfully committed to real-time database." })
   }
 
   const metrics = [
