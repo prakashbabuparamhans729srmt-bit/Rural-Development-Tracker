@@ -527,7 +527,7 @@ export const translations: Record<Language, any> = {
     },
     aiSummary: "AI এগজিক্যুটিব সমরী",
     achievements: "অচৌবা মাইপাকপশিং",
-    challenges: "অকন্বা চেলেঞ্জশিং",
+    challenges: "অকন্বा চেলেঞ্জশিং",
     causes: "ওইথোকপা য়াবা मরমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
@@ -537,7 +537,7 @@ export const translations: Record<Language, any> = {
       production: "পুথোকপা (L Ton)",
       coopCount: "কোওপরেটিভ সোসাইটিশিং",
       loanAmt: "লোन ফংহনবা (Cr)",
-      livestockCount: "শন-লান (লাখ)",
+      livestockCount: "শন-লान (লাখ)",
       vaccination: "টিকা কাপ্পা %",
       kvkAct: "KVK থৌরমশিং",
       submit: "ডেটা সাবমিট তৌবী"
@@ -670,17 +670,17 @@ export const translations: Record<Language, any> = {
     metrics: {
       farmers: "ᱪᱟᱹᱥᱤ ᱜᱷᱟᱨᱚᱸᱡᱽ",
       coopSoc: "ᱥᱚᱢᱚᱵᱟᱭ ᱜᱟᱶᱛᱟ",
-      livestock: "ᱰᱟᱝᱜᱽᱨᱟ (ᱜᱟᱹᱭ-ᱵᱤޓᱠᱤᱞ)",
+      livestock: "ᱰᱟᱝᱜᱽᱨᱟ (ᱜᱟᱹᱭ-ᱵᱤᱴᱠᱤᱞ)",
       loan: "ᱪᱟᱹᱥᱤ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱨᱤᱱ"
     },
     aiSummary: "AI ᱠᱟᱹᱢᱤᱭᱟᱹ ᱥᱟᱨ",
-    achievements: "ᱢᱟᱨᱟᱝ ᱡᱤᱛᱠᱟᱹᱨ",
+    achievements: "ᱢᱟᱨᱟᱝ ᱡᱤতᱠᱟᱹᱨ",
     challenges: "ᱢᱟᱨᱟᱝ ᱟᱱᱟᱴ",
     causes: "ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱨᱚᱱ",
     generateSummary: "ᱥᱟᱨ ᱵᱮᱱᱟᱣ ᱢᱮ",
     form: {
       title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨᱢ",
-      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩᱢ",
+      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩม",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
       coopCount: "ᱥᱚᱢᱚᱵាយ ᱜᱟᱶᱛा",
