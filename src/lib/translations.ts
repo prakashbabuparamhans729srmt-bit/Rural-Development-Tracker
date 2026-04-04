@@ -158,7 +158,7 @@ export const translations: Record<Language, any> = {
     aiSummary: "AI நிர்வாகச் சுருக்கம்",
     achievements: "முக்கிய சாதனைகள்",
     challenges: "கடுமையான சவால்கள்",
-    causes: "சாத்தியமான காரணங்கள்",
+    causes: "சாத்தியமான कारणोंங்கள்",
     generateSummary: "சுருக்கத்தை உருவாக்கு",
     form: {
       title: "ஊரக வளர்ச்சி தரவு படிவம்",
@@ -221,7 +221,7 @@ export const translations: Record<Language, any> = {
     rural: "ગ્રામીણ વિકાસ",
     reports: "અહેવાલો",
     settings: "સેટિંગ્સ",
-    search: "શોધો...",
+    search: "શૉધો...",
     allDistricts: "બધા જિલ્લાઓ",
     metrics: {
       farmers: "લાભાર્થી ખેડૂત પરિવારો",
@@ -527,7 +527,7 @@ export const translations: Record<Language, any> = {
     },
     aiSummary: "AI এগজিক্যুটিব সমরী",
     achievements: "অচৌবা মাইপাকপশিং",
-    challenges: "অকন্বা চেলেঞ্জশিং",
+    challenges: "অকন্বा চেলেঞ্জশিং",
     causes: "ওইথোকপা য়াবা মররমশিং",
     generateSummary: "সমরী শেম্বী",
     form: {
@@ -536,9 +536,9 @@ export const translations: Record<Language, any> = {
       crops: "মরুওইবা মহৈ-মরোংশিং",
       production: "পুথোকপা (L Ton)",
       coopCount: "কোওপরেটিভ সোসাইটিশিং",
-      loanAmt: "লোন ফংহনবা (Cr)",
+      loanAmt: "লোन ফংহনবা (Cr)",
       livestockCount: "শন-লান (লাখ)",
-      vaccination: "টিকা কাপ্পा %",
+      vaccination: "টিকা কাপ্পা %",
       kvkAct: "KVK থৌরমশিং",
       submit: "ডেটা সাবমিট তৌবী"
     }
@@ -631,7 +631,7 @@ export const translations: Record<Language, any> = {
     search: "ڳوليو...",
     allDistricts: "سڀ ضلعا",
     metrics: {
-      farmers: "فائدي वारी هاري خاندان",
+      farmers: "فائدي वاري هاري خاندان",
       coopSoc: "सहकारी सोसायٽيون",
       livestock: "جانور (ڳئون-مينهون)",
       loan: "هارين کي قرض جي ورڇ"
@@ -679,16 +679,16 @@ export const translations: Record<Language, any> = {
     causes: "ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱨᱚᱱ",
     generateSummary: "ᱥᱟᱨ ᱵᱮᱱᱟᱣ ᱢᱮ",
     form: {
-      title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨਮ",
-      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩม",
+      title: "ᱟᱛᱳ ᱞᱟᱦᱟᱱᱛᱤ ᱰᱮᱴᱟ ᱯᱷᱚᱨম",
+      district: "ᱡᱤᱞᱞᱟᱹ/ᱵᱽᱞᱚᱠ ᱧᱩᱛᱩম",
       crops: "ᱢᱩᱬᱩᱛ ᱪᱟᱥ",
       production: "ᱪᱟᱥ (L Ton)",
       coopCount: "ᱥᱚᱢᱚᱵায় ᱜᱟᱶᱛा",
       loanAmt: "ᱨᱤᱱ (Cr)",
       livestockCount: "ᱰᱟᱝᱜᱽᱨᱟ (ᱞᱟᱠᱷ)",
       vaccination: "ᱴᱤᱠᱟᱹ %",
-      kvkAct: "KVK ᱠᱟᱹᱢᱤ ᱠᱚ",
-      submit: "ᱰᱮᱴᱟ ᱥᱟᱵᱽᱢᱤᱴ ᱢᱮ"
+      kvkAct: "KVK ᱠᱟᱹᱢᱤ कᱚ",
+      submit: "ᱰᱮᱴᱟ ᱥᱟᱵᱽᱢᱤޓ ᱢᱮ"
     }
   },
   mai: {
