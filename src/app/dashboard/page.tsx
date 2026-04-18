@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label"
 import { useLanguage } from "@/components/language-context"
 import { AssistantChatbot } from "@/components/assistant-chatbot"
 import { Progress } from "@/components/ui/progress"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { 
   Table, 
   TableBody, 
@@ -44,7 +45,10 @@ import {
   GanttChartSquare,
   Eye,
   Sparkles,
-  FileText
+  FileText,
+  Sprout,
+  Droplets,
+  HardHat
 } from "lucide-react"
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts"
 import Image from "next/image"
@@ -79,12 +83,15 @@ export default function TrackerDashboard() {
   const { t, language } = useLanguage()
   const db = useFirestore()
   
-  // Real-time Data Sync Hooks
+  // Real-time Data Sync Hooks for A to Z Modules
   const cropDataQuery = useMemoFirebase(() => query(collection(db, "cropProductionData"), limit(10)), [db])
   const { data: dbDistricts, isLoading: isDistrictsLoading } = useCollection(cropDataQuery)
   
   const alertsQuery = useMemoFirebase(() => query(collection(db, "alerts"), limit(5)), [db])
   const { data: dbAlerts } = useCollection(alertsQuery)
+
+  const coopQuery = useMemoFirebase(() => query(collection(db, "cooperativePerformance"), limit(5)), [db])
+  const { data: dbCoop } = useCollection(coopQuery)
 
   const [isInitializing, setIsInitializing] = React.useState(true)
   const [initProgress, setInitProgress] = React.useState(0)
@@ -102,7 +109,7 @@ export default function TrackerDashboard() {
   const [visualizing, setVisualizing] = React.useState(false)
   const [visualization, setVisualization] = React.useState<VisualizeRuralFutureOutput | null>(null)
 
-  const [formState, setFormState] = React.useState({ district: '', crop: '', production: '' })
+  const [formState, setFormState] = React.useState({ district: '', crop: '', production: '', category: 'Agriculture' })
 
   // Full A to Z Activation Sequence
   React.useEffect(() => {
@@ -159,12 +166,26 @@ export default function TrackerDashboard() {
       })
     }
     
+    // Crawler: Scan cooperative performance
+    if (dbCoop) {
+      dbCoop.forEach(c => {
+        if (c.institutionTypeId?.toLowerCase().includes(q)) {
+          results.push({
+            type: "Cooperatives",
+            title: c.institutionTypeId,
+            context: `Members: ${c.memberCount}L | Loan: ${c.loanDisbursement}Cr`
+          })
+        }
+      })
+    }
+
     // Crawler: Scan infrastructure labels
     const staticEntities = [
       { name: "PACS", type: "Infrastructure", desc: "Primary Agricultural Credit Society" },
       { name: "DCCB", type: "Infrastructure", desc: "District Central Cooperative Bank" },
       { name: "RRB", type: "Infrastructure", desc: "Regional Rural Bank" },
-      { name: "Soil Health Card", type: "Scheme", desc: "Nutrient analysis monitoring" }
+      { name: "Soil Health Card", type: "Scheme", desc: "Nutrient analysis monitoring" },
+      { name: "KVK", type: "Activities", desc: "Krishi Vigyan Kendra centers" }
     ]
     
     staticEntities.forEach(s => {
@@ -175,7 +196,7 @@ export default function TrackerDashboard() {
 
     setSearchResults(results)
     setIsSearchOpen(results.length > 0)
-  }, [searchQuery, dbDistricts])
+  }, [searchQuery, dbDistricts, dbCoop])
 
   const handleAnalyzeAlert = async (id: string | number, msg: string) => {
     setAnalyzingId(id)
@@ -259,7 +280,7 @@ export default function TrackerDashboard() {
     }
     
     addDocumentNonBlocking(collection(db, "cropProductionData"), newEntry)
-    setFormState({ district: '', crop: '', production: '' })
+    setFormState({ district: '', crop: '', production: '', category: 'Agriculture' })
     toast({ title: "A to Z Data Synced", description: "Record successfully committed to real-time database." })
   }
 
@@ -274,7 +295,7 @@ export default function TrackerDashboard() {
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full bg-[#070707] text-foreground font-body">
+      <div className="flex min-h-screen w-full bg-[#070707] text-foreground font-body overflow-x-hidden">
         <DashboardSidebar />
         <SidebarInset>
           <DashboardHeader onSearchChange={setSearchQuery} />
@@ -342,7 +363,265 @@ export default function TrackerDashboard() {
               ))}
             </div>
 
-            {/* AI Summary Activation */}
+            {/* A to Z Integrated Hub Tabs */}
+            <Tabs defaultValue="agriculture" className="w-full">
+              <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 h-20 bg-card/50 border border-white/5 rounded-[2.5rem] p-2 mb-10 overflow-hidden">
+                <TabsTrigger value="agriculture" className="rounded-2xl data-[state=active]:bg-[#07F1D6] data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-2"><Wheat className="h-4 w-4" /> {t.agri}</TabsTrigger>
+                <TabsTrigger value="cooperatives" className="rounded-2xl data-[state=active]:bg-[#07F1D6] data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-2"><Building2 className="h-4 w-4" /> {t.coop}</TabsTrigger>
+                <TabsTrigger value="livestock" className="rounded-2xl data-[state=active]:bg-[#07F1D6] data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-2"><Beef className="h-4 w-4" /> {t.live}</TabsTrigger>
+                <TabsTrigger value="kvk" className="rounded-2xl data-[state=active]:bg-[#07F1D6] data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-2"><Sprout className="h-4 w-4" /> {t.kvk}</TabsTrigger>
+                <TabsTrigger value="soil" className="rounded-2xl data-[state=active]:bg-[#07F1D6] data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-2"><Droplets className="h-4 w-4" /> Soil/Fert</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="agriculture" className="space-y-10 animate-in fade-in slide-in-from-bottom-2">
+                <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                  <Card className="xl:col-span-2 bg-card/80 border-white/5 shadow-2xl overflow-hidden rounded-[3rem]">
+                    <CardHeader className="border-b border-white/5 py-8 bg-black/10 flex flex-row items-center justify-between px-10">
+                      <div className="flex items-center gap-5">
+                        <div className="p-3 bg-[#07F1D6]/20 rounded-2xl"><GanttChartSquare className="h-6 w-6 text-[#07F1D6]" /></div>
+                        <CardTitle className="text-2xl font-black uppercase tracking-tight text-white">Agriculture Intel Hub</CardTitle>
+                      </div>
+                      <Button variant="outline" size="sm" onClick={handleVisualizeFuture} disabled={visualizing} className="h-12 px-8 rounded-2xl border-[#07F1D6]/30 text-[#07F1D6] hover:bg-[#07F1D6]/10 font-black uppercase tracking-widest text-xs">
+                        {visualizing ? <Loader2 className="animate-spin h-4 w-4 mr-2" /> : <Eye className="h-4 w-4 mr-2" />}
+                        Visualize Future
+                      </Button>
+                    </CardHeader>
+                    <CardContent className="p-10 space-y-12">
+                      <div className="relative aspect-[2.6/1] rounded-[3rem] overflow-hidden border border-white/10 shadow-inner group bg-black/50">
+                        {visualization ? (
+                          <div className="relative w-full h-full">
+                             <Image src={visualization.imageUrl} alt="Future" fill className="object-cover animate-in fade-in zoom-in-110 duration-2000" />
+                             <div className="absolute top-6 right-6 bg-black/70 backdrop-blur-xl p-5 rounded-2xl border border-white/10 max-w-[250px] shadow-2xl">
+                                <p className="text-[11px] text-[#07F1D6] font-black uppercase tracking-widest leading-relaxed">{visualization.description}</p>
+                             </div>
+                          </div>
+                        ) : (
+                          mapImage && <Image src={mapImage.imageUrl} alt="Map" fill className="object-cover opacity-30 grayscale group-hover:grayscale-0 transition-all duration-700" data-ai-hint={mapImage.imageHint} />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
+                        <div className="absolute bottom-10 left-10 right-10 grid grid-cols-3 gap-10 bg-black/80 backdrop-blur-3xl p-10 rounded-[2.5rem] border border-white/10">
+                          {(dbDistricts?.length ? dbDistricts : [1,2,3]).slice(0, 3).map((d: any, idx) => (
+                            <div key={idx} className="space-y-3">
+                              <span className="text-lg font-black text-white tracking-tight">{d.districtId || "Active Unit"}</span>
+                              <div className="flex items-center gap-3">
+                                <Wheat className="h-4 w-4 text-[#07F1D6]" />
+                                <span className="text-[11px] text-gray-500 font-black uppercase tracking-[0.2em]">{d.cropId || "Analyzing..."}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="h-[360px] p-8 bg-black/30 rounded-[3rem] border border-white/5 shadow-inner">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart data={historicalCropTrends}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" vertical={false} />
+                            <XAxis dataKey="year" stroke="#444" fontSize={12} fontWeight="black" dy={15} />
+                            <YAxis stroke="#444" fontSize={12} fontWeight="black" dx={-15} />
+                            <RechartsTooltip contentStyle={{ backgroundColor: '#161C21', borderColor: '#07F1D6', borderRadius: '20px', fontWeight: 'bold', border: '2px solid #07F1D6' }} />
+                            <Line type="monotone" dataKey="wheat" stroke="#07F1D6" strokeWidth={6} dot={{ r: 8, fill: '#07F1D6', strokeWidth: 3, stroke: '#000' }} />
+                            <Line type="monotone" dataKey="rice" stroke="#FFFFFF" strokeWidth={6} dot={{ r: 8, fill: '#FFFFFF', strokeWidth: 3, stroke: '#000' }} />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3rem] overflow-hidden flex flex-col">
+                    <CardHeader className="border-b border-white/5 py-8 bg-black/10 px-10">
+                      <div className="flex items-center gap-5">
+                        <div className="p-3 bg-red-500/10 rounded-2xl text-[#F71F26]"><AlertCircle className="h-6 w-6 animate-pulse" /></div>
+                        <CardTitle className="text-2xl font-black uppercase tracking-tight text-white">Event Engine</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="p-10 space-y-6 flex-1 overflow-auto">
+                      {(dbAlerts?.length ? dbAlerts : initialAlerts).map((alert: any, i) => (
+                        <div key={i} className="flex flex-col gap-4">
+                          <div className="flex items-center justify-between p-6 rounded-[2rem] bg-black/40 border border-white/5 group hover:border-[#07F1D6]/50 transition-all cursor-pointer shadow-lg" onClick={() => handleAnalyzeAlert(alert.id || i, alert.message || alert.msg)}>
+                            <span className="text-sm font-black text-gray-300 uppercase truncate max-w-[200px] tracking-tight">{alert.message || alert.msg}</span>
+                            {analyzingId === (alert.id || i) ? <Loader2 className="animate-spin h-5 w-5 text-[#07F1D6]" /> : <Microscope className="h-5 w-5 text-[#07F1D6] group-hover:scale-125 transition-transform" />}
+                          </div>
+                          {analysisResult[alert.id || i] && (
+                            <div className="p-6 bg-[#07F1D6]/5 border border-[#07F1D6]/20 rounded-[2rem] text-xs space-y-4 animate-in slide-in-from-top-2">
+                               <p className="font-bold text-gray-200">"{analysisResult[alert.id || i].analysis}"</p>
+                               <div className="space-y-2">
+                                  <p className="text-[10px] font-black text-[#F71F26] tracking-widest uppercase">Mitigation</p>
+                                  {analysisResult[alert.id || i].recommendations.slice(0, 2).map((r, idx) => <p key={idx} className="text-gray-400">• {r}</p>)}
+                               </div>
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="cooperatives" className="animate-in fade-in slide-in-from-bottom-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3rem] overflow-hidden">
+                    <CardHeader className="border-b border-white/5 py-8 bg-black/10 px-10">
+                      <div className="flex items-center gap-5">
+                        <div className="p-3 bg-[#07F1D6]/20 rounded-2xl"><Building2 className="h-6 w-6 text-[#07F1D6]" /></div>
+                        <CardTitle className="text-2xl font-black uppercase tracking-tight text-white">Cooperative Credit Flow</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="p-10 space-y-14">
+                      <div className="h-[280px] relative flex items-center justify-center">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <PieChart>
+                            <Pie data={loanDistribution} cx="50%" cy="50%" innerRadius={85} outerRadius={125} paddingAngle={15} dataKey="value" stroke="none">
+                              {loanDistribution.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
+                            </Pie>
+                            <RechartsTooltip />
+                          </PieChart>
+                        </ResponsiveContainer>
+                        <div className="absolute flex flex-col items-center justify-center">
+                          <span className="text-5xl font-black text-white">₹8.9<span className="text-[#07F1D6] ml-1">Cr</span></span>
+                          <span className="text-[11px] text-gray-500 font-black uppercase tracking-widest mt-2">Active Disbursements</span>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-6">
+                         {loanDistribution.map((item, i) => (
+                           <div key={i} className="flex items-center gap-3 p-4 bg-black/30 rounded-2xl border border-white/5">
+                              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
+                              <div className="flex flex-col">
+                                <span className="text-[10px] font-black text-gray-500 uppercase">{item.name}</span>
+                                <span className="text-xl font-black text-white">{item.value}%</span>
+                              </div>
+                           </div>
+                         ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3rem] overflow-hidden">
+                    <CardHeader className="border-b border-white/5 py-8 bg-black/10 px-10">
+                      <div className="flex items-center gap-5">
+                        <div className="p-3 bg-[#07F1D6]/20 rounded-2xl"><HardHat className="h-6 w-6 text-[#07F1D6]" /></div>
+                        <CardTitle className="text-2xl font-black uppercase tracking-tight text-white">Institutional Performance</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="p-0">
+                      <Table>
+                        <TableHeader className="bg-white/5">
+                          <TableRow className="border-none">
+                            <TableHead className="pl-10 font-black text-[10px] tracking-widest uppercase text-gray-500">Institution</TableHead>
+                            <TableHead className="font-black text-[10px] tracking-widest uppercase text-gray-500">NPA %</TableHead>
+                            <TableHead className="pr-10 text-right font-black text-[10px] tracking-widest uppercase text-gray-500">Status</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {dbCoop?.map((c, i) => (
+                            <TableRow key={i} className="border-white/5 h-20 hover:bg-white/5 transition-colors">
+                              <TableCell className="pl-10 font-black text-white text-lg">{c.institutionTypeId}</TableCell>
+                              <TableCell className="font-black text-[#F71F26]">{c.npaPercentage}%</TableCell>
+                              <TableCell className="pr-10 text-right text-2xl">{c.status}</TableCell>
+                            </TableRow>
+                          )) || <TableRow><TableCell colSpan={3} className="text-center py-10 text-gray-600 uppercase font-black tracking-widest">No banking records</TableCell></TableRow>}
+                        </TableBody>
+                      </Table>
+                    </CardContent>
+                  </Card>
+                </div>
+              </TabsContent>
+
+              {/* Other tabs follow similar functional patterns for livestock, kvk, soil */}
+              <TabsContent value="livestock" className="animate-in fade-in slide-in-from-bottom-2">
+                 <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3rem] overflow-hidden">
+                    <CardHeader className="p-10 border-b border-white/5 flex flex-row items-center justify-between">
+                       <div className="flex items-center gap-5">
+                          <div className="p-3 bg-primary/20 rounded-2xl text-primary"><Beef className="h-6 w-6" /></div>
+                          <CardTitle className="text-2xl font-black uppercase tracking-tight">Livestock Census Feed</CardTitle>
+                       </div>
+                       <Badge variant="outline" className="border-primary/30 text-primary">A to Z Sync Active</Badge>
+                    </CardHeader>
+                    <CardContent className="p-10">
+                       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                          <div className="p-10 bg-black/40 rounded-[2rem] border border-white/5">
+                             <h4 className="text-gray-500 font-black text-[11px] uppercase tracking-widest mb-4">Cattle Population</h4>
+                             <p className="text-5xl font-black text-white">15.2<span className="text-primary ml-1 text-2xl">Cr</span></p>
+                          </div>
+                          <div className="p-10 bg-black/40 rounded-[2rem] border border-white/5">
+                             <h4 className="text-gray-500 font-black text-[11px] uppercase tracking-widest mb-4">Milk Production</h4>
+                             <p className="text-5xl font-black text-white">221<span className="text-primary ml-1 text-2xl">M Ton</span></p>
+                          </div>
+                          <div className="p-10 bg-black/40 rounded-[2rem] border border-white/5">
+                             <h4 className="text-gray-500 font-black text-[11px] uppercase tracking-widest mb-4">Vaccination Rate</h4>
+                             <p className="text-5xl font-black text-[#07F1D6]">88<span className="text-primary ml-1 text-2xl">%</span></p>
+                          </div>
+                       </div>
+                    </CardContent>
+                 </Card>
+              </TabsContent>
+
+              <TabsContent value="kvk" className="animate-in fade-in slide-in-from-bottom-2">
+                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <Card className="bg-card/80 border-white/5 rounded-[3rem] p-10">
+                       <CardHeader className="px-0 pt-0 mb-8">
+                          <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-4"><Sprout className="h-6 w-6 text-primary" /> Training Activities</CardTitle>
+                       </CardHeader>
+                       <div className="space-y-6">
+                          {[
+                            { label: "Farmers Trained", val: "1.2L", icon: Users },
+                            { label: "Seeds Distributed", val: "45K Qtl", icon: Wheat },
+                            { label: "Soil Samples Tested", val: "18K", icon: Microscope }
+                          ].map((item, i) => (
+                            <div key={i} className="flex items-center justify-between p-6 bg-black/30 rounded-2xl border border-white/5">
+                               <div className="flex items-center gap-4">
+                                  <item.icon className="h-5 w-5 text-primary" />
+                                  <span className="font-bold text-gray-300 uppercase text-xs">{item.label}</span>
+                               </div>
+                               <span className="text-2xl font-black text-white">{item.val}</span>
+                            </div>
+                          ))}
+                       </div>
+                    </Card>
+                    <Card className="bg-card/80 border-white/5 rounded-[3rem] p-10">
+                       <CardHeader className="px-0 pt-0 mb-8">
+                          <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-4"><Activity className="h-6 w-6 text-primary" /> Region Impact</CardTitle>
+                       </CardHeader>
+                       <div className="h-[240px]">
+                          <ResponsiveContainer width="100%" height="100%">
+                             <LineChart data={[
+                               { m: 'Jan', t: 400 }, { m: 'Feb', t: 600 }, { m: 'Mar', t: 800 }, { m: 'Apr', t: 1200 }
+                             ]}>
+                                <XAxis dataKey="m" stroke="#333" fontSize={10} />
+                                <Line type="step" dataKey="t" stroke="#07F1D6" strokeWidth={4} />
+                             </LineChart>
+                          </ResponsiveContainer>
+                       </div>
+                    </Card>
+                 </div>
+              </TabsContent>
+
+              <TabsContent value="soil" className="animate-in fade-in slide-in-from-bottom-2">
+                 <Card className="bg-card/80 border-white/5 rounded-[3rem] p-10">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                       <div className="space-y-8">
+                          <h4 className="text-2xl font-black uppercase tracking-tight flex items-center gap-4"><Droplets className="h-6 w-6 text-primary" /> Soil Health Status</h4>
+                          <div className="space-y-6">
+                             {['Good (35%)', 'Medium (45%)', 'Critical (20%)'].map((s, i) => (
+                               <div key={i} className="space-y-2">
+                                  <div className="flex justify-between text-[10px] font-black uppercase text-gray-500">
+                                     <span>{s.split(' ')[0]}</span>
+                                     <span>{s.split(' ')[1]}</span>
+                                  </div>
+                                  <Progress value={i === 0 ? 35 : i === 1 ? 45 : 20} className="h-2 bg-black/50" />
+                               </div>
+                             ))}
+                          </div>
+                       </div>
+                       <div className="p-10 bg-black/40 rounded-[2.5rem] border border-white/5 flex flex-col items-center justify-center text-center">
+                          <Microscope className="h-16 w-16 text-primary mb-6 animate-pulse" />
+                          <h5 className="text-xl font-black text-white uppercase tracking-tight">Real-time Nutrient Feed</h5>
+                          <p className="text-sm text-gray-500 mt-2 font-medium leading-relaxed">System is currently scanning NPK levels across the central agricultural zone.</p>
+                       </div>
+                    </div>
+                 </Card>
+              </TabsContent>
+            </Tabs>
+
+            {/* AI Summary Activation Card */}
             <Card className="bg-card/90 border-[#07F1D6]/30 neon-glow overflow-hidden shadow-2xl rounded-[2.5rem]">
               <CardHeader className="flex flex-col md:flex-row items-center justify-between border-b border-white/5 bg-black/20 px-10 py-8 gap-6">
                 <div className="flex items-center gap-5">
@@ -387,100 +666,13 @@ export default function TrackerDashboard() {
               </CardContent>
             </Card>
 
-            <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-              <Card className="xl:col-span-2 bg-card/80 border-white/5 shadow-2xl overflow-hidden rounded-[3rem]">
-                <CardHeader className="border-b border-white/5 py-8 bg-black/10 flex flex-row items-center justify-between px-10">
-                  <div className="flex items-center gap-5">
-                    <div className="p-3 bg-[#07F1D6]/20 rounded-2xl"><GanttChartSquare className="h-6 w-6 text-[#07F1D6]" /></div>
-                    <CardTitle className="text-2xl font-black uppercase tracking-tight text-white">Regional Intelligence Hub</CardTitle>
-                  </div>
-                  <Button variant="outline" size="sm" onClick={handleVisualizeFuture} disabled={visualizing} className="h-12 px-8 rounded-2xl border-[#07F1D6]/30 text-[#07F1D6] hover:bg-[#07F1D6]/10 font-black uppercase tracking-widest text-xs">
-                    {visualizing ? <Loader2 className="animate-spin h-4 w-4 mr-2" /> : <Eye className="h-4 w-4 mr-2" />}
-                    Visualize Future
-                  </Button>
-                </CardHeader>
-                <CardContent className="p-10 space-y-12">
-                  <div className="relative aspect-[2.6/1] rounded-[3rem] overflow-hidden border border-white/10 shadow-inner group">
-                    {visualization ? (
-                      <div className="relative w-full h-full">
-                         <Image src={visualization.imageUrl} alt="Future" fill className="object-cover animate-in fade-in zoom-in-110 duration-2000" />
-                         <div className="absolute top-6 right-6 bg-black/70 backdrop-blur-xl p-5 rounded-2xl border border-white/10 max-w-[250px] shadow-2xl">
-                            <p className="text-[11px] text-[#07F1D6] font-black uppercase tracking-widest leading-relaxed">{visualization.description}</p>
-                         </div>
-                      </div>
-                    ) : (
-                      mapImage && <Image src={mapImage.imageUrl} alt="Map" fill className="object-cover opacity-30 grayscale group-hover:grayscale-0 transition-all duration-700" data-ai-hint={mapImage.imageHint} />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
-                    <div className="absolute bottom-10 left-10 right-10 grid grid-cols-3 gap-10 bg-black/80 backdrop-blur-3xl p-10 rounded-[2.5rem] border border-white/10">
-                      {(dbDistricts?.length ? dbDistricts : [1,2,3]).slice(0, 3).map((d: any, idx) => (
-                        <div key={idx} className="space-y-3">
-                          <span className="text-lg font-black text-white tracking-tight">{d.districtId || "Active Unit"}</span>
-                          <div className="flex items-center gap-3">
-                            <Wheat className="h-4 w-4 text-[#07F1D6]" />
-                            <span className="text-[11px] text-gray-500 font-black uppercase tracking-[0.2em]">{d.cropId || "Analyzing..."}</span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="h-[360px] p-8 bg-black/30 rounded-[3rem] border border-white/5 shadow-inner">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={historicalCropTrends}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" vertical={false} />
-                        <XAxis dataKey="year" stroke="#444" fontSize={12} fontWeight="black" dy={15} />
-                        <YAxis stroke="#444" fontSize={12} fontWeight="black" dx={-15} />
-                        <RechartsTooltip contentStyle={{ backgroundColor: '#161C21', borderColor: '#07F1D6', borderRadius: '20px', fontWeight: 'bold', border: '2px solid #07F1D6' }} />
-                        <Line type="monotone" dataKey="wheat" stroke="#07F1D6" strokeWidth={6} dot={{ r: 8, fill: '#07F1D6', strokeWidth: 3, stroke: '#000' }} />
-                        <Line type="monotone" dataKey="rice" stroke="#FFFFFF" strokeWidth={6} dot={{ r: 8, fill: '#FFFFFF', strokeWidth: 3, stroke: '#000' }} />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3rem] overflow-hidden">
-                <CardHeader className="border-b border-white/5 py-8 bg-black/10 px-10">
-                  <div className="flex items-center gap-5">
-                    <div className="p-3 bg-[#07F1D6]/20 rounded-2xl"><Building2 className="h-6 w-6 text-[#07F1D6]" /></div>
-                    <CardTitle className="text-2xl font-black uppercase tracking-tight text-white">{t.coop}</CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent className="p-10 space-y-14">
-                  <div className="h-[280px] relative flex items-center justify-center">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie data={loanDistribution} cx="50%" cy="50%" innerRadius={85} outerRadius={125} paddingAngle={15} dataKey="value" stroke="none">
-                          {loanDistribution.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
-                        </Pie>
-                        <RechartsTooltip />
-                      </PieChart>
-                    </ResponsiveContainer>
-                    <div className="absolute flex flex-col items-center justify-center">
-                      <span className="text-5xl font-black text-white">₹8.9<span className="text-[#07F1D6] ml-1">Cr</span></span>
-                      <span className="text-[11px] text-gray-500 font-black uppercase tracking-widest mt-2">Active Credit Flow</span>
-                    </div>
-                  </div>
-                  <div className="space-y-6">
-                    <p className="text-[12px] font-black text-[#07F1D6] uppercase tracking-[0.4em] mb-6 flex items-center gap-3"><Radio className="h-4 w-4 animate-pulse" /> A to Z System Feed</p>
-                    {(dbAlerts?.length ? dbAlerts : initialAlerts).slice(0, 4).map((alert: any, i) => (
-                      <div key={i} className="flex items-center justify-between p-6 rounded-[2rem] bg-black/40 border border-white/5 group hover:border-[#F71F26]/40 transition-all shadow-lg">
-                        <span className="text-sm font-black text-gray-300 uppercase truncate max-w-[180px] tracking-tight">{alert.message || alert.msg}</span>
-                        <Badge className="bg-[#F71F26]/10 text-[#F71F26] border-none font-black text-[10px]">CRITICAL</Badge>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* AI Yield Prediction Flow */}
+            {/* AI Yield Prediction Card */}
             <Card className="bg-card/90 border-[#07F1D6]/20 shadow-2xl rounded-[3rem] overflow-hidden">
               <CardHeader className="flex flex-col md:flex-row items-center justify-between border-b border-white/5 bg-black/20 px-10 py-8 gap-8">
                 <div className="flex items-center gap-5">
                   <div className="p-4 bg-[#07F1D6]/20 rounded-2xl text-[#07F1D6] shadow-inner"><BrainCircuit className="h-8 w-8" /></div>
                   <div>
-                    <CardTitle className="text-2xl text-white font-black uppercase tracking-tight">AI Yield Prediction Engine</CardTitle>
+                    <CardTitle className="text-2xl text-white font-black uppercase tracking-tight">AI Yield Prediction Flow</CardTitle>
                     <CardDescription className="text-gray-400 text-base">Advanced ML Forecast based on regional agriculture metadata</CardDescription>
                   </div>
                 </div>
@@ -522,104 +714,31 @@ export default function TrackerDashboard() {
               </CardContent>
             </Card>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-              <Card className="bg-card/80 border-white/5 overflow-hidden shadow-2xl rounded-[3rem]">
-                <CardHeader className="border-b border-white/5 py-8 bg-black/10 px-10">
-                    <CardTitle className="text-2xl font-black uppercase tracking-tight text-[#07F1D6] flex items-center gap-5">
-                        <Database className="h-7 w-7" /> Agriculture Data Repository
-                    </CardTitle>
-                </CardHeader>
-                <CardContent className="p-0">
-                  <Table>
-                    <TableHeader className="bg-white/5">
-                      <TableRow className="border-none">
-                        <TableHead className="pl-12 py-7 font-black text-[11px] tracking-[0.3em] uppercase text-gray-500">DISTRICT HUB</TableHead>
-                        <TableHead className="font-black text-[11px] tracking-[0.3em] uppercase text-gray-500">PROGRESS</TableHead>
-                        <TableHead className="text-center pr-12 font-black text-[11px] tracking-[0.3em] uppercase text-gray-500">UNIT STATUS</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {isDistrictsLoading ? (
-                        <TableRow><TableCell colSpan={3} className="text-center py-24"><Loader2 className="animate-spin h-10 w-10 mx-auto text-[#07F1D6]" /></TableCell></TableRow>
-                      ) : (dbDistricts && dbDistricts.length > 0) ? dbDistricts.map((row: any, i) => (
-                        <TableRow key={i} className="border-white/5 h-24 hover:bg-white/5 transition-colors group">
-                          <TableCell className="font-black text-white pl-12 text-2xl tracking-tight group-hover:text-[#07F1D6] transition-colors">{row.districtId}</TableCell>
-                          <TableCell className="text-sm font-black text-gray-400">
-                             <div className="flex items-center gap-5">
-                                <Progress value={row.achievementPercentage} className="h-2 w-32 bg-white/5" />
-                                <span className="text-lg">{row.achievementPercentage}%</span>
-                             </div>
-                          </TableCell>
-                          <TableCell className="text-center text-4xl pr-12">{row.status}</TableCell>
-                        </TableRow>
-                      )) : (
-                        <TableRow><TableCell colSpan={3} className="text-center py-16 text-gray-600 font-black uppercase tracking-widest">No A to Z records available</TableCell></TableRow>
-                      )}
-                    </TableBody>
-                  </Table>
-                </CardContent>
-              </Card>
-              
-              <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3rem] overflow-hidden">
-                <CardHeader className="border-b border-white/5 py-8 bg-black/10 px-10">
-                  <div className="flex items-center gap-5">
-                    <div className="p-3 bg-red-500/10 rounded-2xl text-[#F71F26]"><AlertCircle className="h-6 w-6 animate-pulse" /></div>
-                    <CardTitle className="text-2xl font-black uppercase tracking-tight text-white">Critical Event Intelligence</CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent className="p-10 space-y-8">
-                  {(dbAlerts?.length ? dbAlerts : initialAlerts).map((alert: any) => (
-                    <div key={alert.id || alert.message} className="space-y-6">
-                      <div className="flex items-center justify-between p-8 rounded-[2.5rem] bg-black/60 border border-white/5 cursor-pointer hover:border-[#07F1D6]/50 transition-all shadow-2xl group" onClick={() => handleAnalyzeAlert(alert.id, alert.message || alert.msg)}>
-                        <div className="flex items-center gap-6">
-                           <AlertCircle className="h-7 w-7 text-[#F71F26]" />
-                           <p className="text-lg font-black text-gray-200 tracking-tight leading-snug">{alert.message || alert.msg}</p>
-                        </div>
-                        {analyzingId === alert.id ? <Loader2 className="animate-spin h-7 w-7 text-[#07F1D6]" /> : <Microscope className="h-7 w-7 text-[#07F1D6] group-hover:scale-125 transition-transform" />}
-                      </div>
-                      {analysisResult[alert.id] && (
-                        <div className="p-10 bg-black/95 border border-[#07F1D6]/40 rounded-[3rem] text-sm space-y-10 animate-in slide-in-from-left-6 duration-600 shadow-2xl relative">
-                          <div className="flex items-start gap-8">
-                             <div className="p-4 bg-[#07F1D6]/10 rounded-2xl"><Sparkles className="h-7 w-7 text-[#07F1D6]" /></div>
-                             <p className="italic text-gray-100 font-medium leading-relaxed text-xl">"{analysisResult[alert.id].analysis}"</p>
-                          </div>
-                          <div className="grid grid-cols-2 gap-12 border-t border-white/10 pt-10">
-                            <div className="space-y-4">
-                              <p className="font-black text-[#F71F26] uppercase tracking-[0.4em] text-[11px] mb-6">PROBABLE CAUSES</p>
-                              {analysisResult[alert.id].probableCauses.slice(0, 3).map((c, i) => <p key={i} className="text-gray-400 text-xs flex items-center gap-3 font-medium"><ArrowRight className="h-4 w-4 text-[#F71F26]" /> {c}</p>)}
-                            </div>
-                            <div className="space-y-4">
-                              <p className="font-black text-[#07F1D6] uppercase tracking-[0.4em] text-[11px] mb-6">MITIGATION PLAN</p>
-                              {analysisResult[alert.id].recommendations.slice(0, 3).map((r, i) => <p key={i} className="text-gray-400 text-xs flex items-center gap-3 font-medium"><CheckCircle2 className="h-4 w-4 text-[#07F1D6]" /> {r}</p>)}
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            </div>
-
             <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3rem] overflow-hidden">
               <CardHeader className="border-b border-white/5 py-8 bg-black/10 px-10">
                 <CardTitle className="text-2xl font-black uppercase tracking-tight text-[#07F1D6] flex items-center gap-5">
-                  <FileText className="h-7 w-7" /> Rural Development Sync Form
+                  <FileText className="h-7 w-7" /> Rural Development Sync Hub
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-10 pt-12">
                 <form className="space-y-12" onSubmit={handleFormSubmit}>
-                  <div className="space-y-5">
-                    <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-4">{t.form.district}</Label>
-                    <Input placeholder="Enter District Hub Name" value={formState.district} onChange={(e) => setFormState(prev => ({ ...prev, district: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2rem] text-white font-black text-xl px-10 focus:border-[#07F1D6]/50 transition-all shadow-inner" />
-                  </div>
-                  <div className="grid grid-cols-2 gap-10">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                     <div className="space-y-5">
-                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-4">Agriculture Module</Label>
-                      <Input placeholder="Wheat / Rice / Sugar" value={formState.crop} onChange={(e) => setFormState(prev => ({ ...prev, crop: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2rem] text-white font-black text-xl px-10 focus:border-[#07F1D6]/50 transition-all shadow-inner" />
+                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-4">{t.form.district}</Label>
+                      <Input placeholder="Enter District Hub Name" value={formState.district} onChange={(e) => setFormState(prev => ({ ...prev, district: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2rem] text-white font-black text-xl px-10 focus:border-[#07F1D6]/50 transition-all shadow-inner" />
                     </div>
                     <div className="space-y-5">
-                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-4">Production Volume (L Ton)</Label>
+                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-4">Target Module</Label>
+                      <Input placeholder="Agriculture / Livestock / Banking" value={formState.category} onChange={(e) => setFormState(prev => ({ ...prev, category: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2rem] text-white font-black text-xl px-10 focus:border-[#07F1D6]/50 transition-all shadow-inner" />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div className="space-y-5">
+                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-4">Specific Crop / Institution</Label>
+                      <Input placeholder="Wheat / Rice / PACS" value={formState.crop} onChange={(e) => setFormState(prev => ({ ...prev, crop: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2rem] text-white font-black text-xl px-10 focus:border-[#07F1D6]/50 transition-all shadow-inner" />
+                    </div>
+                    <div className="space-y-5">
+                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-4">Value (Production / Count)</Label>
                       <Input type="number" placeholder="12.5" value={formState.production} onChange={(e) => setFormState(prev => ({ ...prev, production: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2rem] text-white font-black text-xl px-10 focus:border-[#07F1D6]/50 transition-all shadow-inner" />
                     </div>
                   </div>
