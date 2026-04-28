@@ -329,7 +329,10 @@ export default function TrackerDashboard() {
                   </CardHeader>
                   <CardContent className="p-0 max-h-[450px] overflow-auto">
                     {searchResults.map((res, i) => (
-                      <div key={i} className="px-8 py-6 hover:bg-white/5 cursor-pointer border-b border-white/5 flex justify-between items-center group transition-colors">
+                      <div key={i} className="px-8 py-6 hover:bg-white/5 cursor-pointer border-b border-white/5 flex justify-between items-center group transition-colors" onClick={() => {
+                        setSearchQuery(res.title)
+                        setIsSearchOpen(false)
+                      }}>
                         <div className="flex items-center gap-5">
                           <div className="p-3.5 rounded-2xl bg-black/50 text-[#07F1D6]"><Database className="h-5 w-5" /></div>
                           <div>
