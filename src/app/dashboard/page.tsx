@@ -79,9 +79,9 @@ export default function TrackerDashboard() {
   const db = useFirestore()
   const { user } = useUser()
   
-  // A to Z Firebase Collection Sync
+  // Real-time A to Z Firestore Sync
   const cropDataQuery = useMemoFirebase(() => query(collection(db, "cropProductionData"), limit(10)), [db])
-  const { data: dbDistricts, isLoading: isAgriLoading } = useCollection(cropDataQuery)
+  const { data: dbDistricts } = useCollection(cropDataQuery)
   
   const alertsQuery = useMemoFirebase(() => query(collection(db, "alerts"), orderBy("alertTimestamp", "desc"), limit(5)), [db])
   const { data: dbAlerts } = useCollection(alertsQuery)
@@ -89,7 +89,10 @@ export default function TrackerDashboard() {
   const coopQuery = useMemoFirebase(() => query(collection(db, "cooperativePerformance"), limit(5)), [db])
   const { data: dbCoop } = useCollection(coopQuery)
 
-  // DBAC Check: Are we an authorized admin?
+  const livestockQuery = useMemoFirebase(() => query(collection(db, "livestockCensuses"), limit(5)), [db])
+  const { data: dbLivestock } = useCollection(livestockQuery)
+
+  // DBAC Check: Authorized Admin Identification
   const adminDocRef = useMemoFirebase(() => user ? doc(db, "admins", user.uid) : null, [db, user])
   const { data: adminProfile } = useDoc(adminDocRef)
 
@@ -111,7 +114,7 @@ export default function TrackerDashboard() {
 
   const [formState, setFormState] = React.useState({ district: '', crop: '', production: '', category: 'Agriculture' })
 
-  // Full A to Z Activation Sequence (Firebase Connected)
+  // Full A to Z Activation Sequence
   React.useEffect(() => {
     const messages = [
       "Establishing Secure Firebase Tunnel...",
@@ -142,7 +145,7 @@ export default function TrackerDashboard() {
     return () => clearInterval(interval)
   }, [language])
 
-  // Advanced A to Z Search Crawler Logic (Scans Firestore Data)
+  // Advanced A to Z Search Crawler Logic
   React.useEffect(() => {
     if (searchQuery.trim().length < 1) {
       setSearchResults([])
@@ -153,7 +156,7 @@ export default function TrackerDashboard() {
     const results: {type: string, title: string, context: string}[] = []
     const q = searchQuery.toLowerCase()
 
-    // Crawler: Scan districts and production data from Firebase
+    // Crawler: Scan Firestore collections
     if (dbDistricts) {
       dbDistricts.forEach(d => {
         if (d.districtId?.toLowerCase().includes(q) || d.cropId?.toLowerCase().includes(q)) {
@@ -166,7 +169,6 @@ export default function TrackerDashboard() {
       })
     }
     
-    // Crawler: Scan cooperative performance
     if (dbCoop) {
       dbCoop.forEach(c => {
         if (c.institutionTypeId?.toLowerCase().includes(q)) {
@@ -179,7 +181,6 @@ export default function TrackerDashboard() {
       })
     }
 
-    // Static Crawler Fallback
     const staticEntities = [
       { name: "PACS", type: "Infrastructure", desc: "Primary Agricultural Credit Society" },
       { name: "DCCB", type: "Infrastructure", desc: "District Central Cooperative Bank" },
@@ -280,7 +281,7 @@ export default function TrackerDashboard() {
     
     addDocumentNonBlocking(collection(db, "cropProductionData"), newEntry)
     setFormState({ district: '', crop: '', production: '', category: 'Agriculture' })
-    toast({ title: "A to Z Data Synced", description: "Record successfully committed to Firebase." })
+    toast({ title: "Data Synced", description: "Record committed to Firebase." })
   }
 
   const metrics = [
@@ -301,7 +302,7 @@ export default function TrackerDashboard() {
           
           <main className="p-4 md:p-8 space-y-12 max-w-[1750px] mx-auto w-full relative">
             
-            {/* A to Z Activation Overlay (Firebase Linked) */}
+            {/* Activation Overlay */}
             {isInitializing && (
               <div className="absolute inset-0 z-[150] bg-background/95 backdrop-blur-2xl flex items-center justify-center rounded-[2.5rem] p-10">
                 <div className="w-full max-w-md space-y-8 text-center">
@@ -310,7 +311,7 @@ export default function TrackerDashboard() {
                     <Wheat className="h-24 w-24 text-primary relative animate-bounce" />
                   </div>
                   <div className="space-y-4">
-                    <h2 className="text-4xl font-black text-white uppercase tracking-tighter">Firebase Flow Starting</h2>
+                    <h2 className="text-4xl font-black text-white uppercase tracking-tighter">A to Z Flow Starting</h2>
                     <p className="text-[12px] text-[#07F1D6] font-black uppercase tracking-[0.4em] h-5">{initText}</p>
                     <Progress value={initProgress} className="h-2 bg-white/5" />
                   </div>
@@ -318,12 +319,12 @@ export default function TrackerDashboard() {
               </div>
             )}
 
-            {/* Live Search Overlay */}
+            {/* Live Search Crawler Results */}
             {isSearchOpen && (
               <div className="absolute top-0 left-0 right-0 z-[100] px-4 animate-in slide-in-from-top-4 duration-300">
                 <Card className="bg-[#161C21]/95 backdrop-blur-3xl border-[#07F1D6]/30 shadow-2xl rounded-[2.5rem] overflow-hidden border">
                   <CardHeader className="flex flex-row items-center justify-between border-b border-white/5 py-4 px-8">
-                    <CardTitle className="text-lg flex items-center gap-3"><SearchIcon className="h-5 w-5 text-[#07F1D6]" /> Global Crawler results: "{searchQuery}"</CardTitle>
+                    <CardTitle className="text-lg flex items-center gap-3"><SearchIcon className="h-5 w-5 text-[#07F1D6]" /> Global Crawler: "{searchQuery}"</CardTitle>
                     <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(false)}><X className="h-5 w-5" /></Button>
                   </CardHeader>
                   <CardContent className="p-0 max-h-[450px] overflow-auto">
@@ -379,7 +380,7 @@ export default function TrackerDashboard() {
                         <div className="p-3 bg-[#07F1D6]/20 rounded-2xl"><GanttChartSquare className="h-6 w-6 text-[#07F1D6]" /></div>
                         <div>
                           <CardTitle className="text-2xl font-black uppercase tracking-tight text-white">Agriculture Hub</CardTitle>
-                          {adminProfile && <Badge className="bg-[#07F1D6] text-black">ADMIN MODE ACTIVE</Badge>}
+                          {adminProfile && <Badge className="bg-[#07F1D6] text-black">ADMIN ACTIVE</Badge>}
                         </div>
                       </div>
                       <Button variant="outline" onClick={handleVisualizeFuture} disabled={visualizing} className="h-12 px-8 rounded-2xl border-[#07F1D6]/30 text-[#07F1D6] hover:bg-[#07F1D6]/10 font-black uppercase text-xs">
@@ -405,7 +406,7 @@ export default function TrackerDashboard() {
                               <span className="text-lg font-black text-white tracking-tight">{d.districtId || "Syncing..."}</span>
                               <div className="flex items-center gap-3">
                                 <Wheat className="h-4 w-4 text-[#07F1D6]" />
-                                <span className="text-[11px] text-gray-500 font-black uppercase tracking-widest">{d.cropId || "Active Unit"}</span>
+                                <span className="text-[11px] text-gray-500 font-black uppercase tracking-widest">{d.cropId || "Active"}</span>
                               </div>
                             </div>
                           ))}
@@ -520,7 +521,6 @@ export default function TrackerDashboard() {
                 </div>
               </TabsContent>
 
-              {/* Livestock, KVK, Soil Tabs logic remains consistent with original design */}
               <TabsContent value="livestock" className="animate-in fade-in">
                  <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3rem] overflow-hidden">
                     <CardHeader className="p-10 border-b border-white/5 flex flex-row items-center justify-between">
@@ -533,15 +533,15 @@ export default function TrackerDashboard() {
                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
                           <div className="p-10 bg-black/40 rounded-[2rem] border border-white/5">
                              <h4 className="text-gray-500 font-black text-[11px] uppercase tracking-widest mb-4">Cattle Population</h4>
-                             <p className="text-5xl font-black text-white">15.2<span className="text-primary ml-1 text-2xl">Cr</span></p>
+                             <p className="text-5xl font-black text-white">{dbLivestock?.[0]?.livestockCount || "15.2"}<span className="text-primary ml-1 text-2xl">Cr</span></p>
                           </div>
                           <div className="p-10 bg-black/40 rounded-[2rem] border border-white/5">
                              <h4 className="text-gray-500 font-black text-[11px] uppercase tracking-widest mb-4">Milk Production</h4>
-                             <p className="text-5xl font-black text-white">221<span className="text-primary ml-1 text-2xl">M Ton</span></p>
+                             <p className="text-5xl font-black text-white">{dbLivestock?.[0]?.milkProduction || "221"}<span className="text-primary ml-1 text-2xl">M Ton</span></p>
                           </div>
                           <div className="p-10 bg-black/40 rounded-[2rem] border border-white/5">
                              <h4 className="text-gray-500 font-black text-[11px] uppercase tracking-widest mb-4">Vaccination Rate</h4>
-                             <p className="text-5xl font-black text-[#07F1D6]">88<span className="text-primary ml-1 text-2xl">%</span></p>
+                             <p className="text-5xl font-black text-[#07F1D6]">{dbLivestock?.[0]?.vaccinationPercentage || "88"}<span className="text-primary ml-1 text-2xl">%</span></p>
                           </div>
                        </div>
                     </CardContent>
@@ -549,7 +549,7 @@ export default function TrackerDashboard() {
               </TabsContent>
             </Tabs>
 
-            {/* AI Executive Hub (Genkit Flow) */}
+            {/* AI Executive Hub */}
             <Card className="bg-card/90 border-[#07F1D6]/30 neon-glow overflow-hidden shadow-2xl rounded-[2.5rem]">
               <CardHeader className="flex flex-col md:flex-row items-center justify-between border-b border-white/5 bg-black/20 px-10 py-8 gap-6">
                 <div className="flex items-center gap-5">
@@ -601,7 +601,7 @@ export default function TrackerDashboard() {
                   <div className="p-4 bg-[#07F1D6]/20 rounded-2xl text-[#07F1D6]"><BrainCircuit className="h-8 w-8" /></div>
                   <div>
                     <CardTitle className="text-2xl text-white font-black uppercase">Yield Forecast Flow</CardTitle>
-                    <CardDescription className="text-gray-400">ML Prediction based on historical regional metadata</CardDescription>
+                    <CardDescription className="text-gray-400">ML Prediction based on historical metadata</CardDescription>
                   </div>
                 </div>
                 <Button onClick={handlePredictYield} disabled={predictingYield} className="bg-white text-black font-black px-12 h-16 rounded-2xl text-lg hover:scale-105 transition-all">
@@ -636,7 +636,7 @@ export default function TrackerDashboard() {
                   </div>
                 ) : (
                   <div className="py-24 text-center border border-dashed border-white/10 rounded-[3rem] bg-black/10">
-                    <p className="text-gray-500 font-black uppercase tracking-[0.6em] text-sm">Select Unit for ML Model Initalization</p>
+                    <p className="text-gray-500 font-black uppercase tracking-[0.6em] text-sm">Select ML Model for Initalization</p>
                   </div>
                 )}
               </CardContent>
@@ -662,7 +662,7 @@ export default function TrackerDashboard() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                     <div className="space-y-5">
-                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-4">Specific Indicator (e.g. Wheat)</Label>
+                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-4">Specific Indicator</Label>
                       <Input placeholder="Wheat / PACS / Milk" value={formState.crop} onChange={(e) => setFormState(prev => ({ ...prev, crop: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2rem] text-white font-black text-xl px-10 focus:border-[#07F1D6]/50 shadow-inner" />
                     </div>
                     <div className="space-y-5">
