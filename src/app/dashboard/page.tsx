@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -41,7 +40,7 @@ import {
   RefreshCw,
   Activity,
   Database,
-  GanttChartSquare,
+  GanttChart,
   Eye,
   Sparkles,
   FileText,
@@ -57,9 +56,8 @@ import { performanceInsightsSummary, type PerformanceInsightsSummaryOutput } fro
 import { predictiveCropYields, type PredictiveCropYieldsOutput } from "@/ai/flows/predictive-crop-yields-flow"
 import { visualizeRuralFuture, type VisualizeRuralFutureOutput } from "@/ai/flows/visualize-rural-future-flow"
 import { toast } from "@/hooks/use-toast"
-import { useFirestore, useCollection, useMemoFirebase, addDocumentNonBlocking, useUser } from "@/firebase"
+import { useFirestore, useCollection, useMemoFirebase, addDocumentNonBlocking, useUser, useDoc } from "@/firebase"
 import { collection, query, limit, orderBy, doc } from "firebase/firestore"
-import { useDoc } from "@/firebase/firestore/use-doc"
 
 const historicalCropTrends = [
   { year: '2022', wheat: 1090, rice: 1240, sugar: 4050 },
@@ -380,7 +378,7 @@ export default function TrackerDashboard() {
                   <Card className="xl:col-span-2 bg-card/80 border-white/5 shadow-2xl overflow-hidden rounded-[3rem]">
                     <CardHeader className="border-b border-white/5 py-8 bg-black/10 flex flex-row items-center justify-between px-10">
                       <div className="flex items-center gap-5">
-                        <div className="p-3 bg-[#07F1D6]/20 rounded-2xl"><GanttChartSquare className="h-6 w-6 text-[#07F1D6]" /></div>
+                        <div className="p-3 bg-[#07F1D6]/20 rounded-2xl"><GanttChart className="h-6 w-6 text-[#07F1D6]" /></div>
                         <div>
                           <CardTitle className="text-2xl font-black uppercase tracking-tight text-white">Agriculture Hub</CardTitle>
                           {adminProfile && <Badge className="bg-[#07F1D6] text-black">ADMIN ACTIVE</Badge>}
