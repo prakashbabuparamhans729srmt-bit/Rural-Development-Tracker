@@ -10,6 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: '#070707',
     theme_color: '#07F1D6',
     orientation: 'portrait-primary',
+    categories: ['productivity', 'government', 'finance'],
     icons: [
       {
         src: 'https://placehold.co/192x192/07F1D6/000000?text=GT',
@@ -37,7 +38,7 @@ export default function manifest(): MetadataRoute.Manifest {
         icons: [{ src: 'https://placehold.co/96x96/07F1D6/000000?text=Agri', sizes: '96x96' }]
       },
       {
-        name: 'AI Chat',
+        name: 'AI Chat Assistant',
         url: '/dashboard',
         icons: [{ src: 'https://placehold.co/96x96/07F1D6/000000?text=AI', sizes: '96x96' }]
       }

@@ -35,6 +35,8 @@ export const metadata: Metadata = {
     'apple-mobile-web-app-capable': 'yes',
     'application-name': 'Gramin Tracker',
     'apple-mobile-web-app-title': 'Gramin Tracker',
+    'msapplication-TileColor': '#070707',
+    'msapplication-tap-highlight': 'no',
   }
 };
 
@@ -51,6 +53,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <link rel="apple-touch-icon" href="https://placehold.co/180x180/07F1D6/000000?text=GT" />
       </head>
       <body className="font-body antialiased bg-background text-foreground transition-colors duration-300 selection:bg-primary/30 selection:text-primary">
         <ThemeProvider

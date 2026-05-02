@@ -66,11 +66,15 @@ export default function TrackerDashboard() {
   const db = useFirestore()
   const { user } = useUser()
   
+  // A to Z Real-time Sync Hub
   const cropDataQuery = useMemoFirebase(() => query(collection(db, "cropProductionData"), limit(15), orderBy("reportingDate", "desc")), [db])
   const { data: dbDistricts, isLoading: isAgriLoading } = useCollection(cropDataQuery)
   
   const alertsQuery = useMemoFirebase(() => query(collection(db, "alerts"), orderBy("alertTimestamp", "desc"), limit(5)), [db])
   const { data: dbAlerts } = useCollection(alertsQuery)
+
+  const coopQuery = useMemoFirebase(() => query(collection(db, "cooperativePerformance"), limit(10)), [db])
+  const { data: dbCoops } = useCollection(coopQuery)
 
   const adminDocRef = useMemoFirebase(() => user ? doc(db, "admins", user.uid) : null, [db, user])
   const { data: adminProfile } = useDoc(adminDocRef)
@@ -93,6 +97,7 @@ export default function TrackerDashboard() {
 
   const [formState, setFormState] = React.useState({ district: '', crop: '', production: '', category: 'Agriculture' })
 
+  // A to Z System Initialization Sequence
   React.useEffect(() => {
     const messages = [
       "Establishing A to Z Tunnel...",
@@ -122,6 +127,7 @@ export default function TrackerDashboard() {
     return () => clearInterval(interval)
   }, [])
 
+  // A to Z Advanced Search Crawler
   React.useEffect(() => {
     if (searchQuery.trim().length < 1) {
       setSearchResults([])
@@ -244,6 +250,7 @@ export default function TrackerDashboard() {
           
           <main className="p-4 md:p-10 space-y-12 max-w-[1750px] mx-auto w-full relative">
             
+            {/* A to Z Splash Screen */}
             {isInitializing && (
               <div className="fixed inset-0 z-[200] bg-[#070707] flex items-center justify-center p-10">
                 <div className="w-full max-w-md space-y-10 text-center animate-in fade-in duration-700">
@@ -252,7 +259,7 @@ export default function TrackerDashboard() {
                     <Wheat className="h-32 w-32 text-primary relative animate-bounce" />
                   </div>
                   <div className="space-y-6">
-                    <h2 className="text-5xl font-black text-white uppercase tracking-tighter leading-none">A to Z App<br/><span className="text-primary">Loading</span></h2>
+                    <h2 className="text-5xl font-black text-white uppercase tracking-tighter leading-none">A to Z Hub<br/><span className="text-primary">Loading</span></h2>
                     <div className="h-6 flex items-center justify-center gap-3">
                       <Loader2 className="h-4 w-4 animate-spin text-primary" />
                       <p className="text-[12px] text-primary/80 font-black uppercase tracking-[0.4em]">{initText}</p>
@@ -263,6 +270,7 @@ export default function TrackerDashboard() {
               </div>
             )}
 
+            {/* Advanced Search Crawler Overlay */}
             {isSearchOpen && (
               <div className="absolute top-0 left-0 right-0 z-[100] px-4 animate-in slide-in-from-top-4 duration-300">
                 <Card className="bg-[#161C21]/95 backdrop-blur-3xl border-primary/30 shadow-2xl rounded-[3rem] overflow-hidden border">
@@ -289,6 +297,7 @@ export default function TrackerDashboard() {
               </div>
             )}
 
+            {/* A to Z Metrics Hub */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
                 { label: t.metrics.farmers, value: "12.3 Cr", icon: Users, color: "text-primary" },
@@ -367,6 +376,7 @@ export default function TrackerDashboard() {
                     </CardContent>
                   </Card>
 
+                  {/* Real-time Alert Hub */}
                   <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3.5rem] overflow-hidden flex flex-col">
                     <CardHeader className="border-b border-white/5 py-10 bg-black/20 px-12 flex flex-row items-center gap-6">
                       <div className="p-4 bg-accent/20 rounded-2xl text-accent shadow-inner"><AlertCircle className="h-7 w-7 animate-pulse" /></div>
@@ -397,6 +407,7 @@ export default function TrackerDashboard() {
               </TabsContent>
             </Tabs>
 
+            {/* AI Performance Summary Activation */}
             <Card className="bg-card/90 border-primary/30 neon-glow overflow-hidden shadow-2xl rounded-[3rem]">
               <CardHeader className="flex flex-col lg:flex-row items-center justify-between border-b border-white/5 bg-black/30 px-12 py-10 gap-8">
                 <div className="flex items-center gap-6">
@@ -424,6 +435,7 @@ export default function TrackerDashboard() {
               </CardContent>
             </Card>
 
+            {/* Predictive Yield Prediction Hub */}
             <Card className="bg-card/90 border-primary/20 shadow-2xl rounded-[3.5rem] overflow-hidden">
               <CardHeader className="flex flex-col lg:flex-row items-center justify-between border-b border-white/5 bg-black/30 px-12 py-10 gap-10">
                 <div className="flex items-center gap-6">
@@ -455,6 +467,7 @@ export default function TrackerDashboard() {
               </CardContent>
             </Card>
 
+            {/* A to Z Data Entry Sync Hub */}
             <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[4rem] overflow-hidden">
               <CardHeader className="border-b border-white/5 py-10 bg-black/20 px-12">
                 <CardTitle className="text-3xl font-black uppercase tracking-tight text-primary flex items-center gap-6">
