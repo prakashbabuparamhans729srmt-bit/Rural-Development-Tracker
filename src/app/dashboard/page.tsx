@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -67,7 +66,6 @@ export default function TrackerDashboard() {
   const db = useFirestore()
   const { user } = useUser()
   
-  // Real-time Sync for A to Z Flow from Firebase
   const cropDataQuery = useMemoFirebase(() => query(collection(db, "cropProductionData"), limit(15), orderBy("reportingDate", "desc")), [db])
   const { data: dbDistricts, isLoading: isAgriLoading } = useCollection(cropDataQuery)
   
@@ -95,7 +93,6 @@ export default function TrackerDashboard() {
 
   const [formState, setFormState] = React.useState({ district: '', crop: '', production: '', category: 'Agriculture' })
 
-  // A to Z App Launch Sequence
   React.useEffect(() => {
     const messages = [
       "Establishing A to Z Tunnel...",
@@ -125,7 +122,6 @@ export default function TrackerDashboard() {
     return () => clearInterval(interval)
   }, [])
 
-  // Search Crawler logic for A to Z Hub
   React.useEffect(() => {
     if (searchQuery.trim().length < 1) {
       setSearchResults([])
@@ -248,7 +244,6 @@ export default function TrackerDashboard() {
           
           <main className="p-4 md:p-10 space-y-12 max-w-[1750px] mx-auto w-full relative">
             
-            {/* Launch Screen Overlay */}
             {isInitializing && (
               <div className="fixed inset-0 z-[200] bg-[#070707] flex items-center justify-center p-10">
                 <div className="w-full max-w-md space-y-10 text-center animate-in fade-in duration-700">
@@ -268,7 +263,6 @@ export default function TrackerDashboard() {
               </div>
             )}
 
-            {/* Global Search Results Overlay */}
             {isSearchOpen && (
               <div className="absolute top-0 left-0 right-0 z-[100] px-4 animate-in slide-in-from-top-4 duration-300">
                 <Card className="bg-[#161C21]/95 backdrop-blur-3xl border-primary/30 shadow-2xl rounded-[3rem] overflow-hidden border">
@@ -295,7 +289,6 @@ export default function TrackerDashboard() {
               </div>
             )}
 
-            {/* Metric Hub */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
                 { label: t.metrics.farmers, value: "12.3 Cr", icon: Users, color: "text-primary" },
@@ -398,19 +391,12 @@ export default function TrackerDashboard() {
                           )}
                         </div>
                       ))}
-                      {!dbAlerts?.length && (
-                        <div className="text-center py-20 opacity-30">
-                          <CheckCircle2 className="h-16 w-16 mx-auto mb-4" />
-                          <p className="font-black uppercase tracking-widest text-[10px]">No Active Alerts</p>
-                        </div>
-                      )}
                     </CardContent>
                   </Card>
                 </div>
               </TabsContent>
             </Tabs>
 
-            {/* AI Summary Activation */}
             <Card className="bg-card/90 border-primary/30 neon-glow overflow-hidden shadow-2xl rounded-[3rem]">
               <CardHeader className="flex flex-col lg:flex-row items-center justify-between border-b border-white/5 bg-black/30 px-12 py-10 gap-8">
                 <div className="flex items-center gap-6">
@@ -427,21 +413,17 @@ export default function TrackerDashboard() {
               </CardHeader>
               <CardContent className="p-12">
                 {summary ? (
-                  <div className="space-y-12 animate-in fade-in slide-in-from-bottom-6 duration-700">
-                    <div className="p-12 bg-black/50 rounded-[3rem] border border-white/5 text-gray-200 font-medium text-3xl leading-snug italic shadow-inner tracking-tight">
-                       <p>"{summary.executiveSummary}"</p>
-                    </div>
+                  <div className="p-12 bg-black/50 rounded-[3rem] border border-white/5 text-gray-200 font-medium text-3xl leading-snug italic shadow-inner tracking-tight">
+                     <p>"{summary.executiveSummary}"</p>
                   </div>
                 ) : (
                   <div className="py-32 text-center border border-dashed border-white/10 rounded-[4rem] bg-black/20">
-                    <Zap className="h-24 w-24 text-gray-800 mx-auto animate-pulse mb-8" />
                     <p className="text-gray-600 font-black uppercase tracking-[0.8em] text-[11px]">A-Z Sync Status: Ready for Inference</p>
                   </div>
                 )}
               </CardContent>
             </Card>
 
-            {/* A to Z Yield HUB */}
             <Card className="bg-card/90 border-primary/20 shadow-2xl rounded-[3.5rem] overflow-hidden">
               <CardHeader className="flex flex-col lg:flex-row items-center justify-between border-b border-white/5 bg-black/30 px-12 py-10 gap-10">
                 <div className="flex items-center gap-6">
@@ -457,29 +439,22 @@ export default function TrackerDashboard() {
                 </Button>
               </CardHeader>
               <CardContent className="p-12">
-                {yieldResult ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-16 animate-in zoom-in-95 duration-700">
-                    <div className="p-14 bg-black/50 border border-primary/30 rounded-[4rem] flex flex-col md:flex-row items-center justify-between shadow-3xl relative overflow-hidden group">
-                      <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] rounded-full" />
-                      <div>
-                        <p className="text-[12px] text-gray-500 uppercase font-black mb-6 tracking-[0.4em]">Predicted A-Z Volume</p>
-                        <h4 className="text-9xl font-black text-primary tracking-tighter leading-none">{yieldResult.predictedYield} <span className="text-4xl text-gray-600 font-bold ml-2">{yieldResult.yieldUnit}</span></h4>
-                      </div>
-                      <div className="text-center bg-black/70 p-10 rounded-[3rem] border border-white/10 backdrop-blur-3xl min-w-[180px] shadow-2xl mt-10 md:mt-0">
-                         <div className="text-7xl font-black text-primary tracking-tighter">{yieldResult.confidenceScore}%</div>
-                         <p className="text-[11px] font-black text-gray-500 uppercase mt-4 tracking-widest">Confidence Score</p>
-                      </div>
+                {yieldResult && (
+                  <div className="p-14 bg-black/50 border border-primary/30 rounded-[4rem] flex flex-col md:flex-row items-center justify-between shadow-3xl relative overflow-hidden group animate-in zoom-in-95 duration-700">
+                    <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] rounded-full" />
+                    <div>
+                      <p className="text-[12px] text-gray-500 uppercase font-black mb-6 tracking-[0.4em]">Predicted A-Z Volume</p>
+                      <h4 className="text-9xl font-black text-primary tracking-tighter leading-none">{yieldResult.predictedYield} <span className="text-4xl text-gray-600 font-bold ml-2">{yieldResult.yieldUnit}</span></h4>
                     </div>
-                  </div>
-                ) : (
-                  <div className="py-32 text-center border border-dashed border-white/10 rounded-[4rem] bg-black/20">
-                    <p className="text-gray-700 font-black uppercase tracking-[0.8em] text-[11px]">Neural A-Z Hub: Online | Metadata: Ready</p>
+                    <div className="text-center bg-black/70 p-10 rounded-[3rem] border border-white/10 backdrop-blur-3xl min-w-[180px] shadow-2xl mt-10 md:mt-0">
+                       <div className="text-7xl font-black text-primary tracking-tighter">{yieldResult.confidenceScore}%</div>
+                       <p className="text-[11px] font-black text-gray-500 uppercase mt-4 tracking-widest">Confidence Score</p>
+                    </div>
                   </div>
                 )}
               </CardContent>
             </Card>
 
-            {/* A to Z Data Sync Hub */}
             <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[4rem] overflow-hidden">
               <CardHeader className="border-b border-white/5 py-10 bg-black/20 px-12">
                 <CardTitle className="text-3xl font-black uppercase tracking-tight text-primary flex items-center gap-6">
@@ -498,17 +473,7 @@ export default function TrackerDashboard() {
                       <Input placeholder="Enter Metric Key" value={formState.crop} onChange={(e) => setFormState(prev => ({ ...prev, crop: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2.5rem] text-white font-black text-2xl px-10 focus:border-primary/50 shadow-inner" />
                     </div>
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    <div className="space-y-6">
-                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-6">Indicator Category</Label>
-                      <Input placeholder="Sector Classification" value={formState.category} onChange={(e) => setFormState(prev => ({ ...prev, category: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2.5rem] text-white font-black text-2xl px-10 focus:border-primary/50 shadow-inner" />
-                    </div>
-                    <div className="space-y-6">
-                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-6">Measured Volume</Label>
-                      <Input type="number" placeholder="Enter Numeric Value" value={formState.production} onChange={(e) => setFormState(prev => ({ ...prev, production: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2.5rem] text-white font-black text-2xl px-10 focus:border-primary/50 shadow-inner" />
-                    </div>
-                  </div>
-                  <Button type="submit" className="w-full bg-primary text-black font-black h-28 rounded-[3rem] text-4xl uppercase tracking-tighter hover:scale-[1.01] transition-all shadow-3xl shadow-primary/30 active:scale-95">SYNC TO A TO Z CLOUD</Button>
+                  <Button type="submit" className="w-full bg-primary text-black font-black h-28 rounded-[3rem] text-4xl uppercase tracking-tighter hover:scale-[1.01] transition-all shadow-3xl shadow-primary/30">SYNC TO A TO Z CLOUD</Button>
                 </form>
               </CardContent>
             </Card>
