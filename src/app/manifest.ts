@@ -31,5 +31,17 @@ export default function manifest(): MetadataRoute.Manifest {
         purpose: 'any'
       }
     ],
+    shortcuts: [
+      {
+        name: 'Agriculture Hub',
+        url: '/dashboard',
+        icons: [{ src: 'https://placehold.co/96x96/07F1D6/000000?text=Agri', sizes: '96x96' }]
+      },
+      {
+        name: 'AI Chat',
+        url: '/dashboard',
+        icons: [{ src: 'https://placehold.co/96x96/07F1D6/000000?text=AI', sizes: '96x96' }]
+      }
+    ]
   }
 }

@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Search, Bell, User, MapPin, Calendar as CalendarIcon, Languages, Mic, MicOff } from "lucide-react"
+import { Search, Bell, User, MapPin, Calendar as CalendarIcon, Languages, Mic, MicOff, LogOut } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { 
@@ -11,10 +11,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { 
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { useState, useEffect } from "react"
 import { toast } from "@/hooks/use-toast"
 import { useLanguage } from "@/components/language-context"
 import { languages, Language } from "@/lib/translations"
+import { useAuth } from "@/firebase"
+import { signOut } from "firebase/auth"
+import { useRouter } from "next/navigation"
 
 interface DashboardHeaderProps {
   onSearchChange?: (val: string) => void
@@ -26,11 +37,24 @@ export function DashboardHeader({ onSearchChange }: DashboardHeaderProps) {
   const [currentDate, setCurrentDate] = useState("")
   const [isListening, setIsListening] = useState(false)
   const [searchVal, setSearchVal] = useState("")
+  const auth = useAuth()
+  const router = useRouter()
 
   useEffect(() => {
     setMounted(true)
-    const d = new Date()
-    setCurrentDate(d.toLocaleDateString(language === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' }))
+    const updateTime = () => {
+      const d = new Date()
+      setCurrentDate(d.toLocaleDateString(language === 'hi' ? 'hi-IN' : 'en-IN', { 
+        day: 'numeric', 
+        month: 'long', 
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      }))
+    }
+    updateTime()
+    const interval = setInterval(updateTime, 60000)
+    return () => clearInterval(interval)
   }, [language])
 
   const handleIconClick = (name: string) => {
@@ -40,13 +64,22 @@ export function DashboardHeader({ onSearchChange }: DashboardHeaderProps) {
     })
   }
 
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth)
+      toast({ title: "सफलतापूर्वक लॉग आउट", description: "आपका सत्र सुरक्षित रूप से समाप्त हो गया है।" })
+      router.push('/')
+    } catch (error) {
+      toast({ title: "लॉग आउट त्रुटि", variant: "destructive" })
+    }
+  }
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value
     setSearchVal(val)
     if (onSearchChange) onSearchChange(val)
   }
 
-  // A to Z Active Voice Recognition Search Flow
   const startVoiceSearch = () => {
     if (!('webkitSpeechRecognition' in window) && !('speechRecognition' in window)) {
       toast({ title: "Unsupported Browser", description: "Voice recognition is not supported in this browser.", variant: "destructive" })
@@ -133,13 +166,29 @@ export function DashboardHeader({ onSearchChange }: DashboardHeaderProps) {
           <span className="absolute top-4 right-4 flex h-3 w-3 rounded-full bg-[#F71F26] animate-pulse shadow-[0_0_10px_#F71F26]" />
         </Button>
         <div className="flex items-center gap-8 pl-8 border-l border-white/10">
-          <div className="text-right hidden sm:block">
-            <p className="text-lg font-black text-white tracking-tight">मुख्य प्रशासक</p>
-            <p className="text-[10px] text-[#07F1D6] uppercase tracking-[0.4em] font-black opacity-80 leading-none mt-1">A TO Z ADMIN</p>
-          </div>
-          <Button variant="ghost" size="icon" className="h-14 w-14 rounded-2xl bg-[#07F1D6] text-black hover:scale-110 shadow-2xl transition-all" onClick={() => handleIconClick("प्रोफाइल")}>
-            <User className="h-7 w-7" />
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <div className="flex items-center gap-4 cursor-pointer hover:opacity-80 transition-all">
+                <div className="text-right hidden sm:block">
+                  <p className="text-lg font-black text-white tracking-tight">मुख्य प्रशासक</p>
+                  <p className="text-[10px] text-[#07F1D6] uppercase tracking-[0.4em] font-black opacity-80 leading-none mt-1">A TO Z ADMIN</p>
+                </div>
+                <Button variant="ghost" size="icon" className="h-14 w-14 rounded-2xl bg-[#07F1D6] text-black hover:scale-110 shadow-2xl transition-all">
+                  <User className="h-7 w-7" />
+                </Button>
+              </div>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="bg-[#14181B] border-white/10 text-white p-2 rounded-2xl w-56 shadow-2xl" align="end">
+              <DropdownMenuLabel className="font-black uppercase tracking-widest text-[10px] text-gray-500 px-4 py-3">ADMIN HUB</DropdownMenuLabel>
+              <DropdownMenuSeparator className="bg-white/5" />
+              <DropdownMenuItem className="p-4 rounded-xl font-bold gap-3 hover:bg-white/5 cursor-pointer">
+                <User className="h-5 w-5 text-[#07F1D6]" /> Profile Settings
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleSignOut} className="p-4 rounded-xl font-bold gap-3 hover:bg-red-500/10 text-red-500 cursor-pointer mt-1">
+                <LogOut className="h-5 w-5" /> Sign Out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
     </header>

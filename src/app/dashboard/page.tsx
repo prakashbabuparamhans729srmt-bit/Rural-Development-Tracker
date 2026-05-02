@@ -76,8 +76,8 @@ export default function TrackerDashboard() {
   const { user } = useUser()
   
   // Real-time Sync for A to Z Flow
-  const cropDataQuery = useMemoFirebase(() => query(collection(db, "cropProductionData"), limit(10)), [db])
-  const { data: dbDistricts } = useCollection(cropDataQuery)
+  const cropDataQuery = useMemoFirebase(() => query(collection(db, "cropProductionData"), limit(15), orderBy("reportingDate", "desc")), [db])
+  const { data: dbDistricts, isLoading: isAgriLoading } = useCollection(cropDataQuery)
   
   const alertsQuery = useMemoFirebase(() => query(collection(db, "alerts"), orderBy("alertTimestamp", "desc"), limit(5)), [db])
   const { data: dbAlerts } = useCollection(alertsQuery)
@@ -161,6 +161,7 @@ export default function TrackerDashboard() {
     try {
       const result = await analyzeAlert({ alertMessage: msg })
       setAnalysisResult(prev => ({ ...prev, [id]: result }))
+      toast({ title: "Analysis Complete", description: "AI analysis synchronized." })
     } catch (error) {
       toast({ title: "Analysis Error", variant: "destructive" })
     } finally {
@@ -179,6 +180,7 @@ export default function TrackerDashboard() {
         alertsAndNotifications: dbAlerts?.length ? dbAlerts.map(a => a.message).join("; ") : "No active alerts.",
       })
       setSummary(result)
+      toast({ title: "Summary Generated", description: "A to Z executive insights ready." })
     } catch (error) {
       toast({ title: "Summary Error", variant: "destructive" })
     } finally {
@@ -198,6 +200,7 @@ export default function TrackerDashboard() {
         resourceAllocationDetails: "Resources aligned via KVK Hub."
       })
       setYieldResult(result)
+      toast({ title: "Prediction Success", description: "A to Z Yield core active." })
     } catch (error) {
       toast({ title: "Prediction Failed", variant: "destructive" })
     } finally {
@@ -213,6 +216,7 @@ export default function TrackerDashboard() {
         region: dbDistricts?.[0]?.districtId || "Uttar Pradesh",
       })
       setVisualization(result)
+      toast({ title: "Future Visualized", description: "A to Z neural image generated." })
     } catch (error) {
       toast({ title: "Visualization Failed", variant: "destructive" })
     } finally {
@@ -402,6 +406,12 @@ export default function TrackerDashboard() {
                           )}
                         </div>
                       ))}
+                      {!dbAlerts?.length && (
+                        <div className="text-center py-20 opacity-30">
+                          <CheckCircle2 className="h-16 w-16 mx-auto mb-4" />
+                          <p className="font-black uppercase tracking-widest text-[10px]">No Active Alerts</p>
+                        </div>
+                      )}
                     </CardContent>
                   </Card>
                 </div>
