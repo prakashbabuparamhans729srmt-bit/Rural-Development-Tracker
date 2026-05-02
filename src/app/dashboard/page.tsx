@@ -15,14 +15,6 @@ import { AssistantChatbot } from "@/components/assistant-chatbot"
 import { Progress } from "@/components/ui/progress"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
-} from "@/components/ui/table"
-import { 
   TrendingUp, 
   Users, 
   Building2, 
@@ -52,7 +44,7 @@ import {
   Globe,
   Radio
 } from "lucide-react"
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts"
+import { ResponsiveContainer, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { analyzeAlert, type IntelligentAlertAnalysisOutput } from "@/ai/flows/intelligent-alert-analysis-flow"
@@ -75,7 +67,7 @@ export default function TrackerDashboard() {
   const db = useFirestore()
   const { user } = useUser()
   
-  // Real-time Sync for A to Z Flow
+  // Real-time Sync for A to Z Flow from Firebase
   const cropDataQuery = useMemoFirebase(() => query(collection(db, "cropProductionData"), limit(15), orderBy("reportingDate", "desc")), [db])
   const { data: dbDistricts, isLoading: isAgriLoading } = useCollection(cropDataQuery)
   
@@ -103,7 +95,7 @@ export default function TrackerDashboard() {
 
   const [formState, setFormState] = React.useState({ district: '', crop: '', production: '', category: 'Agriculture' })
 
-  // PWA/App Launch Sequence
+  // A to Z App Launch Sequence
   React.useEffect(() => {
     const messages = [
       "Establishing A to Z Tunnel...",
