@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -46,7 +47,10 @@ import {
   FileText,
   Sprout,
   Droplets,
-  HardHat
+  HardHat,
+  Cpu,
+  Globe,
+  Radio
 } from "lucide-react"
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from "recharts"
 import Image from "next/image"
@@ -77,7 +81,7 @@ export default function TrackerDashboard() {
   const db = useFirestore()
   const { user } = useUser()
   
-  // Real-time A to Z Firestore Sync
+  // A to Z Real-time Sync
   const cropDataQuery = useMemoFirebase(() => query(collection(db, "cropProductionData"), limit(10)), [db])
   const { data: dbDistricts } = useCollection(cropDataQuery)
   
@@ -87,16 +91,12 @@ export default function TrackerDashboard() {
   const coopQuery = useMemoFirebase(() => query(collection(db, "cooperativePerformance"), limit(5)), [db])
   const { data: dbCoop } = useCollection(coopQuery)
 
-  const livestockQuery = useMemoFirebase(() => query(collection(db, "livestockCensuses"), limit(5)), [db])
-  const { data: dbLivestock } = useCollection(livestockQuery)
-
-  // DBAC Check: Authorized Admin Identification
   const adminDocRef = useMemoFirebase(() => user ? doc(db, "admins", user.uid) : null, [db, user])
   const { data: adminProfile } = useDoc(adminDocRef)
 
   const [isInitializing, setIsInitializing] = React.useState(true)
   const [initProgress, setInitProgress] = React.useState(0)
-  const [initText, setInitText] = React.useState("Connecting Firebase A to Z Flow...")
+  const [initText, setInitText] = React.useState("Initializing Core System...")
   
   const [analyzingId, setAnalyzingId] = React.useState<string | number | null>(null)
   const [analysisResult, setAnalysisResult] = React.useState<Record<string, IntelligentAlertAnalysisOutput>>({})
@@ -112,14 +112,14 @@ export default function TrackerDashboard() {
 
   const [formState, setFormState] = React.useState({ district: '', crop: '', production: '', category: 'Agriculture' })
 
-  // Full A to Z Activation Sequence
+  // App-like Launch Sequence
   React.useEffect(() => {
     const messages = [
-      "Establishing Secure Firebase Tunnel...",
-      "Syncing State Agriculture Databases...",
-      "Fetching RBI Cooperative Banking Data...",
-      "Calibrating Genkit AI ML Models...",
-      "A to Z System: Fully Synced & Live"
+      "Establishing Secure Tunnels...",
+      "Syncing 20 Language Modules...",
+      "Calibrating Imagen AI Future Projection...",
+      "Connecting Firebase Real-time Feeds...",
+      "A to Z Rural Hub: LIVE & SECURE"
     ]
     
     let currentStep = 0
@@ -133,17 +133,17 @@ export default function TrackerDashboard() {
         setTimeout(() => {
           setIsInitializing(false)
           toast({
-            title: language === 'hi' ? "A to Z सिस्टम सक्रिय" : "A to Z System Activated",
-            description: language === 'hi' ? "Firebase डेटाबेस और एआई मॉड्यूल पूरी तरह से सिंक हो गए हैं।" : "Firebase databases and AI modules are now fully synchronized.",
+            title: "A to Z Flow Active",
+            description: "System connected to Firebase and AI Core.",
           })
-        }, 800)
+        }, 1000)
       }
-    }, 500)
+    }, 600)
     
     return () => clearInterval(interval)
-  }, [language])
+  }, [])
 
-  // Advanced A to Z Search Crawler Logic
+  // Search Crawler logic
   React.useEffect(() => {
     if (searchQuery.trim().length < 1) {
       setSearchResults([])
@@ -154,48 +154,17 @@ export default function TrackerDashboard() {
     const results: {type: string, title: string, context: string}[] = []
     const q = searchQuery.toLowerCase()
 
-    // Crawler: Scan Firestore collections
     if (dbDistricts) {
       dbDistricts.forEach(d => {
         if (d.districtId?.toLowerCase().includes(q) || d.cropId?.toLowerCase().includes(q)) {
-          results.push({ 
-            type: "Agriculture", 
-            title: d.districtId, 
-            context: `Crop: ${d.cropId} | Production: ${d.productionVolume} L Ton` 
-          })
+          results.push({ type: "Agriculture", title: d.districtId, context: `Crop: ${d.cropId} | Production: ${d.productionVolume}` })
         }
       })
     }
     
-    if (dbCoop) {
-      dbCoop.forEach(c => {
-        if (c.institutionTypeId?.toLowerCase().includes(q)) {
-          results.push({
-            type: "Cooperatives",
-            title: c.institutionTypeId,
-            context: `Members: ${c.memberCount}L | Loan: ${c.loanDisbursement}Cr`
-          })
-        }
-      })
-    }
-
-    const staticEntities = [
-      { name: "PACS", type: "Infrastructure", desc: "Primary Agricultural Credit Society" },
-      { name: "DCCB", type: "Infrastructure", desc: "District Central Cooperative Bank" },
-      { name: "RRB", type: "Infrastructure", desc: "Regional Rural Bank" },
-      { name: "Soil Health Card", type: "Scheme", desc: "Nutrient analysis monitoring" },
-      { name: "KVK", type: "Activities", desc: "Krishi Vigyan Kendra centers" }
-    ]
-    
-    staticEntities.forEach(s => {
-      if (s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)) {
-        results.push({ type: s.type, title: s.name, context: s.desc })
-      }
-    })
-
     setSearchResults(results)
     setIsSearchOpen(results.length > 0)
-  }, [searchQuery, dbDistricts, dbCoop])
+  }, [searchQuery, dbDistricts])
 
   const handleAnalyzeAlert = async (id: string | number, msg: string) => {
     setAnalyzingId(id)
@@ -212,12 +181,12 @@ export default function TrackerDashboard() {
   const handleGenerateSummary = async () => {
     setGeneratingSummary(true)
     try {
-      const cropSummaryStr = dbDistricts ? dbDistricts.map(d => `${d.districtId}: ${d.cropId} (${d.productionVolume} L Ton)`).join(", ") : "Syncing..."
+      const cropSummaryStr = dbDistricts ? dbDistricts.map(d => `${d.districtId}: ${d.productionVolume}`).join(", ") : "Syncing..."
       const result = await performanceInsightsSummary({
         region: "All India",
-        mainMetricsSummary: "Growth in agriculture loan by 8.5%. Achievement in PM-Kisan at 94%.",
+        mainMetricsSummary: "Growth in agriculture loan by 8.5%.",
         cropProductionSummary: cropSummaryStr,
-        alertsAndNotifications: dbAlerts?.length ? dbAlerts.map(a => a.message).join("; ") : "No active alerts in current session.",
+        alertsAndNotifications: dbAlerts?.length ? dbAlerts.map(a => a.message).join("; ") : "No active alerts.",
       })
       setSummary(result)
     } catch (error) {
@@ -235,8 +204,8 @@ export default function TrackerDashboard() {
         cropType: "Wheat",
         season: "Rabi 2026",
         historicalYieldData: historicalCropTrends.map(t => ({ year: Number(t.year), yield: t.wheat, unit: "L Ton" })),
-        weatherForecast: "Optimal soil moisture, temperature range 12-28°C.",
-        resourceAllocationDetails: "Adequate fertilizer supply and canal irrigation active."
+        weatherForecast: "Optimal conditions predicted.",
+        resourceAllocationDetails: "Resources aligned via KVK."
       })
       setYieldResult(result)
     } catch (error) {
@@ -250,8 +219,8 @@ export default function TrackerDashboard() {
     setVisualizing(true)
     try {
       const result = await visualizeRuralFuture({
-        topic: "Digital Cooperative Bank & Smart Farming Hub",
-        region: dbDistricts?.[0]?.districtId || "Rural Uttar Pradesh",
+        topic: "Smart Digital Cooperative Bank",
+        region: dbDistricts?.[0]?.districtId || "Uttar Pradesh",
       })
       setVisualization(result)
     } catch (error) {
@@ -279,15 +248,8 @@ export default function TrackerDashboard() {
     
     addDocumentNonBlocking(collection(db, "cropProductionData"), newEntry)
     setFormState({ district: '', crop: '', production: '', category: 'Agriculture' })
-    toast({ title: "Data Synced", description: "Record committed to Firebase." })
+    toast({ title: "Sync Successful", description: "Record written to Firebase." })
   }
-
-  const metrics = [
-    { label: t.metrics.farmers, value: "12.3 Cr", sub: "▲ 2.3% YoY", icon: Users, color: "text-[#07F1D6]" },
-    { label: t.metrics.coopSoc, value: "1.56 L", sub: "▲ 1,234 NEW", icon: Building2, color: "text-[#07F1D6]" },
-    { label: t.metrics.livestock, value: "15.2 Cr", sub: "▼ 0.5% LAST", icon: Beef, color: "text-[#F71F26]" },
-    { label: t.metrics.loan, value: "8.9 Cr", sub: "▲ 8% LAST", icon: TrendingUp, color: "text-[#07F1D6]" },
-  ]
 
   const mapImage = PlaceHolderImages.find(img => img.id === "agriculture-map")
 
@@ -295,51 +257,62 @@ export default function TrackerDashboard() {
     <SidebarProvider>
       <div className="flex min-h-screen w-full bg-[#070707] text-foreground font-body overflow-x-hidden">
         <DashboardSidebar />
-        <SidebarInset>
+        <SidebarInset className="bg-[#070707]">
           <DashboardHeader onSearchChange={setSearchQuery} />
           
-          <main className="p-4 md:p-8 space-y-12 max-w-[1750px] mx-auto w-full relative">
+          <main className="p-4 md:p-10 space-y-12 max-w-[1750px] mx-auto w-full relative">
             
-            {/* Activation Overlay */}
+            {/* Launch Screen */}
             {isInitializing && (
-              <div className="absolute inset-0 z-[150] bg-background/95 backdrop-blur-2xl flex items-center justify-center rounded-[2.5rem] p-10">
-                <div className="w-full max-w-md space-y-8 text-center">
-                  <div className="relative inline-block">
-                    <div className="absolute inset-0 bg-primary/20 blur-3xl animate-pulse" />
-                    <Wheat className="h-24 w-24 text-primary relative animate-bounce" />
+              <div className="fixed inset-0 z-[200] bg-[#070707] flex items-center justify-center p-10">
+                <div className="w-full max-w-md space-y-10 text-center animate-in fade-in duration-700">
+                  <div className="relative inline-block group">
+                    <div className="absolute inset-0 bg-primary/20 blur-[100px] animate-pulse-slow" />
+                    <Wheat className="h-32 w-32 text-primary relative animate-bounce" />
                   </div>
-                  <div className="space-y-4">
-                    <h2 className="text-4xl font-black text-white uppercase tracking-tighter">A to Z Flow Starting</h2>
-                    <p className="text-[12px] text-[#07F1D6] font-black uppercase tracking-[0.4em] h-5">{initText}</p>
-                    <Progress value={initProgress} className="h-2 bg-white/5" />
+                  <div className="space-y-6">
+                    <h2 className="text-5xl font-black text-white uppercase tracking-tighter leading-none">A to Z Flow<br/><span className="text-primary">Activating</span></h2>
+                    <div className="h-6 flex items-center justify-center gap-3">
+                      <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                      <p className="text-[12px] text-primary/80 font-black uppercase tracking-[0.4em]">{initText}</p>
+                    </div>
+                    <Progress value={initProgress} className="h-1 bg-white/5" />
+                  </div>
+                  <div className="flex justify-center gap-6 pt-10">
+                    <Globe className="h-5 w-5 text-gray-700 animate-pulse" />
+                    <Cpu className="h-5 w-5 text-gray-700 animate-pulse delay-100" />
+                    <Radio className="h-5 w-5 text-gray-700 animate-pulse delay-200" />
                   </div>
                 </div>
               </div>
             )}
 
-            {/* Live Search Crawler Results */}
+            {/* Global Search Results */}
             {isSearchOpen && (
               <div className="absolute top-0 left-0 right-0 z-[100] px-4 animate-in slide-in-from-top-4 duration-300">
-                <Card className="bg-[#161C21]/95 backdrop-blur-3xl border-[#07F1D6]/30 shadow-2xl rounded-[2.5rem] overflow-hidden border">
-                  <CardHeader className="flex flex-row items-center justify-between border-b border-white/5 py-4 px-8">
-                    <CardTitle className="text-lg flex items-center gap-3"><SearchIcon className="h-5 w-5 text-[#07F1D6]" /> Global Crawler: "{searchQuery}"</CardTitle>
-                    <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(false)}><X className="h-5 w-5" /></Button>
+                <Card className="bg-[#161C21]/95 backdrop-blur-3xl border-primary/30 shadow-2xl rounded-[3rem] overflow-hidden border">
+                  <CardHeader className="flex flex-row items-center justify-between border-b border-white/5 py-6 px-10">
+                    <CardTitle className="text-xl flex items-center gap-4 text-white"><SearchIcon className="h-6 w-6 text-primary" /> System Crawler: "{searchQuery}"</CardTitle>
+                    <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(false)} className="rounded-full hover:bg-white/10"><X className="h-6 w-6" /></Button>
                   </CardHeader>
-                  <CardContent className="p-0 max-h-[450px] overflow-auto">
+                  <CardContent className="p-0 max-h-[500px] overflow-auto">
                     {searchResults.map((res, i) => (
-                      <div key={i} className="px-8 py-6 hover:bg-white/5 cursor-pointer border-b border-white/5 flex justify-between items-center group transition-colors" onClick={() => {
+                      <div key={i} className="px-10 py-8 hover:bg-white/5 cursor-pointer border-b border-white/5 flex justify-between items-center group transition-all" onClick={() => {
                         setSearchQuery(res.title)
                         setIsSearchOpen(false)
                       }}>
-                        <div className="flex items-center gap-5">
-                          <div className="p-3.5 rounded-2xl bg-black/50 text-[#07F1D6]"><Database className="h-5 w-5" /></div>
+                        <div className="flex items-center gap-6">
+                          <div className="p-4 rounded-2xl bg-black/50 text-primary shadow-inner"><Database className="h-6 w-6" /></div>
                           <div>
-                            <Badge variant="outline" className="mb-1 text-[10px] border-[#07F1D6]/30 text-[#07F1D6] uppercase tracking-widest">{res.type}</Badge>
-                            <h4 className="font-black text-white text-xl tracking-tight">{res.title}</h4>
-                            <p className="text-sm text-gray-500">{res.context}</p>
+                            <Badge variant="outline" className="mb-2 text-[10px] border-primary/30 text-primary uppercase tracking-widest">{res.type}</Badge>
+                            <h4 className="font-black text-white text-2xl tracking-tighter">{res.title}</h4>
+                            <p className="text-sm text-gray-500 font-medium">{res.context}</p>
                           </div>
                         </div>
-                        <ArrowRight className="h-6 w-6 text-[#07F1D6] opacity-0 group-hover:opacity-100 transition-all" />
+                        <div className="flex items-center gap-4 opacity-0 group-hover:opacity-100 transition-all translate-x-4 group-hover:translate-x-0">
+                          <span className="text-[10px] font-black text-primary uppercase tracking-widest">View Data</span>
+                          <ArrowRight className="h-6 w-6 text-primary" />
+                        </div>
                       </div>
                     ))}
                   </CardContent>
@@ -347,17 +320,24 @@ export default function TrackerDashboard() {
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {metrics.map((m, i) => (
-                <Card key={i} className="bg-card/80 border-white/5 hover:border-[#07F1D6]/40 transition-all group shadow-xl rounded-[2rem]">
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between">
-                      <div className={`p-3.5 rounded-2xl bg-black/50 ${m.color}`}><m.icon className="h-6 w-6" /></div>
-                      <Badge className="bg-[#07F1D6]/10 text-[#07F1D6] border-none font-black px-3 py-1">{m.sub}</Badge>
+            {/* Metric Overview */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {[
+                { label: t.metrics.farmers, value: "12.3 Cr", icon: Users, color: "text-primary" },
+                { label: t.metrics.coopSoc, value: "1.56 L", icon: Building2, color: "text-primary" },
+                { label: t.metrics.livestock, value: "15.2 Cr", icon: Beef, color: "text-accent" },
+                { label: t.metrics.loan, value: "8.9 Cr", icon: TrendingUp, color: "text-primary" },
+              ].map((m, i) => (
+                <Card key={i} className="bg-card/80 border-white/5 hover:border-primary/30 transition-all group shadow-2xl rounded-[2.5rem] relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
+                  <CardContent className="p-8 relative z-10">
+                    <div className="flex items-center justify-between mb-10">
+                      <div className={`p-4 rounded-2xl bg-black/50 ${m.color} shadow-inner`}><m.icon className="h-7 w-7" /></div>
+                      <Badge className="bg-primary/10 text-primary border-none font-black px-4 py-1 tracking-widest text-[10px]">LIVE DATA</Badge>
                     </div>
-                    <div className="mt-8">
-                      <p className="text-[11px] font-black text-gray-500 uppercase tracking-widest">{m.label}</p>
-                      <h3 className="text-4xl font-black mt-2 tracking-tighter text-white">{m.value}</h3>
+                    <div>
+                      <p className="text-[11px] font-black text-gray-500 uppercase tracking-[0.3em]">{m.label}</p>
+                      <h3 className="text-5xl font-black mt-3 tracking-tighter text-white">{m.value}</h3>
                     </div>
                   </CardContent>
                 </Card>
@@ -365,270 +345,178 @@ export default function TrackerDashboard() {
             </div>
 
             <Tabs defaultValue="agriculture" className="w-full">
-              <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 h-20 bg-card/50 border border-white/5 rounded-[2.5rem] p-2 mb-10">
-                <TabsTrigger value="agriculture" className="rounded-2xl data-[state=active]:bg-[#07F1D6] data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-2"><Wheat className="h-4 w-4" /> {t.agri}</TabsTrigger>
-                <TabsTrigger value="cooperatives" className="rounded-2xl data-[state=active]:bg-[#07F1D6] data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-2"><Building2 className="h-4 w-4" /> {t.coop}</TabsTrigger>
-                <TabsTrigger value="livestock" className="rounded-2xl data-[state=active]:bg-[#07F1D6] data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-2"><Beef className="h-4 w-4" /> {t.live}</TabsTrigger>
-                <TabsTrigger value="kvk" className="rounded-2xl data-[state=active]:bg-[#07F1D6] data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-2"><Sprout className="h-4 w-4" /> {t.kvk}</TabsTrigger>
-                <TabsTrigger value="soil" className="rounded-2xl data-[state=active]:bg-[#07F1D6] data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-2"><Droplets className="h-4 w-4" /> Soil Intel</TabsTrigger>
+              <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 h-20 bg-card/40 border border-white/5 rounded-[3rem] p-2 mb-12">
+                <TabsTrigger value="agriculture" className="rounded-2xl data-[state=active]:bg-primary data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-3"><Wheat className="h-4 w-4" /> {t.agri}</TabsTrigger>
+                <TabsTrigger value="cooperatives" className="rounded-2xl data-[state=active]:bg-primary data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-3"><Building2 className="h-4 w-4" /> {t.coop}</TabsTrigger>
+                <TabsTrigger value="livestock" className="rounded-2xl data-[state=active]:bg-primary data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-3"><Beef className="h-4 w-4" /> {t.live}</TabsTrigger>
+                <TabsTrigger value="kvk" className="rounded-2xl data-[state=active]:bg-primary data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-3"><Sprout className="h-4 w-4" /> {t.kvk}</TabsTrigger>
+                <TabsTrigger value="soil" className="rounded-2xl data-[state=active]:bg-primary data-[state=active]:text-black font-black uppercase tracking-widest text-xs gap-3"><Droplets className="h-4 w-4" /> SOIL</TabsTrigger>
               </TabsList>
 
-              <TabsContent value="agriculture" className="space-y-10">
-                <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-                  <Card className="xl:col-span-2 bg-card/80 border-white/5 shadow-2xl overflow-hidden rounded-[3rem]">
-                    <CardHeader className="border-b border-white/5 py-8 bg-black/10 flex flex-row items-center justify-between px-10">
-                      <div className="flex items-center gap-5">
-                        <div className="p-3 bg-[#07F1D6]/20 rounded-2xl"><GanttChart className="h-6 w-6 text-[#07F1D6]" /></div>
+              <TabsContent value="agriculture" className="space-y-12">
+                <div className="grid grid-cols-1 xl:grid-cols-3 gap-10">
+                  <Card className="xl:col-span-2 bg-card/80 border-white/5 shadow-2xl overflow-hidden rounded-[3.5rem] relative">
+                    <CardHeader className="border-b border-white/5 py-10 bg-black/20 flex flex-row items-center justify-between px-12">
+                      <div className="flex items-center gap-6">
+                        <div className="p-4 bg-primary/20 rounded-2xl shadow-inner"><GanttChart className="h-7 w-7 text-primary" /></div>
                         <div>
-                          <CardTitle className="text-2xl font-black uppercase tracking-tight text-white">Agriculture Hub</CardTitle>
-                          {adminProfile && <Badge className="bg-[#07F1D6] text-black">ADMIN ACTIVE</Badge>}
+                          <CardTitle className="text-3xl font-black uppercase tracking-tight text-white">Agriculture Matrix</CardTitle>
+                          {adminProfile && <Badge className="bg-primary text-black font-black ml-2 mt-1">SUPER ADMIN</Badge>}
                         </div>
                       </div>
-                      <Button variant="outline" onClick={handleVisualizeFuture} disabled={visualizing} className="h-12 px-8 rounded-2xl border-[#07F1D6]/30 text-[#07F1D6] hover:bg-[#07F1D6]/10 font-black uppercase text-xs">
-                        {visualizing ? <Loader2 className="animate-spin h-4 w-4 mr-2" /> : <Eye className="h-4 w-4 mr-2" />}
+                      <Button variant="outline" onClick={handleVisualizeFuture} disabled={visualizing} className="h-14 px-10 rounded-2xl border-primary/30 text-primary hover:bg-primary/10 font-black uppercase text-xs tracking-widest shadow-xl">
+                        {visualizing ? <Loader2 className="animate-spin h-5 w-5 mr-3" /> : <Eye className="h-5 w-5 mr-3" />}
                         Visualize Future
                       </Button>
                     </CardHeader>
-                    <CardContent className="p-10 space-y-12">
-                      <div className="relative aspect-[2.6/1] rounded-[3rem] overflow-hidden border border-white/10 shadow-inner group bg-black/50">
+                    <CardContent className="p-12 space-y-14">
+                      <div className="relative aspect-[2.4/1] rounded-[3rem] overflow-hidden border border-white/5 shadow-2xl group bg-black/40">
                         {visualization ? (
-                          <div className="relative w-full h-full">
-                             <Image src={visualization.imageUrl} alt="Future" fill className="object-cover animate-in fade-in duration-1000" />
-                             <div className="absolute top-6 right-6 bg-black/70 backdrop-blur-xl p-5 rounded-2xl border border-white/10 max-w-[250px] shadow-2xl">
-                                <p className="text-[11px] text-[#07F1D6] font-black uppercase tracking-widest">{visualization.description}</p>
+                          <div className="relative w-full h-full animate-in zoom-in-95 duration-1000">
+                             <Image src={visualization.imageUrl} alt="Future" fill className="object-cover" />
+                             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
+                             <div className="absolute bottom-10 left-10 bg-black/80 backdrop-blur-2xl p-8 rounded-[2rem] border border-white/10 max-w-[400px] shadow-2xl">
+                                <h5 className="text-primary font-black uppercase tracking-[0.3em] text-[10px] mb-3">AI Visionary Projection</h5>
+                                <p className="text-sm text-white font-medium italic">"{visualization.description}"</p>
                              </div>
                           </div>
                         ) : (
-                          mapImage && <Image src={mapImage.imageUrl} alt="Map" fill className="object-cover opacity-30 group-hover:opacity-100 transition-all duration-700" data-ai-hint={mapImage.imageHint} />
+                          mapImage && <Image src={mapImage.imageUrl} alt="Map" fill className="object-cover opacity-40 group-hover:opacity-100 transition-all duration-1000" data-ai-hint={mapImage.imageHint} />
                         )}
-                        <div className="absolute bottom-10 left-10 right-10 grid grid-cols-3 gap-10 bg-black/80 backdrop-blur-3xl p-10 rounded-[2.5rem] border border-white/10">
-                          {(dbDistricts?.length ? dbDistricts : [1,2,3]).slice(0, 3).map((d: any, idx) => (
-                            <div key={idx} className="space-y-3">
-                              <span className="text-lg font-black text-white tracking-tight">{d.districtId || "Syncing..."}</span>
-                              <div className="flex items-center gap-3">
-                                <Wheat className="h-4 w-4 text-[#07F1D6]" />
-                                <span className="text-[11px] text-gray-500 font-black uppercase tracking-widest">{d.cropId || "Active"}</span>
-                              </div>
-                            </div>
-                          ))}
+                        <div className="absolute top-10 right-10 flex flex-col gap-4">
+                           <Badge className="bg-black/70 backdrop-blur-xl border-primary/20 text-primary py-3 px-6 rounded-xl font-black shadow-2xl">MAP ACTIVE</Badge>
                         </div>
                       </div>
-                      <div className="h-[360px] p-8 bg-black/30 rounded-[3rem] border border-white/5 shadow-inner">
+                      <div className="h-[400px] p-10 bg-black/40 rounded-[3rem] border border-white/5 shadow-inner">
                         <ResponsiveContainer width="100%" height="100%">
                           <LineChart data={historicalCropTrends}>
                             <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" vertical={false} />
-                            <XAxis dataKey="year" stroke="#444" fontSize={12} fontWeight="black" dy={15} />
-                            <YAxis stroke="#444" fontSize={12} fontWeight="black" dx={-15} />
-                            <RechartsTooltip contentStyle={{ backgroundColor: '#161C21', borderColor: '#07F1D6', borderRadius: '20px', border: '2px solid #07F1D6' }} />
-                            <Line type="monotone" dataKey="wheat" stroke="#07F1D6" strokeWidth={6} dot={{ r: 8, fill: '#07F1D6', stroke: '#000' }} />
-                            <Line type="monotone" dataKey="rice" stroke="#FFFFFF" strokeWidth={6} dot={{ r: 8, fill: '#FFFFFF', stroke: '#000' }} />
+                            <XAxis dataKey="year" stroke="#444" fontSize={12} fontWeight="black" dy={20} />
+                            <YAxis stroke="#444" fontSize={12} fontWeight="black" dx={-20} />
+                            <RechartsTooltip contentStyle={{ backgroundColor: '#161C21', borderColor: '#07F1D6', borderRadius: '24px', border: '2px solid #07F1D6', padding: '16px' }} />
+                            <Line type="monotone" dataKey="wheat" stroke="#07F1D6" strokeWidth={6} dot={{ r: 10, fill: '#07F1D6', stroke: '#000', strokeWidth: 3 }} />
+                            <Line type="monotone" dataKey="rice" stroke="#FFFFFF" strokeWidth={6} dot={{ r: 10, fill: '#FFFFFF', stroke: '#000', strokeWidth: 3 }} />
                           </LineChart>
                         </ResponsiveContainer>
                       </div>
                     </CardContent>
                   </Card>
 
-                  <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3rem] overflow-hidden flex flex-col">
-                    <CardHeader className="border-b border-white/5 py-8 bg-black/10 px-10">
-                      <div className="flex items-center gap-5">
-                        <div className="p-3 bg-red-500/10 rounded-2xl text-[#F71F26]"><AlertCircle className="h-6 w-6 animate-pulse" /></div>
-                        <CardTitle className="text-2xl font-black uppercase tracking-tight text-white">Live Alerts</CardTitle>
-                      </div>
+                  <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3.5rem] overflow-hidden flex flex-col">
+                    <CardHeader className="border-b border-white/5 py-10 bg-black/20 px-12 flex flex-row items-center gap-6">
+                      <div className="p-4 bg-accent/20 rounded-2xl text-accent shadow-inner"><AlertCircle className="h-7 w-7 animate-pulse" /></div>
+                      <CardTitle className="text-3xl font-black uppercase tracking-tight text-white">Alert Hub</CardTitle>
                     </CardHeader>
-                    <CardContent className="p-10 space-y-6 flex-1 overflow-auto">
+                    <CardContent className="p-12 space-y-8 flex-1 overflow-auto">
                       {(dbAlerts?.length ? dbAlerts : []).map((alert: any, i) => (
-                        <div key={i} className="flex flex-col gap-4">
-                          <div className="flex items-center justify-between p-6 rounded-[2rem] bg-black/40 border border-white/5 group hover:border-[#07F1D6]/50 transition-all cursor-pointer shadow-lg" onClick={() => handleAnalyzeAlert(alert.id, alert.message)}>
-                            <span className="text-sm font-black text-gray-300 uppercase truncate max-w-[200px]">{alert.message}</span>
-                            {analyzingId === alert.id ? <Loader2 className="animate-spin h-5 w-5 text-[#07F1D6]" /> : <Microscope className="h-5 w-5 text-[#07F1D6]" />}
+                        <div key={i} className="flex flex-col gap-4 animate-in slide-in-from-right-4 duration-500" style={{ animationDelay: `${i * 100}ms` }}>
+                          <div className="flex items-center justify-between p-8 rounded-[2.5rem] bg-black/40 border border-white/5 group hover:border-primary/50 transition-all cursor-pointer shadow-xl" onClick={() => handleAnalyzeAlert(alert.id, alert.message)}>
+                            <div className="flex flex-col">
+                              <span className="text-xs font-black text-gray-500 uppercase tracking-widest mb-1">Critical Intel</span>
+                              <span className="text-lg font-black text-white truncate max-w-[220px]">{alert.message}</span>
+                            </div>
+                            <div className="p-3 rounded-full bg-primary/10 group-hover:bg-primary group-hover:text-black transition-all">
+                               {analyzingId === alert.id ? <Loader2 className="animate-spin h-6 w-6" /> : <Microscope className="h-6 w-6" />}
+                            </div>
                           </div>
                           {analysisResult[alert.id] && (
-                            <div className="p-6 bg-[#07F1D6]/5 border border-[#07F1D6]/20 rounded-[2rem] text-xs space-y-4 animate-in slide-in-from-top-2">
-                               <p className="font-bold text-gray-200">"{analysisResult[alert.id].analysis}"</p>
-                               <div className="space-y-2">
-                                  <p className="text-[10px] font-black text-[#F71F26] tracking-widest uppercase">Recommendations</p>
-                                  {analysisResult[alert.id].recommendations.slice(0, 2).map((r, idx) => <p key={idx} className="text-gray-400">• {r}</p>)}
+                            <div className="p-8 bg-primary/5 border border-primary/20 rounded-[2.5rem] text-sm space-y-5 animate-in slide-in-from-top-4 shadow-inner">
+                               <p className="font-bold text-gray-200 leading-relaxed italic">"{analysisResult[alert.id].analysis}"</p>
+                               <div className="space-y-3">
+                                  <p className="text-[10px] font-black text-accent tracking-[0.4em] uppercase">Protocol Recommendations</p>
+                                  {analysisResult[alert.id].recommendations.slice(0, 2).map((r, idx) => <p key={idx} className="text-gray-400 font-medium flex gap-3"><span className="text-primary">▶</span> {r}</p>)}
                                </div>
                             </div>
                           )}
                         </div>
                       ))}
-                      {!dbAlerts?.length && <div className="text-center py-20 text-gray-600 uppercase font-black text-xs tracking-[0.4em]">Listening for Alerts...</div>}
+                      {!dbAlerts?.length && <div className="text-center py-24 text-gray-700 uppercase font-black text-[10px] tracking-[0.6em] animate-pulse">Syncing Alerts from Firebase...</div>}
                     </CardContent>
                   </Card>
                 </div>
-              </TabsContent>
-
-              <TabsContent value="cooperatives" className="animate-in fade-in">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3rem] overflow-hidden">
-                    <CardHeader className="p-10 border-b border-white/5 bg-black/10">
-                      <CardTitle className="text-2xl font-black uppercase flex items-center gap-5 text-white"><Building2 className="h-6 w-6 text-[#07F1D6]" /> Loan Distribution</CardTitle>
-                    </CardHeader>
-                    <CardContent className="p-10 space-y-14">
-                      <div className="h-[280px] relative flex items-center justify-center">
-                        <ResponsiveContainer width="100%" height="100%">
-                          <PieChart>
-                            <Pie data={loanDistribution} cx="50%" cy="50%" innerRadius={85} outerRadius={125} paddingAngle={15} dataKey="value" stroke="none">
-                              {loanDistribution.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
-                            </Pie>
-                            <RechartsTooltip />
-                          </PieChart>
-                        </ResponsiveContainer>
-                        <div className="absolute flex flex-col items-center justify-center">
-                          <span className="text-5xl font-black text-white">₹8.9<span className="text-[#07F1D6] ml-1">Cr</span></span>
-                          <span className="text-[11px] text-gray-500 font-black uppercase tracking-widest mt-2">Active Credit</span>
-                        </div>
-                      </div>
-                      <div className="grid grid-cols-2 gap-6">
-                         {loanDistribution.map((item, i) => (
-                           <div key={i} className="flex items-center gap-3 p-4 bg-black/30 rounded-2xl border border-white/5">
-                              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
-                              <div className="flex flex-col">
-                                <span className="text-[10px] font-black text-gray-500 uppercase">{item.name}</span>
-                                <span className="text-xl font-black text-white">{item.value}%</span>
-                              </div>
-                           </div>
-                         ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3rem] overflow-hidden">
-                    <CardHeader className="p-10 border-b border-white/5 bg-black/10">
-                      <CardTitle className="text-2xl font-black uppercase flex items-center gap-5 text-white"><HardHat className="h-6 w-6 text-[#07F1D6]" /> Institution Matrix</CardTitle>
-                    </CardHeader>
-                    <CardContent className="p-0">
-                      <Table>
-                        <TableHeader className="bg-white/5">
-                          <TableRow className="border-none">
-                            <TableHead className="pl-10 font-black text-[10px] tracking-widest uppercase text-gray-500">Institution</TableHead>
-                            <TableHead className="font-black text-[10px] tracking-widest uppercase text-gray-500">NPA %</TableHead>
-                            <TableHead className="pr-10 text-right font-black text-[10px] tracking-widest uppercase text-gray-500">Status</TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          {dbCoop?.map((c, i) => (
-                            <TableRow key={i} className="border-white/5 h-20 hover:bg-white/5 transition-colors">
-                              <TableCell className="pl-10 font-black text-white text-lg">{c.institutionTypeId}</TableCell>
-                              <TableCell className="font-black text-[#F71F26]">{c.npaPercentage}%</TableCell>
-                              <TableCell className="pr-10 text-right text-2xl">{c.status}</TableCell>
-                            </TableRow>
-                          )) || <TableRow><TableCell colSpan={3} className="text-center py-20 text-gray-700 font-black">Syncing Banking Data...</TableCell></TableRow>}
-                        </TableBody>
-                      </Table>
-                    </CardContent>
-                  </Card>
-                </div>
-              </TabsContent>
-
-              <TabsContent value="livestock" className="animate-in fade-in">
-                 <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3rem] overflow-hidden">
-                    <CardHeader className="p-10 border-b border-white/5 flex flex-row items-center justify-between">
-                       <div className="flex items-center gap-5">
-                          <div className="p-3 bg-primary/20 rounded-2xl text-primary"><Beef className="h-6 w-6" /></div>
-                          <CardTitle className="text-2xl font-black uppercase">Livestock Tracking</CardTitle>
-                       </div>
-                    </CardHeader>
-                    <CardContent className="p-10">
-                       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                          <div className="p-10 bg-black/40 rounded-[2rem] border border-white/5">
-                             <h4 className="text-gray-500 font-black text-[11px] uppercase tracking-widest mb-4">Cattle Population</h4>
-                             <p className="text-5xl font-black text-white">{dbLivestock?.[0]?.livestockCount || "15.2"}<span className="text-primary ml-1 text-2xl">Cr</span></p>
-                          </div>
-                          <div className="p-10 bg-black/40 rounded-[2rem] border border-white/5">
-                             <h4 className="text-gray-500 font-black text-[11px] uppercase tracking-widest mb-4">Milk Production</h4>
-                             <p className="text-5xl font-black text-white">{dbLivestock?.[0]?.milkProduction || "221"}<span className="text-primary ml-1 text-2xl">M Ton</span></p>
-                          </div>
-                          <div className="p-10 bg-black/40 rounded-[2rem] border border-white/5">
-                             <h4 className="text-gray-500 font-black text-[11px] uppercase tracking-widest mb-4">Vaccination Rate</h4>
-                             <p className="text-5xl font-black text-[#07F1D6]">{dbLivestock?.[0]?.vaccinationPercentage || "88"}<span className="text-primary ml-1 text-2xl">%</span></p>
-                          </div>
-                       </div>
-                    </CardContent>
-                 </Card>
               </TabsContent>
             </Tabs>
 
-            {/* AI Executive Hub */}
-            <Card className="bg-card/90 border-[#07F1D6]/30 neon-glow overflow-hidden shadow-2xl rounded-[2.5rem]">
-              <CardHeader className="flex flex-col md:flex-row items-center justify-between border-b border-white/5 bg-black/20 px-10 py-8 gap-6">
-                <div className="flex items-center gap-5">
-                  <div className="p-4 bg-[#07F1D6] rounded-2xl text-black shadow-lg"><Sparkles className="h-7 w-7" /></div>
+            {/* AI Executive Intelligence */}
+            <Card className="bg-card/90 border-primary/30 neon-glow overflow-hidden shadow-2xl rounded-[3rem]">
+              <CardHeader className="flex flex-col lg:flex-row items-center justify-between border-b border-white/5 bg-black/30 px-12 py-10 gap-8">
+                <div className="flex items-center gap-6">
+                  <div className="p-5 bg-primary rounded-[1.5rem] text-black shadow-2xl shadow-primary/40"><Sparkles className="h-9 w-9" /></div>
                   <div>
-                    <CardTitle className="text-2xl text-[#07F1D6] font-black uppercase tracking-tight">{t.aiSummary}</CardTitle>
-                    <CardDescription className="text-gray-400">Synthesized A to Z insights from Firebase Rural Feeds</CardDescription>
+                    <CardTitle className="text-4xl text-primary font-black uppercase tracking-tighter">{t.aiSummary}</CardTitle>
+                    <CardDescription className="text-gray-400 font-medium mt-1">Neural Data Synthesis Core • A to Z Activation</CardDescription>
                   </div>
                 </div>
-                <Button onClick={handleGenerateSummary} disabled={generatingSummary} className="bg-[#07F1D6] text-black font-black px-12 h-16 rounded-2xl text-lg hover:scale-105 transition-all">
-                  {generatingSummary ? <Loader2 className="animate-spin h-6 w-6 mr-3" /> : <Activity className="h-6 w-6 mr-3" />}
-                  {generatingSummary ? "CRAWLING DATA..." : t.generateSummary}
+                <Button onClick={handleGenerateSummary} disabled={generatingSummary} className="bg-primary text-black font-black px-14 h-20 rounded-2xl text-xl hover:scale-105 transition-all shadow-2xl shadow-primary/20">
+                  {generatingSummary ? <Loader2 className="animate-spin h-7 w-7 mr-4" /> : <Activity className="h-7 w-7 mr-4" />}
+                  {generatingSummary ? "SYNTHESIZING..." : t.generateSummary}
                 </Button>
               </CardHeader>
-              <CardContent className="p-10">
+              <CardContent className="p-12">
                 {summary ? (
-                  <div className="space-y-10 animate-in fade-in slide-in-from-bottom-5">
-                    <div className="p-10 bg-black/40 rounded-[2.5rem] border border-white/5 text-gray-200 font-medium text-2xl leading-relaxed italic shadow-inner">
+                  <div className="space-y-12 animate-in fade-in slide-in-from-bottom-6 duration-700">
+                    <div className="p-12 bg-black/50 rounded-[3rem] border border-white/5 text-gray-200 font-medium text-3xl leading-snug italic shadow-inner tracking-tight">
                        <p>"{summary.executiveSummary}"</p>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                      <div className="p-8 rounded-[2.5rem] bg-[#07F1D6]/5 border border-[#07F1D6]/20">
-                        <h4 className="text-[12px] font-black text-[#07F1D6] uppercase mb-6 flex items-center gap-3 tracking-widest"><CheckCircle2 className="h-5 w-5" /> {t.achievements}</h4>
-                        <ul className="space-y-4 text-sm text-gray-400 font-medium">{summary.keyAchievements.map((item, idx) => <li key={idx} className="flex gap-3"><span className="text-[#07F1D6]">▶</span> {item}</li>)}</ul>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+                      <div className="p-10 rounded-[3rem] bg-primary/5 border border-primary/20 group hover:border-primary/50 transition-all shadow-xl">
+                        <h4 className="text-[12px] font-black text-primary uppercase mb-8 flex items-center gap-4 tracking-[0.4em]"><CheckCircle2 className="h-6 w-6" /> {t.achievements}</h4>
+                        <ul className="space-y-5 text-sm text-gray-400 font-medium">{summary.keyAchievements.map((item, idx) => <li key={idx} className="flex gap-4"><span className="text-primary mt-1">▶</span> {item}</li>)}</ul>
                       </div>
-                      <div className="p-8 rounded-[2.5rem] bg-[#F71F26]/5 border border-[#F71F26]/20">
-                        <h4 className="text-[12px] font-black text-[#F71F26] uppercase mb-6 flex items-center gap-3 tracking-widest"><AlertCircle className="h-5 w-5" /> {t.challenges}</h4>
-                        <ul className="space-y-4 text-sm text-gray-400 font-medium">{summary.significantChallenges.map((item, idx) => <li key={idx} className="flex gap-3"><span className="text-[#F71F26]">▶</span> {item}</li>)}</ul>
+                      <div className="p-10 rounded-[3rem] bg-accent/5 border border-accent/20 group hover:border-accent/50 transition-all shadow-xl">
+                        <h4 className="text-[12px] font-black text-accent uppercase mb-8 flex items-center gap-4 tracking-[0.4em]"><AlertCircle className="h-6 w-6" /> {t.challenges}</h4>
+                        <ul className="space-y-5 text-sm text-gray-400 font-medium">{summary.significantChallenges.map((item, idx) => <li key={idx} className="flex gap-4"><span className="text-accent mt-1">▶</span> {item}</li>)}</ul>
                       </div>
-                      <div className="p-8 rounded-[2.5rem] bg-white/5 border border-white/10">
-                        <h4 className="text-[12px] font-black text-white uppercase mb-6 flex items-center gap-3 tracking-widest"><HelpCircle className="h-5 w-5" /> {t.causes}</h4>
-                        <ul className="space-y-4 text-sm text-gray-400 font-medium">{summary.potentialCauses.map((item, idx) => <li key={idx} className="flex gap-3"><span className="text-gray-200">▶</span> {item}</li>)}</ul>
+                      <div className="p-10 rounded-[3rem] bg-white/5 border border-white/10 group hover:border-white/30 transition-all shadow-xl">
+                        <h4 className="text-[12px] font-black text-white uppercase mb-8 flex items-center gap-4 tracking-[0.4em]"><HelpCircle className="h-6 w-6" /> {t.causes}</h4>
+                        <ul className="space-y-5 text-sm text-gray-400 font-medium">{summary.potentialCauses.map((item, idx) => <li key={idx} className="flex gap-4"><span className="text-gray-300 mt-1">▶</span> {item}</li>)}</ul>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="py-24 text-center border border-dashed border-white/10 rounded-[3rem] bg-black/10">
-                    <Zap className="h-20 w-20 text-gray-800 mx-auto animate-pulse mb-6" />
-                    <p className="text-gray-500 font-black uppercase tracking-[0.5em] text-sm">A to Z Inference Engine: Ready</p>
+                  <div className="py-32 text-center border border-dashed border-white/10 rounded-[4rem] bg-black/20">
+                    <Zap className="h-24 w-24 text-gray-800 mx-auto animate-pulse mb-8" />
+                    <p className="text-gray-600 font-black uppercase tracking-[0.8em] text-[11px]">System Status: Ready for Inference</p>
                   </div>
                 )}
               </CardContent>
             </Card>
 
-            {/* AI Yield Prediction Hub */}
-            <Card className="bg-card/90 border-[#07F1D6]/20 shadow-2xl rounded-[3rem] overflow-hidden">
-              <CardHeader className="flex flex-col md:flex-row items-center justify-between border-b border-white/5 bg-black/20 px-10 py-8 gap-8">
-                <div className="flex items-center gap-5">
-                  <div className="p-4 bg-[#07F1D6]/20 rounded-2xl text-[#07F1D6]"><BrainCircuit className="h-8 w-8" /></div>
+            {/* AI Yield Hub */}
+            <Card className="bg-card/90 border-primary/20 shadow-2xl rounded-[3.5rem] overflow-hidden">
+              <CardHeader className="flex flex-col lg:flex-row items-center justify-between border-b border-white/5 bg-black/30 px-12 py-10 gap-10">
+                <div className="flex items-center gap-6">
+                  <div className="p-5 bg-primary/20 rounded-[1.5rem] text-primary shadow-inner"><BrainCircuit className="h-9 w-9" /></div>
                   <div>
-                    <CardTitle className="text-2xl text-white font-black uppercase">Yield Forecast Flow</CardTitle>
-                    <CardDescription className="text-gray-400">ML Prediction based on historical metadata</CardDescription>
+                    <CardTitle className="text-3xl text-white font-black uppercase tracking-tighter">Yield Forecast Core</CardTitle>
+                    <CardDescription className="text-gray-400 font-medium mt-1">Predictive Analytics • Firebase A to Z Sync</CardDescription>
                   </div>
                 </div>
-                <Button onClick={handlePredictYield} disabled={predictingYield} className="bg-white text-black font-black px-12 h-16 rounded-2xl text-lg hover:scale-105 transition-all">
-                  {predictingYield ? <Loader2 className="animate-spin h-6 w-6 mr-3" /> : <RefreshCw className="h-6 w-6 mr-3" />} 
-                  {predictingYield ? "RUNNING INFERENCE..." : "PREDICT NEXT SEASON"}
+                <Button onClick={handlePredictYield} disabled={predictingYield} className="bg-white text-black font-black px-14 h-20 rounded-2xl text-xl hover:scale-105 transition-all shadow-2xl">
+                  {predictingYield ? <Loader2 className="animate-spin h-7 w-7 mr-4" /> : <RefreshCw className="h-7 w-7 mr-4" />} 
+                  {predictingYield ? "CALCULATING..." : "PREDICT NEXT SEASON"}
                 </Button>
               </CardHeader>
-              <CardContent className="p-10">
+              <CardContent className="p-12">
                 {yieldResult ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 animate-in fade-in">
-                    <div className="p-12 bg-black/40 border border-[#07F1D6]/30 rounded-[3rem] flex items-center justify-between shadow-2xl relative overflow-hidden group">
-                      <div className="absolute top-0 right-0 w-40 h-40 bg-[#07F1D6]/10 blur-[80px] rounded-full" />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-16 animate-in zoom-in-95 duration-700">
+                    <div className="p-14 bg-black/50 border border-primary/30 rounded-[4rem] flex flex-col md:flex-row items-center justify-between shadow-3xl relative overflow-hidden group">
+                      <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] rounded-full" />
                       <div>
-                        <p className="text-[12px] text-gray-500 uppercase font-black mb-4 tracking-widest">Predicted Yield</p>
-                        <h4 className="text-8xl font-black text-[#07F1D6] tracking-tighter">{yieldResult.predictedYield} <span className="text-3xl text-gray-500">{yieldResult.yieldUnit}</span></h4>
+                        <p className="text-[12px] text-gray-500 uppercase font-black mb-6 tracking-[0.4em]">Predicted Volume</p>
+                        <h4 className="text-9xl font-black text-primary tracking-tighter leading-none">{yieldResult.predictedYield} <span className="text-4xl text-gray-600 font-bold ml-2">{yieldResult.yieldUnit}</span></h4>
                       </div>
-                      <div className="text-center bg-black/60 p-8 rounded-[2.5rem] border border-white/10 backdrop-blur-xl min-w-[140px]">
-                         <div className="text-6xl font-black text-[#07F1D6]">{yieldResult.confidenceScore}%</div>
-                         <p className="text-[11px] font-black text-gray-500 uppercase mt-3 tracking-widest">Confidence</p>
+                      <div className="text-center bg-black/70 p-10 rounded-[3rem] border border-white/10 backdrop-blur-3xl min-w-[180px] shadow-2xl mt-10 md:mt-0">
+                         <div className="text-7xl font-black text-primary tracking-tighter">{yieldResult.confidenceScore}%</div>
+                         <p className="text-[11px] font-black text-gray-500 uppercase mt-4 tracking-widest">Confidence Score</p>
                       </div>
                     </div>
-                    <div className="space-y-8">
-                      <h5 className="text-[12px] font-black uppercase text-[#07F1D6] tracking-[0.5em] flex items-center gap-4"><CheckCircle2 className="h-6 w-6" /> Recommendations</h5>
+                    <div className="space-y-10">
+                      <h5 className="text-[13px] font-black uppercase text-primary tracking-[0.5em] flex items-center gap-5"><CheckCircle2 className="h-7 w-7" /> Strategic Guidance</h5>
                       <div className="grid gap-6">
                         {yieldResult.recommendations.slice(0, 3).map((rec, i) => (
-                          <div key={i} className="text-sm p-7 bg-white/5 rounded-[2rem] border border-white/5 text-gray-300 leading-relaxed font-medium hover:border-[#07F1D6]/30 transition-all">
+                          <div key={i} className="text-base p-8 bg-white/5 rounded-[2.5rem] border border-white/5 text-gray-300 leading-relaxed font-medium hover:border-primary/40 transition-all shadow-lg flex gap-6">
+                            <div className="h-10 w-10 shrink-0 bg-primary/10 rounded-full flex items-center justify-center text-primary font-black text-xs">{i+1}</div>
                             {rec}
                           </div>
                         ))}
@@ -636,42 +524,43 @@ export default function TrackerDashboard() {
                     </div>
                   </div>
                 ) : (
-                  <div className="py-24 text-center border border-dashed border-white/10 rounded-[3rem] bg-black/10">
-                    <p className="text-gray-500 font-black uppercase tracking-[0.6em] text-sm">Select ML Model for Initalization</p>
+                  <div className="py-32 text-center border border-dashed border-white/10 rounded-[4rem] bg-black/20">
+                    <p className="text-gray-700 font-black uppercase tracking-[0.8em] text-[11px]">Neural Engine: Online | Metadata: Ready</p>
                   </div>
                 )}
               </CardContent>
             </Card>
 
-            <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[3rem] overflow-hidden">
-              <CardHeader className="border-b border-white/5 py-8 bg-black/10 px-10">
-                <CardTitle className="text-2xl font-black uppercase tracking-tight text-[#07F1D6] flex items-center gap-5">
-                  <FileText className="h-7 w-7" /> Rural Data Sync Hub
+            {/* Data Sync Hub */}
+            <Card className="bg-card/80 border-white/5 shadow-2xl rounded-[4rem] overflow-hidden">
+              <CardHeader className="border-b border-white/5 py-10 bg-black/20 px-12">
+                <CardTitle className="text-3xl font-black uppercase tracking-tight text-primary flex items-center gap-6">
+                  <Database className="h-8 w-8" /> Rural Data Sync Engine
                 </CardTitle>
               </CardHeader>
-              <CardContent className="p-10 pt-12">
-                <form className="space-y-12" onSubmit={handleFormSubmit}>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <div className="space-y-5">
-                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-4">{t.form.district}</Label>
-                      <Input placeholder="Enter District" value={formState.district} onChange={(e) => setFormState(prev => ({ ...prev, district: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2rem] text-white font-black text-xl px-10 focus:border-[#07F1D6]/50 shadow-inner" />
+              <CardContent className="p-12 pt-16">
+                <form className="space-y-14" onSubmit={handleFormSubmit}>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div className="space-y-6">
+                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-6">{t.form.district}</Label>
+                      <Input placeholder="Enter Geographic ID" value={formState.district} onChange={(e) => setFormState(prev => ({ ...prev, district: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2.5rem] text-white font-black text-2xl px-10 focus:border-primary/50 shadow-inner" />
                     </div>
-                    <div className="space-y-5">
-                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-4">Target Sector</Label>
-                      <Input placeholder="Agriculture / Banking / Livestock" value={formState.category} onChange={(e) => setFormState(prev => ({ ...prev, category: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2rem] text-white font-black text-xl px-10 focus:border-[#07F1D6]/50 shadow-inner" />
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <div className="space-y-5">
-                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-4">Specific Indicator</Label>
-                      <Input placeholder="Wheat / PACS / Milk" value={formState.crop} onChange={(e) => setFormState(prev => ({ ...prev, crop: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2rem] text-white font-black text-xl px-10 focus:border-[#07F1D6]/50 shadow-inner" />
-                    </div>
-                    <div className="space-y-5">
-                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-4">Volume / Count</Label>
-                      <Input type="number" placeholder="12.5" value={formState.production} onChange={(e) => setFormState(prev => ({ ...prev, production: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2rem] text-white font-black text-xl px-10 focus:border-[#07F1D6]/50 shadow-inner" />
+                    <div className="space-y-6">
+                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-6">Primary Indicator</Label>
+                      <Input placeholder="Enter Metric Key" value={formState.crop} onChange={(e) => setFormState(prev => ({ ...prev, crop: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2.5rem] text-white font-black text-2xl px-10 focus:border-primary/50 shadow-inner" />
                     </div>
                   </div>
-                  <Button type="submit" className="w-full bg-[#07F1D6] text-black font-black h-24 rounded-[2.5rem] text-3xl uppercase tracking-tighter hover:scale-[1.02] transition-all shadow-2xl shadow-[#07F1D6]/30">SYNC TO FIREBASE A TO Z HUB</Button>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div className="space-y-6">
+                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-6">Indicator Category</Label>
+                      <Input placeholder="Sector Classification" value={formState.category} onChange={(e) => setFormState(prev => ({ ...prev, category: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2.5rem] text-white font-black text-2xl px-10 focus:border-primary/50 shadow-inner" />
+                    </div>
+                    <div className="space-y-6">
+                      <Label className="text-[13px] uppercase text-gray-500 font-black tracking-[0.4em] ml-6">Measured Volume</Label>
+                      <Input type="number" placeholder="Enter Numeric Value" value={formState.production} onChange={(e) => setFormState(prev => ({ ...prev, production: e.target.value }))} className="bg-black/60 h-20 border-white/10 rounded-[2.5rem] text-white font-black text-2xl px-10 focus:border-primary/50 shadow-inner" />
+                    </div>
+                  </div>
+                  <Button type="submit" className="w-full bg-primary text-black font-black h-28 rounded-[3rem] text-4xl uppercase tracking-tighter hover:scale-[1.01] transition-all shadow-3xl shadow-primary/30 active:scale-95">SYNC TO A TO Z CLOUD HUB</Button>
                 </form>
               </CardContent>
             </Card>

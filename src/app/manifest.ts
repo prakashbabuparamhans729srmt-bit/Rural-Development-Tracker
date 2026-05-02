@@ -15,11 +15,13 @@ export default function manifest(): MetadataRoute.Manifest {
         src: 'https://placehold.co/192x192/07F1D6/000000?text=GT',
         sizes: '192x192',
         type: 'image/png',
+        purpose: 'maskable'
       },
       {
         src: 'https://placehold.co/512x512/07F1D6/000000?text=GT',
         sizes: '512x512',
         type: 'image/png',
+        purpose: 'any'
       },
     ],
   }
