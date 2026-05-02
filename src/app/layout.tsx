@@ -1,14 +1,31 @@
 
-import type {Metadata} from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import { LanguageProvider } from "@/components/language-context"
 import { ThemeProvider } from "@/components/theme-provider"
 import { FirebaseClientProvider } from "@/firebase/client-provider"
 
+export const viewport: Viewport = {
+  themeColor: '#070707',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
+
 export const metadata: Metadata = {
   title: 'ग्रामीण विकास ट्रैकर | Rural Development Tracker',
   description: 'कृषि, सहकारिता, पशुपालन और ग्रामीण विकास की निगरानी के लिए व्यापक डैशबोर्ड',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Gramin Tracker',
+  },
+  icons: {
+    apple: 'https://placehold.co/180x180/07F1D6/000000?text=GT',
+  },
 };
 
 export default function RootLayout({
@@ -22,6 +39,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body className="font-body antialiased bg-background text-foreground transition-colors duration-300">
         <ThemeProvider
