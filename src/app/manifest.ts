@@ -25,8 +25,8 @@ export default function manifest(): MetadataRoute.Manifest {
         purpose: 'any'
       },
       {
-        src: 'https://placehold.co/180x180/07F1D6/000000?text=GT',
-        sizes: '180x180',
+        src: 'https://placehold.co/1024x1024/07F1D6/000000?text=Gramin+Tracker',
+        sizes: '1024x1024',
         type: 'image/png',
         purpose: 'any'
       }
