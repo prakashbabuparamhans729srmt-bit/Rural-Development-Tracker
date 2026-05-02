@@ -5,11 +5,12 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'ग्रामीण विकास ट्रैकर',
     short_name: 'Gramin Tracker',
-    description: 'Government Rural Development Monitoring Dashboard',
+    description: 'A to Z Rural Development Monitoring & AI Analytics Dashboard',
     start_url: '/',
     display: 'standalone',
     background_color: '#070707',
     theme_color: '#07F1D6',
+    orientation: 'portrait-primary',
     icons: [
       {
         src: 'https://placehold.co/192x192/07F1D6/000000?text=GT',
@@ -23,6 +24,12 @@ export default function manifest(): MetadataRoute.Manifest {
         type: 'image/png',
         purpose: 'any'
       },
+      {
+        src: 'https://placehold.co/180x180/07F1D6/000000?text=GT',
+        sizes: '180x180',
+        type: 'image/png',
+        purpose: 'any'
+      }
     ],
   }
 }

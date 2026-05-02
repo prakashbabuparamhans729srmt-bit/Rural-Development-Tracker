@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     capable: true,
     statusBarStyle: 'black-translucent',
     title: 'Gramin Tracker',
+    startupImage: 'https://placehold.co/1024x1024/07F1D6/000000?text=Gramin+Tracker',
   },
   formatDetection: {
     telephone: false,
@@ -30,6 +31,12 @@ export const metadata: Metadata = {
   icons: {
     apple: 'https://placehold.co/180x180/07F1D6/000000?text=GT',
   },
+  other: {
+    'mobile-web-app-capable': 'yes',
+    'apple-mobile-web-app-capable': 'yes',
+    'application-name': 'Gramin Tracker',
+    'apple-mobile-web-app-title': 'Gramin Tracker',
+  }
 };
 
 export default function RootLayout({
