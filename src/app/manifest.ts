@@ -3,7 +3,7 @@ import { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'ग्रामीण विकास ट्रैकर',
+    name: 'ग्रामीण विकास ट्रैकर | Rural Development Tracker',
     short_name: 'Gramin Tracker',
     description: 'A to Z Rural Development Monitoring & AI Analytics Dashboard',
     start_url: '/',
